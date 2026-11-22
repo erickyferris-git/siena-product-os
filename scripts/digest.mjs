@@ -7,7 +7,7 @@ import { FILES, personName, iso, DAY } from '../lib.js';
 const arg = (k) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : null; };
 const D = Object.fromEntries(FILES.map((f) => [f, JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)))]));
 const since = arg('--since') ?? iso(Date.now() - 7 * DAY);
-const url = arg('--url') ?? 'https://siena-productos.vercel.app';
+const url = arg('--url') ?? 'https://productos.ferrisworks.dev';
 const who = (id) => personName(D.org, id);
 const line = (id) => D.org.lines.find((l) => l.id === id)?.name ?? id;
 

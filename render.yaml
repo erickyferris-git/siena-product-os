@@ -1,0 +1,15 @@
+# Render blueprint for Product OS. New -> Blueprint -> this repo.
+# Static site, no build step. The rule check runs as the build, so a pull
+# request that breaks a rule (bet with no owner, metric with no target) can't deploy.
+services:
+  - type: web
+    name: siena-product-os
+    runtime: static
+    buildCommand: node scripts/check.mjs
+    staticPublishPath: .
+    domains:
+      - productos.ferrisworks.dev
+    headers:
+      - path: /data/*
+        name: Cache-Control
+        value: no-cache
