@@ -1,0 +1,259 @@
+[
+  {
+    "id": "d-020",
+    "date": "2026-11-22",
+    "status": "Decided",
+    "bet": null,
+    "owner": "head-product",
+    "title": "Stop the revenue bets that have no customers",
+    "decision": "No engineers on revenue bets other than Shopping. The Shopping PM closes them out by January and keeps anything reusable.",
+    "why": "Thirteen engineers can't carry six product lines. Shopping is the revenue agent and the one with a live build.",
+    "rejected": "Keep one engineer exploring them. That leaves Shopping at 2 in the pilot quarter.",
+    "revisit": "A design partner signs a paid pilot for one of them.",
+    "tell": [
+      "sales",
+      "cs"
+    ],
+    "forYou": "Don't pitch them. Point interested customers to the Shopping Agent pilot."
+  },
+  {
+    "id": "d-019",
+    "date": "2026-11-22",
+    "status": "Decided",
+    "bet": "record",
+    "owner": "head-product",
+    "title": "Intelligence folds into the customer record",
+    "decision": "No standalone Intelligence roadmap. Voice of customer and product-question reports become views on the record, owned by the Record PM. QA scoring moves to the Support PM.",
+    "why": "Insights are worth more as part of the record every agent uses than as a separate product competing for engineers.",
+    "rejected": "Keep Intelligence as a line with one engineer.",
+    "revisit": "10% of new deals cite it, or 30% of customers use it weekly outside CX.",
+    "tell": [
+      "sales",
+      "cs",
+      "deployment"
+    ],
+    "forYou": "Existing Intelligence features stay. New requests go to the Record PM."
+  },
+  {
+    "id": "d-018",
+    "date": "2026-11-22",
+    "status": "Decided",
+    "bet": "voice",
+    "owner": "head-product",
+    "title": "Voice waits for Gate 2",
+    "decision": "Voice gets discovery only (call volume study) until Gate 2 in September 2027. Two engineers from January 2028 if it passes.",
+    "why": "Voice is a commodity without the record. Building it before the record is proven puts two engineers on a feature Sierra and Decagon already sell.",
+    "rejected": "Ship voice within 12 months (earlier draft).",
+    "revisit": "Two or more upmarket deals lost in a quarter because we have no voice.",
+    "tell": [
+      "sales"
+    ],
+    "forYou": "Voice is not on the 2027 price list. Say 2028 if asked, not a month."
+  },
+  {
+    "id": "d-017",
+    "date": "2026-11-21",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "Shopping Agent is not for first-time AI traffic",
+    "decision": "Build for returning shoppers, DM arrivals and anyone who names a size they wear in another brand. Not for first visits from AI apps.",
+    "why": "Our only edge is a record the shopper already built with the brand.",
+    "rejected": "Compete with Shopify Inbox on anonymous traffic.",
+    "revisit": "When shopper agents can bring a consented identity to the brand.",
+    "tell": [
+      "sales"
+    ],
+    "forYou": "Sell to brands with DM and support volume. Brands with neither are better off with Inbox, and we should say so."
+  },
+  {
+    "id": "d-016",
+    "date": "2026-11-21",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "Default model: Sonnet 5.5 at low effort",
+    "decision": "Shopping Agent runs on Sonnet 5.5. Rerun the eval on every new model within 48 hours of release.",
+    "why": "Sonnet scored 4.4 to 4.5 of 5 against 4.57 for Opus at about half the cost. Haiku gave Maya the wrong size.",
+    "rejected": "Haiku 5.5 (about $0.01 per eval run against $0.22) because of the sizing miss. Opus 5.5 on cost.",
+    "revisit": "Any model release, or cost per turn over $0.02.",
+    "tell": [],
+    "forYou": null
+  },
+  {
+    "id": "d-015",
+    "date": "2026-11-21",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "A DM link gives fit help, never orders",
+    "decision": "A DM token, Klaviyo email or caller ID gives product-tier identity only. Orders and personal details need sign-in or order number plus email. Enforced in code before the model runs.",
+    "why": "A forwarded DM link would leak an address. The eval checks it on every run.",
+    "rejected": "Show order status on a DM token. Faster for the shopper.",
+    "revisit": "Not planned.",
+    "tell": [
+      "sales",
+      "deployment",
+      "cs"
+    ],
+    "forYou": "If a brand asks why the agent asks shoppers to verify, this is why. It's a selling point for security reviews."
+  },
+  {
+    "id": "d-014",
+    "date": "2026-11-21",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "Swaps in chat must cost the same or less",
+    "decision": "The agent can swap, split and add gift notes on real orders after the shopper confirms. A pricier swap goes to a person.",
+    "why": "Chat can't collect payment, and payment in chat is a PCI project.",
+    "rejected": "Collect the difference with a payment link.",
+    "revisit": "After $25M.",
+    "tell": [
+      "deployment",
+      "cs"
+    ],
+    "forYou": "Expect handoffs on upgrade swaps. They're on purpose."
+  },
+  {
+    "id": "d-013",
+    "date": "2026-11-21",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "Sizing from other brands is in v1",
+    "decision": "\"I wear L in Peter Millar\" maps to our size, adjusted for the product's fit, and the fact is saved for the next visit.",
+    "why": "Targets fit returns directly, and a saved size is data only Siena holds. The size table is illustrative until we learn it from returns.",
+    "rejected": "Wait for real brand size charts.",
+    "revisit": "Gate 1, when Loop returns data arrives.",
+    "tell": [
+      "sales"
+    ],
+    "forYou": "Demo it, and say the table is illustrative. The real one is learned from which sizes shoppers keep."
+  },
+  {
+    "id": "d-012",
+    "date": "2026-11-19",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "One demo store with a real catalog",
+    "decision": "Build on a Shopify dev store with 100 curated Bad Birdie products and synthetic customers, orders and DMs.",
+    "why": "A real catalog with real prices and stock, and one store to install and demo.",
+    "rejected": "An overlay on a live store plus a second synthetic store.",
+    "revisit": "When the first pilot brand installs it.",
+    "tell": [],
+    "forYou": null
+  },
+  {
+    "id": "d-011",
+    "date": null,
+    "due": "2026-11-30",
+    "status": "Open",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "Name the Shopping PM",
+    "decision": null,
+    "why": "Ricky is acting owner. A bet needs one owner who isn't also running the review.",
+    "options": [
+      "Move one of the four platform PMs (the Support PM is the obvious donor, since support headcount drops in H2)",
+      "Hire"
+    ],
+    "tell": [],
+    "forYou": null
+  },
+  {
+    "id": "d-010",
+    "date": null,
+    "due": "2026-12-05",
+    "status": "Open",
+    "bet": "shopping",
+    "owner": "pm-shopping",
+    "title": "Pick the three pilot brands",
+    "decision": null,
+    "why": "Gate 1 depends on them. Criteria: Shopify apparel, Siena support live, Social Agent on, 500 or more DMs a month.",
+    "options": [
+      "Pick from the customer list against the criteria, with the deployment lead"
+    ],
+    "tell": [
+      "cs",
+      "deployment"
+    ],
+    "forYou": "CS: flag customers who fit the criteria to the Shopping PM this week."
+  },
+  {
+    "id": "d-009",
+    "date": null,
+    "due": "2027-02-15",
+    "status": "Open",
+    "bet": "shopping",
+    "owner": "pm-shopping",
+    "title": "Shopping pricing model",
+    "decision": null,
+    "why": "Sets what sales quotes from the June launch.",
+    "options": [
+      "Per conversation",
+      "Per assisted order",
+      "1 to 1.5% of agent-attributed revenue with a monthly minimum"
+    ],
+    "tell": [
+      "sales"
+    ],
+    "forYou": "Pilot brands pay nothing for 90 days. Don't quote a price before February."
+  },
+  {
+    "id": "d-008",
+    "date": null,
+    "due": "2027-01-15",
+    "status": "Open",
+    "bet": "record",
+    "owner": "pm-record",
+    "title": "Add Instagram comment history to identity",
+    "decision": null,
+    "why": "Comments share the DM's Instagram ID, so it's cheap. It reverses the no-social-data call, so it needs its own decision.",
+    "options": [
+      "Add with the same rules as DMs",
+      "Wait for Gate 1"
+    ],
+    "tell": [],
+    "forYou": null
+  },
+  {
+    "id": "d-007",
+    "date": null,
+    "due": "2027-01-31",
+    "status": "Open",
+    "bet": "record",
+    "owner": "pm-record",
+    "title": "Can derived numbers be shared across brands?",
+    "decision": null,
+    "why": "Size offsets learned across fashion brands are the network moat, if brand contracts allow it.",
+    "options": [
+      "Legal review of the standard contract",
+      "Opt-in clause for new contracts"
+    ],
+    "tell": [
+      "sales"
+    ],
+    "forYou": "Don't promise cross-brand sizing in deals until legal answers."
+  },
+  {
+    "id": "d-006",
+    "date": null,
+    "due": "2027-03-01",
+    "status": "Open",
+    "bet": "support",
+    "owner": "pm-support",
+    "title": "Offer per-resolution pricing for support",
+    "decision": null,
+    "why": "Gorgias bills only on resolution, which is the easiest objection against us. It lowers revenue per ticket at first.",
+    "options": [
+      "Offer it on new deals with a higher platform fee",
+      "Keep per-ticket pricing"
+    ],
+    "tell": [
+      "sales"
+    ],
+    "forYou": "Keep quoting per-ticket pricing until March. If a deal hinges on per-resolution, bring it to the field review."
+  }
+]

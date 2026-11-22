@@ -1,0 +1,10 @@
+{
+  "name": "siena-product-os",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve@14.2.4 -l 4173 .",
+    "check": "node scripts/check.mjs",
+    "digest": "node scripts/digest.mjs"
+  }
+}

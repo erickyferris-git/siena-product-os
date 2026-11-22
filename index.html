@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siena Product OS</title>
+  <meta name="description" content="Siena's product bets, owners, metrics, decisions and team cadence in one place.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f5c4a'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>P</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#/"><span class="mark">P</span><span>Siena Product OS</span></a>
+      <span class="asof" id="asof"></span>
+    </div>
+    <nav class="wrap nav" id="nav"></nav>
+  </header>
+  <main class="wrap" id="app"><p class="muted">Loading…</p></main>
+  <footer class="wrap foot">
+    Source of truth is the <code>data/</code> folder in the repo. Edit it in Claude Code, open a pull request, and the site redeploys. Every change has an author and a date in git.
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
