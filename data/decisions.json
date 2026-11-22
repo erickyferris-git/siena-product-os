@@ -42,7 +42,7 @@
     "owner": "head-product",
     "title": "Voice waits for Gate 2",
     "decision": "Voice gets discovery only (call volume study) until Gate 2 in September 2027. Two engineers from January 2028 if it passes.",
-    "why": "Voice is a commodity without the record. Building it before the record is proven puts two engineers on a feature Sierra and Decagon already sell.",
+    "why": "Without the customer record, our voice agent would be the same as what Sierra and Decagon already sell. We build it once the record is proven.",
     "rejected": "Ship voice within 12 months (earlier draft).",
     "revisit": "Two or more upmarket deals lost in a quarter because we have no voice.",
     "tell": [
@@ -58,7 +58,7 @@
     "owner": "head-product",
     "title": "Shopping Agent is not for first-time AI traffic",
     "decision": "Build for returning shoppers, DM arrivals and anyone who names a size they wear in another brand. Not for first visits from AI apps.",
-    "why": "Our only edge is a record the shopper already built with the brand.",
+    "why": "Our advantage is history the shopper already has with the brand.",
     "rejected": "Compete with Shopify Inbox on anonymous traffic.",
     "revisit": "When shopper agents can bring a consented identity to the brand.",
     "tell": [
@@ -227,7 +227,7 @@
     "owner": "pm-record",
     "title": "Can derived numbers be shared across brands?",
     "decision": null,
-    "why": "Size offsets learned across fashion brands are the network moat, if brand contracts allow it.",
+    "why": "Size conversions learned across fashion brands would be hard for others to copy, if brand contracts allow it.",
     "options": [
       "Legal review of the standard contract",
       "Opt-in clause for new contracts"

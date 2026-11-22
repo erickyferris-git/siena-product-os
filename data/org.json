@@ -12,7 +12,7 @@
   },
   "people": [
     { "id": "head-product", "name": "Ricky Ferris", "role": "Head of Product", "owns": "The roadmap, Product OS, allocation across bets, the monthly bet review. Acting owner of the Shopping bet until the Shopping PM is named." },
-    { "id": "ceo", "name": "CEO", "role": "CEO", "owns": "Co-owns strategy. Final call on killing a bet or changing pricing." },
+    { "id": "ceo", "name": "CEO", "role": "CEO", "owns": "Co-owns strategy. Final call on stopping a bet or changing pricing." },
     { "id": "dir-eng", "name": "Director of Engineering", "role": "Director of Engineering", "owns": "Engineer assignments within the allocation, technical risk, build quality." },
     { "id": "pm-support", "name": "Support PM", "role": "Platform PM, Support agent", "owns": "Support agent (the revenue base), agent QA scoring, the support pricing bet." },
     { "id": "pm-shopping", "name": "Shopping PM", "role": "Platform PM, Shopping agent", "owns": "Shopping Agent bet, the three fashion pilots, Shopping pricing, closing out the other revenue bets." },
@@ -48,7 +48,7 @@
       "owner": "pm-shopping", "engineers": { "h1-2027": 3, "h2-2027": 4, "2028": 3 },
       "why": "The bet. Priced on revenue the brand can see, sold on top of support, and built on data only Siena holds.",
       "lessAttention": "Checkout inside chat or AI apps (Shopify does it free), payment in chat, first-time AI traffic.",
-      "changeMind": "Gate 1 fails: Siena-only recognition under 5% in pilots. Then it ships as a plain add-on and we rethink the moat."
+      "changeMind": "Gate 1 fails: Siena-only recognition under 5% in pilots. Then it ships as a basic add-on and we revisit the plan."
     },
     {
       "id": "voice", "name": "Voice agent", "stance": "Gated",

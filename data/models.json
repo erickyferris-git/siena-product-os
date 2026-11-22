@@ -1,40 +1,59 @@
 {
-  "rule": "A bet is safe from the next model only if its value is data or position the model can't get. For each bet we write down what the next Claude or ChatGPT release would have to do to make it worthless, the early signal, and what we'd do. The model check reruns the evals and reads this page within 48 hours of every major release.",
+  "rule": "For each bet: what a new AI model release would need to do to make it less valuable, the early sign, and our response. We review this within 48 hours of each major release.",
   "watch": [
-    { "id": "model-shopping", "bet": "shopping",
-      "kills": "Shopify Inbox gets helpdesk and DM history, or Klaviyo's agent starts storing conversations. A better model alone doesn't hurt: Inbox gets smarter, but still can't see the ticket or the DM.",
-      "signal": "Shopify or Klaviyo release notes mentioning helpdesk import or Instagram DMs. Siena-only recognition flat while sessions recognized by Shop sign-in grow.",
-      "response": "Make the record the thing they integrate with: offer Klaviyo two-way sync before they build it. Sell on the record and outcomes, not on chat.",
-      "helps": "Cheaper, faster models cut cost per turn. Each release, Haiku gets another try against the eval (it failed Maya's size in November).",
-      "confidence": "Medium" },
-    { "id": "model-record", "bet": "record",
-      "kills": "Shopper-side AI assistants keep their own memory (sizes, preferences) and bring it to every store, so the brand's record matters less.",
-      "signal": "Share of sessions arriving from AI agents with a shopper identity attached. Adoption of identity linking in agent checkout protocols.",
-      "response": "Be the brand-side endpoint those agents talk to: expose the record to consented shopper agents through MCP. The brand still holds returns, tickets and what was kept.",
-      "helps": "Better models use messy history better, so each fact in the record is worth more.",
-      "confidence": "High" },
-    { "id": "model-support", "bet": "support",
-      "kills": "Simple order-status and returns tickets become a free feature in Shopify Inbox with Claude-level reasoning. Already started with the September 2026 commerce blueprint.",
-      "signal": "Deals lost to Inbox or Gorgias on price. Per-ticket price falling. Order-status share of our automated tickets.",
-      "response": "Move value to resolution with order actions across helpdesks, per-resolution pricing, and the record. Don't defend the order-status ticket on price.",
-      "helps": "Higher resolution rates on hard tickets for the same cost.",
-      "confidence": "Low" },
-    { "id": "model-deploy", "bet": "deploy",
-      "kills": "Better coding agents make deployment fast for every competitor too, so three weeks stops being an edge. Yuma already advertises three days.",
-      "signal": "Competitors' advertised time to live. Deals where speed to live decided it.",
-      "response": "Use the same agents ourselves: draft the whole setup from the store and helpdesk history. Treat speed as table stakes.",
-      "helps": "Directly. Setup drafted by a model is the Q2 2027 roadmap item.",
-      "confidence": "Medium" },
-    { "id": "model-voice", "bet": "voice",
-      "kills": "Real-time voice models make a good voice agent a commodity anyone can turn on.",
-      "signal": "Cost per minute falling below $0.05. Helpdesks bundling voice agents for free.",
-      "response": "Only sell voice that reads the record. Without the record it's a partner integration, not a build.",
-      "helps": "Cheaper voice makes a 2028 build cheaper. Waiting costs little.",
-      "confidence": "Medium" }
+    {
+      "id": "model-shopping",
+      "bet": "shopping",
+      "kills": "Shopify Inbox or Klaviyo's agent gets access to support tickets and DMs. A better model alone doesn't change this, because Inbox still can't see the tickets or DMs.",
+      "signal": "Shopify or Klaviyo announce helpdesk or Instagram DM imports. Siena-only recognition stays flat while Shop sign-in recognition grows.",
+      "response": "Offer Klaviyo a two-way sync before they build their own. Sell on customer history and results, not on the chat itself.",
+      "helps": "Cheaper, faster models lower cost per turn. We retest Haiku on each release (it picked the wrong size for Maya in November).",
+      "confidence": "Medium"
+    },
+    {
+      "id": "model-record",
+      "bet": "record",
+      "kills": "Shoppers' own AI assistants remember their sizes and preferences and share them with every store, so the brand's record matters less.",
+      "signal": "More sessions arrive from AI assistants with the shopper's identity attached.",
+      "response": "Let those assistants read the brand's record, with the shopper's consent. The brand still has returns, tickets and purchase history.",
+      "helps": "Better models make better use of messy history, so each fact in the record is more useful.",
+      "confidence": "High"
+    },
+    {
+      "id": "model-support",
+      "bet": "support",
+      "kills": "Simple order-status and returns tickets become free in Shopify Inbox. This started with the September 2026 commerce blueprint.",
+      "signal": "Deals lost to Inbox or Gorgias on price. Falling price per ticket. More of our automated tickets are order status.",
+      "response": "Focus on tickets that need order changes across helpdesks, offer per-resolution pricing, and use customer history. Don't compete on price for order-status tickets.",
+      "helps": "Better resolution rates on harder tickets at the same cost.",
+      "confidence": "Low"
+    },
+    {
+      "id": "model-deploy",
+      "bet": "deploy",
+      "kills": "Better coding tools make deployment fast for competitors too. Yuma already advertises three days.",
+      "signal": "Competitors' advertised setup times. Deals decided by time to go live.",
+      "response": "Use the same tools ourselves to draft the setup from the store and helpdesk history. Treat speed as expected.",
+      "helps": "Directly. A model-drafted setup is on the roadmap for Q2 2027.",
+      "confidence": "Medium"
+    },
+    {
+      "id": "model-voice",
+      "bet": "voice",
+      "kills": "Real-time voice models make good voice agents easy for anyone to offer.",
+      "signal": "Cost per minute below $0.05. Helpdesks including voice agents for free.",
+      "response": "Only offer voice that uses the customer record. Without it, use a partner integration instead of building.",
+      "helps": "Cheaper voice models make a 2028 build cheaper, so waiting costs little.",
+      "confidence": "Medium"
+    }
   ],
   "releases": [
-    { "date": "2026-11-21", "model": "Claude 5 family (Opus 5.5, Sonnet 5.5, Haiku 5.5)", "bet": "shopping",
+    {
+      "date": "2026-11-21",
+      "model": "Claude 5 family (Opus 5.5, Sonnet 5.5, Haiku 5.5)",
+      "bet": "shopping",
       "result": "Shopping eval, 36 prompts. Judge: Opus 4.57, Sonnet 4.50, Haiku 4.27. Zero privacy failures on all three. Haiku recommended the wrong size for Maya.",
-      "action": "Sonnet 5.5 is the default. Haiku retested on the next release." }
+      "action": "Sonnet 5.5 is the default. Haiku retested on the next release."
+    }
   ]
 }

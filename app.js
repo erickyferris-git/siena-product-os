@@ -69,9 +69,9 @@ function overview() {
       <div><b>$25M</b><span>Dec 2027</span></div>
       <div><b>$50M</b><span>Dec 2028</span></div>
     </div>
-    <div class="pull">${esc(O.pull)}</div>
+    ${O.pull ? `<div class="pull">${esc(O.pull)}</div>` : ''}
 
-    <h2><span class="n">01</span>Five bets</h2>
+    <h2><span class="n">01</span>The bets</h2>
     <p>${esc(O.betsIntro)}</p>
     ${D.bets.map((b, i) => `<div class="bet-essay">
       <div class="idx">${i + 1}</div>
@@ -79,33 +79,32 @@ function overview() {
         <h3><a href="#/bets/${b.id}">${esc(b.name)}</a></h3>
         <div class="meta">${esc(personName(org, b.owner))} · ${esc(b.status)} · ${esc(b.engineers)} engineers</div>
         <p>${esc(b.thesis)}</p>
-        <p><i>Stops if:</i> ${esc(b.killRule)}</p>
+        <p><i>We change course if:</i> ${esc(b.killRule)}</p>
       </div></div>`).join('')}
 
-    <h2><span class="n">02</span>Where the money comes from</h2>
+    <h2><span class="n">02</span>Revenue</h2>
     <p>${esc(O.moneyIntro)}</p>
     <p><b>FY27, $8M to about $25M</b></p><ul>${fy('FY27')}</ul>
     <p><b>FY28, $25M to about $50M</b></p><ul>${fy('FY28')}</ul>
     <p>${esc(O.moneyRisk)}</p>
     <p>We hold engineering at today's 13 through 2027: ${esc(h1)} in the first half. Four platform PMs, three deployment PMs and a lead.</p>
 
-    <h2><span class="n">03</span>What we won't build</h2>
+    <h2><span class="n">03</span>What we're not building</h2>
     <p>${esc(O.refuseIntro)}</p>
     <ul>${D.roadmap.refused.map((r) => `<li><b>${esc(r.what)}.</b> ${esc(r.why)}</li>`).join('')}</ul>
 
-    <h2><span class="n">04</span>If the next model ships</h2>
+    <h2><span class="n">04</span>New AI models</h2>
     <p>${esc(O.modelsIntro)}</p>
-    <ul>${D.models.watch.map((w) => `<li><b>${esc(bet(w.bet).short)}, holds: ${esc(w.confidence.toLowerCase())}.</b> ${esc(w.kills.split('. ')[0])}. We'd respond: ${esc(w.response.split('. ')[0].toLowerCase())}.</li>`).join('')}</ul>
+    <ul>${D.models.watch.map((w) => `<li><b>${esc(bet(w.bet).short)}.</b> Risk: ${esc(w.kills.split('. ')[0].replace(/\.$/, ''))}. Response: ${esc(w.response.split('. ')[0].replace(/\.$/, ''))}.</li>`).join('')}</ul>
 
-    <h2><span class="n">05</span>How we run</h2>
+    <h2><span class="n">05</span>How we work</h2>
     <p>${esc(O.runIntro)}</p>
-    <ul>${D.cadence.meetings.filter((m) => !m.name.includes('PM quarter')).map((m) => `<li><b>${esc(m.name)}</b> (${esc(m.when.split(',')[0].toLowerCase())}). ${esc(m.decides)}</li>`).join('')}</ul>
+    <ul>${D.cadence.meetings.filter((m) => !m.name.includes('PM quarter')).map((m) => `<li><b>${esc(m.name)}</b> (${esc(m.when.split(',')[0])}). ${esc(m.decides)}</li>`).join('')}</ul>
     <p class="note">Owners, numbers and the week-to-week view live in <a href="#/roadmap">Roadmap</a>, <a href="#/metrics">Metrics</a> and <a href="#/team">Team</a>.</p>
 
-    <h2><span class="n">06</span>What we assumed</h2>
+    <h2><span class="n">06</span>Assumptions</h2>
     <p>${esc(O.assumedIntro)}</p>
     <ul>${org.assumptions.filter((a) => a.askFirst).map((a) => `<li><b>${esc(a.item)}:</b> ${esc(a.value)}.</li>`).join('')}</ul>
-    <div class="ed-end">§</div>
   </article>`;
 }
 
@@ -132,7 +131,7 @@ function roadmap(_, params) {
   return `${pageHead('Roadmap', esc(R.rule))}
     ${toolbar([['all', 'All bets'], ...D.bets.map((b) => [b.id, b.short])], f, '#/roadmap', 'bet')}
     <div class="board">${R.horizons.map(lane).join('')}</div>
-    <h2 class="sec">Gates <span class="mono">pass and fail written before we know the answer</span></h2>
+    <h2 class="sec">Gates</h2>
     <div class="cols-2">${R.gates.map((g) => `<div class="panel">
       <div class="panel-h"><h2>${esc(g.name)}</h2><span class="when">${fmt(g.date)}</span></div>
       <div class="panel-b"><dl class="kv">
@@ -147,9 +146,9 @@ function roadmap(_, params) {
 function bets(id) {
   if (id) return betDetail(id);
   const next = (b) => D.roadmap.items.filter((i) => i.bet === b.id && i.status !== 'Shipped').sort((a, c) => (a.date || '9').localeCompare(c.date || '9'))[0];
-  return `${pageHead('Bets', 'Five bets, one owner each. The kill metric is the number that would stop the bet.')}
+  return `${pageHead('Bets', 'Five bets, one owner each. The main metric decides whether we keep going.')}
   <div class="panel tbl"><table>
-    <thead><tr><th>Bet</th><th>Owner</th><th>Status</th><th>Kill metric</th><th>Target</th><th>Now</th><th>Next up</th><th class="num">Eng</th></tr></thead>
+    <thead><tr><th>Bet</th><th>Owner</th><th>Status</th><th>Main metric</th><th>Target</th><th>Now</th><th>Next up</th><th class="num">Eng</th></tr></thead>
     <tbody>${D.bets.map((b) => { const k = D.metrics.find((m) => m.id === b.killMetric); const n = next(b); return `<tr>
       <td class="title-cell">${betTag(b.id)} <a href="#/bets/${b.id}">${esc(b.name)}</a><div class="sub">${esc(b.kind)}</div></td>
       <td>${who(b.owner)}</td><td>${chip(b.status)}</td>
@@ -158,7 +157,7 @@ function bets(id) {
       <td class="sub" style="color:var(--ink-2)">${n ? `${esc(n.title)}<div class="sub">${n.date ? fmt(n.date) : 'Open-ended'}</div>` : ''}</td>
       <td class="num">${esc(String(b.engineers).split(' ')[0])}</td></tr>`; }).join('')}</tbody></table></div>
 
-  <h2 class="sec">Product lines <span class="mono">where the engineers go and what gets less</span></h2>
+  <h2 class="sec">Product lines</h2>
   <div class="panel tbl"><table>
     <thead><tr><th>Line</th><th>Stance</th><th>Owner</th><th class="num">H1 27</th><th class="num">H2 27</th><th class="num">2028</th><th>Why, and what would change our mind</th></tr></thead>
     <tbody>${D.org.lines.map((l) => `<tr>
@@ -185,13 +184,13 @@ function betDetail(id) {
       <dt>ARR</dt><dd>${esc(b.arr)}</dd>
       <dt>Last demo</dt><dd>${b.lastDemo ? fmt(b.lastDemo) : '<span class="faint">None logged</span>'}</dd>
       <dt>Status</dt><dd>${esc(b.statusNote)}</dd>
-      <dt>Kill rule</dt><dd><b>${esc(b.killRule)}</b></dd>
+      <dt>Change course if</dt><dd><b>${esc(b.killRule)}</b></dd>
     </dl></div></div>
     <div class="panel"><div class="panel-b"><dl class="kv">
       <dt>Customer gets</dt><dd>${esc(b.customerGets)}</dd>
       <dt>Siena gets</dt><dd>${esc(b.sienaGets)}</dd>
       <dt>For whom</dt><dd>${esc(b.forWhom)}</dd>
-      <dt>Why it holds</dt><dd>${esc(b.moat)}</dd>
+      <dt>Why others can't copy it</dt><dd>${esc(b.moat)}</dd>
     </dl></div></div>
   </div>
   ${flags.length ? `<h2 class="sec">Flags</h2><div class="panel"><div class="panel-b">${flags.map((f) => `<div class="item"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div>${esc(f.text)}</div></div>`).join('')}</div></div>` : ''}
@@ -200,10 +199,10 @@ function betDetail(id) {
   <div class="panel tbl"><table><thead><tr><th>Item</th><th>Horizon</th><th>When</th><th>Owner</th><th>Status</th></tr></thead><tbody>
   ${items.map((i) => `<tr><td class="title-cell">${esc(i.title)}${i.statusNote ? `<div class="sub">${esc(i.statusNote)}</div>` : ''}</td><td>${esc(D.roadmap.horizons.find((h) => h.quarters.includes(i.start))?.label)}</td><td class="when">${i.kind === 'dated' ? fmt(i.date) : i.gate ? `Gate ${i.gate.slice(-1)}` : 'Open-ended'}</td><td>${who(i.owner)}</td><td>${chip(i.status)}</td></tr>`).join('')}
   </tbody></table></div>
-  ${mw ? `<h2 class="sec">If the next model ships <span class="mono">holds: ${esc(mw.confidence)}</span></h2>
+  ${mw ? `<h2 class="sec">New AI models <span class="mono">risk: ${esc({High:'low',Medium:'medium',Low:'high'}[mw.confidence])}</span></h2>
   <div class="panel"><div class="panel-b"><dl class="kv">
-    <dt>What would hurt it</dt><dd>${esc(mw.kills)}</dd>
-    <dt>Early signal</dt><dd>${esc(mw.signal)}</dd>
+    <dt>Risk</dt><dd>${esc(mw.kills)}</dd>
+    <dt>Early sign</dt><dd>${esc(mw.signal)}</dd>
     <dt>Our response</dt><dd>${esc(mw.response)}</dd>
     <dt>How models help</dt><dd>${esc(mw.helps)}</dd>
   </dl></div></div>` : ''}
@@ -216,7 +215,7 @@ function metricTable(ms) {
   return `<div class="panel tbl"><table>
     <thead><tr><th>Metric</th><th>Target</th><th>Now</th><th>Status</th><th>Who acts</th></tr></thead>
     <tbody>${ms.map((m) => `<tr>
-      <td class="title-cell">${scopeTag(m.scope)} ${esc(m.name)}${m.kill ? ' <span class="chip bad plain">kill</span>' : ''}
+      <td class="title-cell">${scopeTag(m.scope)} ${esc(m.name)}${m.kill ? ' <span class="chip plain">main</span>' : ''}
         <details class="row-more"><summary>Definition and action</summary><div>${esc(m.definition)}<br><b>When it moves:</b> ${esc(m.whenMoves)}<br><span class="sub">Source: ${esc(m.source)}</span></div></details></td>
       <td style="max-width:260px">${esc(m.target)}</td>
       <td style="max-width:220px">${m.current ? esc(m.current) : '<span class="faint">None yet</span>'}${m.currentNote ? `<div class="sub">${esc(m.currentNote)}</div>` : ''}</td>
@@ -227,7 +226,7 @@ function metrics(_, params) {
   const s = params.get('scope') || 'all';
   const ms = s === 'all' ? D.metrics : D.metrics.filter((m) => m.scope === s || (s === 'lines' && !bet(m.scope) && m.scope !== 'company'));
   const nb = D.metrics.filter((m) => m.status === 'No baseline').length;
-  return `${pageHead('Metrics', `Every number has a definition, a target and one person who acts when it moves. ${nb} of ${D.metrics.length} have no baseline yet; December fills them. Shopping numbers come from build and eval traffic until pilots start.`)}
+  return `${pageHead('Metrics', `Every number has a definition, a target and one person who acts when it moves. ${nb} of ${D.metrics.length} have no baseline yet; we fill them in December. Shopping numbers come from build and eval traffic until pilots start.`)}
     ${toolbar([['all', 'All'], ['company', 'Company'], ['|'], ...D.bets.map((b) => [b.id, b.short]), ['|'], ['lines', 'Product lines']], s, '#/metrics', 'scope')}
     ${metricTable(ms)}`;
 }
@@ -262,7 +261,7 @@ function team() {
   const C = D.cadence;
   const ppl = D.org.people.filter((p) => p.id.startsWith('pm-') || p.id.startsWith('dep-') || p.id === 'head-product');
   const groups = [['Weekly', ['Weekly']], ['Monthly', ['Monthly', 'On every major model release']], ['Quarterly', ['Quarterly']]];
-  return `${pageHead('Team', 'Who owns what, the flags Product OS raises from the data, and the rhythm the team runs on.')}
+  return `${pageHead('Team', 'Who owns what, flags from the data, and the meeting schedule.')}
   <div class="panel tbl"><table>
     <thead><tr><th>Person</th><th>Owns</th><th>Bets</th><th>Acts on</th><th>Flags</th></tr></thead>
     <tbody>${ppl.map((p) => {
@@ -276,7 +275,7 @@ function team() {
         <td style="max-width:280px">${fl.length ? fl.map((f) => `<div class="item"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div class="sub" style="color:var(--ink-2)">${esc(f.text)}</div></div>`).join('') : '<span class="chip good">Clear</span>'}</td></tr>`;
     }).join('')}</tbody></table></div>
 
-  <h2 class="sec">How we run <span class="mono">every meeting writes back to this site</span></h2>
+  <h2 class="sec">Meetings <span class="mono">owners update this site after each one</span></h2>
   <div class="rhythm">${groups.map(([label, rhythms]) => `<div class="panel"><div class="panel-h"><h2>${label}</h2></div><div class="panel-b">
     ${C.meetings.filter((m) => rhythms.includes(m.rhythm)).map((m) => `<div class="meet"><b>${esc(m.name)}</b><span class="mono">${esc(m.when)}</span>
       <p><b>Decides:</b> ${esc(m.decides)}</p><p class="sub"><b>Writes back:</b> ${esc(m.writesBack)}</p></div>`).join('')}
@@ -301,7 +300,7 @@ function updates(_, params) {
       <thead><tr><th>Update</th><th>Type</th><th>Date</th><th>Can I sell it?</th><th>What changes for you</th></tr></thead>
       <tbody>${us.map((u) => `<tr><td class="title-cell">${esc(u.title)}<div class="sub">${esc(line(u.line)?.name ?? u.line)}</div></td><td>${chip(u.type)}</td><td class="when">${fmt(u.date)}</td><td>${chip(u.sell)}</td><td class="sub" style="color:var(--ink-2);max-width:380px">${esc(u.forYou)}</td></tr>`).join('')}</tbody>
     </table></div>
-    <h2 class="sec">How everyone finds out</h2>
+    <h2 class="sec">How people stay informed</h2>
     <div class="panel"><div class="panel-b">${D.cadence.comms.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>`;
 }
 

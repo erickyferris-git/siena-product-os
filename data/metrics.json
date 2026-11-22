@@ -17,7 +17,7 @@
 
   { "id": "siena-only-recognition", "name": "Siena-only recognition", "level": "bet", "scope": "shopping", "kill": true,
     "definition": "Share of shopping chat sessions where the shopper is known through Siena data alone (DM token, Instagram link), not Shopify sign-in or Klaviyo.",
-    "target": "15% or more at day 90. Under 5% kills the bet.", "current": null, "currentNote": "No shopper traffic yet. The demo store shows it working on DM-link sessions only.", "status": "No baseline",
+    "target": "15% or more at day 90. Under 5% means we change course.", "current": null, "currentNote": "No shopper traffic yet. The demo store shows it working on DM-link sessions only.", "status": "No baseline",
     "source": "Shopping Agent /admin/metrics, recognition by source", "actor": "pm-shopping", "whenMoves": "Low: push DM link volume with the Channels PM. Still under 5% at day 90: stop the premium version.",
     "updated": "2026-11-21" },
   { "id": "context-used", "name": "Context used", "level": "bet", "scope": "shopping",
@@ -95,7 +95,7 @@
   { "id": "dm-links-per-brand", "name": "DM links sent per brand", "level": "line", "scope": "social",
     "definition": "Product links with a Siena token sent from DMs, per brand per month.",
     "target": "500 per pilot brand per month", "current": null, "status": "No baseline",
-    "source": "Social Agent link log", "actor": "pm-channels", "whenMoves": "Low: Siena-only recognition can't reach 15%. This is the input the kill metric depends on.",
+    "source": "Social Agent link log", "actor": "pm-channels", "whenMoves": "Low: Siena-only recognition can't reach 15%. Siena-only recognition depends on it.",
     "updated": "2026-11-22" },
   { "id": "shopping-attach", "name": "Shopping attach", "level": "line", "scope": "shopping",
     "definition": "Share of existing customers paying for the Shopping Agent.",

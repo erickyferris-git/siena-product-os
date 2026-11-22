@@ -8,11 +8,11 @@
     "H1 2028",
     "H2 2028"
   ],
-  "rule": "Now is committed. Next is unlocked by Gate 1, Later by Gate 2. Dated work carries a date and a slip is news. Open-ended work carries its gate instead, so nobody promises a month we can't keep.",
+  "rule": "Now is committed. Next starts after Gate 1 (April 2027). Later starts after Gate 2 (September 2027). Items with a known scope have a date. Open-ended items are tied to a gate instead of a date.",
   "gates": [
     {
       "id": "gate-1",
-      "name": "Gate 1: the record sells",
+      "name": "Gate 1: pilot results",
       "date": "2027-04-15",
       "owner": "head-product",
       "criteria": [
@@ -22,11 +22,11 @@
         "Zero privacy failures"
       ],
       "pass": "Fund the support plus shopping bundle launch in June. Shopping goes to 4 engineers in H2.",
-      "fail": "Sell shopping as a plain add-on at a lower price. Stop the premium roadmap and rethink the moat with the CEO."
+      "fail": "Sell shopping as a basic add-on at a lower price, and revisit the plan with the CEO."
     },
     {
       "id": "gate-2",
-      "name": "Gate 2: the plan holds",
+      "name": "Gate 2: September review",
       "date": "2027-09-15",
       "owner": "head-product",
       "criteria": [
@@ -316,8 +316,8 @@
       "revisit": "If Shopify charges for it"
     },
     {
-      "what": "Chasing first-time AI shopping traffic",
-      "why": "Our only edge is a record the shopper already built with the brand. A first-time visitor has none, and Shopify Inbox serves them as well.",
+      "what": "First-time AI shopping traffic",
+      "why": "Our advantage is history a shopper already has with the brand. First-time visitors have none, and Shopify Inbox serves them well.",
       "revisit": "When shopper agents can bring a consented identity to the brand"
     },
     {
@@ -349,7 +349,7 @@
         "Q4 2026",
         "Q1 2027"
       ],
-      "note": "Building or committed. Ends at Gate 1."
+      "note": "In progress or committed, through Gate 1."
     },
     {
       "id": "next",
@@ -358,7 +358,7 @@
         "Q2 2027",
         "Q3 2027"
       ],
-      "note": "Unlocked by Gate 1 on Apr 15, 2027. Ends at Gate 2.",
+      "note": "Starts after Gate 1 on Apr 15, 2027.",
       "gate": "gate-1"
     },
     {
@@ -369,7 +369,7 @@
         "H1 2028",
         "H2 2028"
       ],
-      "note": "Unlocked by Gate 2 on Sep 15, 2027. Direction, not commitment.",
+      "note": "Starts after Gate 2 on Sep 15, 2027. Direction, not a commitment.",
       "gate": "gate-2"
     }
   ]

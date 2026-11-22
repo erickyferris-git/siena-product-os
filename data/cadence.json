@@ -1,69 +1,173 @@
 {
-  "principle": "Three standing meetings a week at most. Every meeting ends with a write-back to Product OS, and the write-back is how everyone else finds out. If it isn't in Product OS, it isn't decided.",
+  "principle": "Up to three regular meetings a week. After each meeting, the owner updates Product OS, so decisions are visible to everyone.",
   "meetings": [
-    { "id": "m-metrics", "rhythm": "Weekly", "name": "Numbers review", "when": "Monday, 30 min",
-      "who": ["head-product", "pm-support", "pm-shopping", "pm-record", "pm-channels", "dep-lead", "dir-eng"],
+    {
+      "id": "m-metrics",
+      "rhythm": "Weekly",
+      "name": "Numbers review",
+      "when": "Monday, 30 min",
+      "who": [
+        "head-product",
+        "pm-support",
+        "pm-shopping",
+        "pm-record",
+        "pm-channels",
+        "dep-lead",
+        "dir-eng"
+      ],
       "input": "Each PM updates their metrics and bet status in Product OS by Monday 10am. The meeting reads it, nobody presents.",
       "decides": "Each bet's status for the week (On track, At risk, Off track) and who acts on any metric that moved past its trigger.",
-      "writesBack": "bets.json status and note, metrics.json current values, a decision entry for any call made." },
-    { "id": "m-demo", "rhythm": "Weekly", "name": "Demo day", "when": "Thursday, 45 min, open to the company",
-      "who": ["head-product", "pm-support", "pm-shopping", "pm-record", "pm-channels", "dep-lead", "dir-eng", "Sales, CS and deployment (optional)"],
+      "writesBack": "bets.json status and note, metrics.json current values, a decision entry for any call made."
+    },
+    {
+      "id": "m-demo",
+      "rhythm": "Weekly",
+      "name": "Demo day",
+      "when": "Thursday, 45 min, open to the company",
+      "who": [
+        "head-product",
+        "pm-support",
+        "pm-shopping",
+        "pm-record",
+        "pm-channels",
+        "dep-lead",
+        "dir-eng",
+        "Sales, CS and deployment (optional)"
+      ],
       "input": "Each PM shows what they built that week, live, on a real store or a real customer's data. No slides. Four minutes each.",
       "decides": "Ship, hold or cut for anything ready. Sellers ask questions here instead of in DMs.",
-      "writesBack": "updates.json (shipped, coming, cut with a sell-it status) and lastDemo on each bet." },
-    { "id": "m-digest", "rhythm": "Weekly", "name": "Friday digest (no meeting)", "when": "Friday, automatic",
-      "who": ["Everyone"],
+      "writesBack": "updates.json (shipped, coming, cut with a sell-it status) and lastDemo on each bet."
+    },
+    {
+      "id": "m-digest",
+      "rhythm": "Weekly",
+      "name": "Friday digest (no meeting)",
+      "when": "Friday, automatic",
+      "who": [
+        "Everyone"
+      ],
       "input": "scripts/digest.mjs reads the week's decisions and updates.",
-      "decides": "Nothing. It tells.",
-      "writesBack": "Posted to #product-updates. Shipped, coming, cut, decided, and what changes for sales, deployment and CS." },
-    { "id": "m-bet", "rhythm": "Monthly", "name": "Bet review", "when": "First Tuesday, 60 min",
-      "who": ["head-product", "ceo", "dir-eng", "dep-lead", "Each bet owner for their 10 minutes", "Head of sales"],
-      "input": "The bet page in Product OS: metrics against target, kill metric, model watch, open decisions.",
-      "decides": "Continue, change or kill each bet. Engineer moves within the quarter's allocation. Open decisions past due get decided in the room.",
-      "writesBack": "decisions.json entries, bet status, allocation changes in org.json." },
-    { "id": "m-field", "rhythm": "Monthly", "name": "Field review", "when": "Third Wednesday, 45 min",
-      "who": ["head-product", "dep-lead", "dep-pms", "Head of sales", "Head of CS"],
+      "decides": "Nothing. It is a summary.",
+      "writesBack": "Posted to #product-updates. Shipped, coming, cut, decided, and what changes for sales, deployment and CS."
+    },
+    {
+      "id": "m-bet",
+      "rhythm": "Monthly",
+      "name": "Bet review",
+      "when": "First Tuesday, 60 min",
+      "who": [
+        "head-product",
+        "ceo",
+        "dir-eng",
+        "dep-lead",
+        "Each bet owner for their 10 minutes",
+        "Head of sales"
+      ],
+      "input": "The bet page in Product OS: metrics against target, main metric, AI model risks, open decisions.",
+      "decides": "Continue, change or stop each bet. Engineer moves within the quarter's allocation. Open decisions past due get decided in the room.",
+      "writesBack": "decisions.json entries, bet status, allocation changes in org.json."
+    },
+    {
+      "id": "m-field",
+      "rhythm": "Monthly",
+      "name": "Field review",
+      "when": "Third Wednesday, 45 min",
+      "who": [
+        "head-product",
+        "dep-lead",
+        "dep-pms",
+        "Head of sales",
+        "Head of CS"
+      ],
       "input": "Top 10 asks from deals and live customers, with deal size. Deals lost with a product reason.",
-      "decides": "Yes, no or not now on each ask, with a reason. Nothing is left as maybe.",
-      "writesBack": "A decision entry per answer, so the seller who asked can find it." },
-    { "id": "m-model", "rhythm": "On every major model release", "name": "Model check", "when": "Within 48 hours of release",
-      "who": ["pm-shopping", "pm-support", "dir-eng"],
+      "decides": "Yes, no or later on each request, with a reason.",
+      "writesBack": "A decision entry per answer, so the seller who asked can find it."
+    },
+    {
+      "id": "m-model",
+      "rhythm": "On every major model release",
+      "name": "Model check",
+      "when": "Within 48 hours of release",
+      "who": [
+        "pm-shopping",
+        "pm-support",
+        "dir-eng"
+      ],
       "input": "The eval suites rerun on the new model. The model watch page lists what each bet is watching for.",
-      "decides": "Switch models or not. Whether any bet's tripwire fired.",
-      "writesBack": "models.json release log and any tripwire hit, plus a decision entry if the model changes." },
-    { "id": "m-quarter", "rhythm": "Quarterly", "name": "Roadmap and allocation", "when": "Half day, the week before the quarter",
-      "who": ["head-product", "ceo", "dir-eng", "All PMs", "dep-lead", "Heads of sales, CS and growth"],
+      "decides": "Whether to switch models, and whether any bet is affected.",
+      "writesBack": "models.json release log, any bet affected, plus a decision entry if the model changes."
+    },
+    {
+      "id": "m-quarter",
+      "rhythm": "Quarterly",
+      "name": "Roadmap and allocation",
+      "when": "Half day, the week before the quarter",
+      "who": [
+        "head-product",
+        "ceo",
+        "dir-eng",
+        "All PMs",
+        "dep-lead",
+        "Heads of sales, CS and growth"
+      ],
       "input": "Each bet owner brings one page in Product OS: what moved, what didn't, what they'd change. Gate results when a gate falls in the quarter.",
-      "decides": "Gates passed or failed. Bets added or killed. Engineers by area for the next quarter. What sales can sell next quarter.",
-      "writesBack": "roadmap.json, bets.json, org.json allocation, and the quarter's decisions." },
-    { "id": "m-pm", "rhythm": "Quarterly", "name": "PM quarter review", "when": "One hour per PM",
-      "who": ["head-product", "Each PM"],
+      "decides": "Gates passed or failed. Bets added or stopped. Engineers by area for the next quarter. What sales can sell next quarter.",
+      "writesBack": "roadmap.json, bets.json, org.json allocation, and the quarter's decisions."
+    },
+    {
+      "id": "m-pm",
+      "rhythm": "Quarterly",
+      "name": "PM quarter review",
+      "when": "One hour per PM",
+      "who": [
+        "head-product",
+        "Each PM"
+      ],
       "input": "Their bet's numbers, demo log and decisions made over the quarter.",
       "decides": "Scope for next quarter, and anything the PM should stop owning.",
-      "writesBack": "Owner changes in bets.json and org.json." }
+      "writesBack": "Owner changes in bets.json and org.json."
+    }
   ],
   "review": {
     "title": "Reviewing a PM's work without a PRD",
     "points": [
-      "The bet page is the brief. Problem, who it's for, metric, target, kill rule, on one screen. If a PM can't fill it, the work isn't ready to build.",
-      "Review the build, not a document. In the weekly 1:1 we open the live thing and the pull request, and use it as a customer would.",
-      "Every shopper-facing agent has an eval. A change ships when the eval holds or improves, and the PM can say which prompts moved and why.",
-      "Ask for the number before the story. What moved this week, and what the PM did about it.",
-      "Decisions are written as they're made, with what was rejected. Reading a PM's decision log shows their judgment better than a spec."
+      "The bet page is the brief: problem, who it's for, metric, target and when we'd change course. If a PM can't fill it in, the work isn't ready.",
+      "We review the working product, not a document. In the weekly 1:1 we use it the way a customer would.",
+      "Each shopper-facing agent has a test set. A change ships when test results hold or improve.",
+      "We look at the numbers first: what changed this week and what the PM did about it.",
+      "Decisions are recorded when they are made, including what was rejected."
     ]
   },
   "signals": {
-    "title": "Spotting a PM off track before the quarter ends",
-    "intro": "Product OS flags these on the Team page from the data itself. Two flags on the same PM in a month means a conversation that week, not at quarter end.",
+    "title": "Spotting problems early",
+    "intro": "Product OS shows these flags on the Team page, based on the data. Two flags for the same PM in a month means a conversation that week.",
     "list": [
-      { "flag": "No demo in 14 days", "why": "Builders show work weekly. Two missed demos means stuck or building the wrong thing." },
-      { "flag": "Metric not updated in 14 days", "why": "The PM has stopped looking, or the number is bad." },
-      { "flag": "At risk two weeks running", "why": "One week is noise. Two is a trend that needs a plan." },
-      { "flag": "Open decision past due", "why": "Undecided calls block engineers and sellers." },
-      { "flag": "Bet has no baseline 30 days after start", "why": "We can't tell if it works." },
-      { "flag": "Eval score dropped 0.2 or more", "why": "Quality slipped and nobody said so." }
+      {
+        "flag": "No demo in 14 days",
+        "why": "Builders show work weekly. Two missed demos means stuck or building the wrong thing."
+      },
+      {
+        "flag": "Metric not updated in 14 days",
+        "why": "The PM has stopped looking, or the number is bad."
+      },
+      {
+        "flag": "At risk two weeks running",
+        "why": "One week is noise. Two is a trend that needs a plan."
+      },
+      {
+        "flag": "Open decision past due",
+        "why": "Undecided calls block engineers and sellers."
+      },
+      {
+        "flag": "Bet has no baseline 30 days after start",
+        "why": "We can't tell if it works."
+      },
+      {
+        "flag": "Eval score dropped 0.2 or more",
+        "why": "Quality slipped and nobody said so."
+      }
     ],
-    "action": "First flag: raised in the 1:1 with the data on screen. Second: the PM brings a one-screen recovery plan to the next numbers review. Still off at the monthly bet review: scope cut or owner change, decided and written in the log."
+    "action": "First flag: discuss in the weekly 1:1. Second: the PM brings a short plan to the next numbers review. Still unresolved at the monthly bet review: reduce scope or change the owner, and record the decision."
   },
   "deployment": {
     "title": "Deployment sits under product. What that changes",
@@ -77,11 +181,11 @@
   "comms": {
     "title": "How sales, deployment and CS find out without asking",
     "points": [
-      "The Updates page is the one place for what shipped, what's coming, and what got cut, each with a sell-it status: Sell it, Pilot only, Don't sell yet, Not happening.",
-      "Every decision names who must know and says what changes for them in one line.",
-      "The Friday digest posts the week's updates and decisions to #product-updates automatically.",
-      "Demo day is open to the company and recorded.",
-      "Sellers check the Roadmap page for dates. Dated work has a date. Open-ended work shows its gate, so nobody promises a month we can't keep."
+      "The Updates page lists what shipped, what's coming and what was cut, with whether sales can sell it.",
+      "Each decision says who needs to know and what changes for them.",
+      "A summary of the week's updates and decisions is posted to #product-updates every Friday.",
+      "Demo day is open to everyone and recorded.",
+      "The Roadmap shows dates for items with a known scope, and the gate for open-ended items."
     ]
   }
 }
