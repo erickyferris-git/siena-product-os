@@ -1,53 +1,376 @@
 {
-  "quarters": ["Q4 2026", "Q1 2027", "Q2 2027", "Q3 2027", "Q4 2027", "H1 2028", "H2 2028"],
-  "rule": "Dated work has a known destination, so it gets a date and a slip is news. Open-ended work has no honest date, so it gets a gate: what we must see, by when, and what happens if we don't. Gates are dated; outcomes are not.",
+  "quarters": [
+    "Q4 2026",
+    "Q1 2027",
+    "Q2 2027",
+    "Q3 2027",
+    "Q4 2027",
+    "H1 2028",
+    "H2 2028"
+  ],
+  "rule": "Now is committed. Next is unlocked by Gate 1, Later by Gate 2. Dated work carries a date and a slip is news. Open-ended work carries its gate instead, so nobody promises a month we can't keep.",
   "gates": [
-    { "id": "gate-1", "name": "Gate 1: the record sells", "date": "2027-04-15", "owner": "head-product",
-      "criteria": ["Siena-only recognition 15% or more across 3 pilots", "Context used 40% or more (judged)", "Add-to-cart lift 20% or more", "Zero privacy failures"],
+    {
+      "id": "gate-1",
+      "name": "Gate 1: the record sells",
+      "date": "2027-04-15",
+      "owner": "head-product",
+      "criteria": [
+        "Siena-only recognition 15% or more across 3 pilots",
+        "Context used 40% or more (judged)",
+        "Add-to-cart lift 20% or more",
+        "Zero privacy failures"
+      ],
       "pass": "Fund the support plus shopping bundle launch in June. Shopping goes to 4 engineers in H2.",
-      "fail": "Sell shopping as a plain add-on at a lower price. Stop the premium roadmap and rethink the moat with the CEO." },
-    { "id": "gate-2", "name": "Gate 2: the plan holds", "date": "2027-09-15", "owner": "head-product",
-      "criteria": ["25 or more brands paying for Shopping", "Fit returns down 25% at pilot brands", "Median go-live 28 days or less", "Median call volume 500 a month or more at subscription brands"],
+      "fail": "Sell shopping as a plain add-on at a lower price. Stop the premium roadmap and rethink the moat with the CEO."
+    },
+    {
+      "id": "gate-2",
+      "name": "Gate 2: the plan holds",
+      "date": "2027-09-15",
+      "owner": "head-product",
+      "criteria": [
+        "25 or more brands paying for Shopping",
+        "Fit returns down 25% at pilot brands",
+        "Median go-live 28 days or less",
+        "Median call volume 500 a month or more at subscription brands"
+      ],
       "pass": "Two engineers to voice from January 2028. Plan FY28 hires for voice and the record.",
-      "fail": "No voice build. The two engineers stay on Shopping and deployment, and FY28 is replanned around attach." }
+      "fail": "No voice build. The two engineers stay on Shopping and deployment, and FY28 is replanned around attach."
+    }
   ],
   "items": [
-    { "id": "r-sa-v1", "bet": "shopping", "title": "Shopping Agent v1 on a real store", "kind": "dated", "start": "Q4 2026", "end": "Q4 2026", "date": "2026-11-21", "status": "Shipped", "owner": "head-product" },
-    { "id": "r-sa-pilots", "bet": "shopping", "title": "Three 90-day fashion pilots", "kind": "dated", "start": "Q1 2027", "end": "Q1 2027", "date": "2027-01-11", "status": "Planned", "owner": "pm-shopping" },
-    { "id": "r-sa-judge", "bet": "shopping", "title": "Judge-based context-used metric on live traffic", "kind": "dated", "start": "Q1 2027", "end": "Q1 2027", "date": "2027-01-31", "status": "Planned", "owner": "pm-shopping" },
-    { "id": "r-sa-pricing", "bet": "shopping", "title": "Pricing on assisted orders, with holdout tests", "kind": "open", "start": "Q1 2027", "end": "Q2 2027", "gate": "gate-1", "status": "Exploring", "owner": "pm-shopping" },
-    { "id": "r-sa-bundle", "bet": "shopping", "title": "Support plus shopping bundle launch", "kind": "dated", "start": "Q2 2027", "end": "Q2 2027", "date": "2027-06-15", "gate": "gate-1", "status": "Planned", "owner": "pm-shopping" },
-    { "id": "r-sa-fitlearn", "bet": "shopping", "title": "Size map learned from kept and returned sizes", "kind": "open", "start": "Q2 2027", "end": "Q3 2027", "gate": "gate-1", "status": "Exploring", "owner": "pm-shopping" },
-    { "id": "r-sa-attach", "bet": "shopping", "title": "Shopping rollouts to 50 existing customers", "kind": "dated", "start": "Q3 2027", "end": "Q4 2027", "date": "2027-12-15", "status": "Planned", "owner": "dep-lead" },
-
-    { "id": "r-rec-dm", "bet": "record", "title": "DM fact capture in the Social Agent", "kind": "dated", "start": "Q1 2027", "end": "Q1 2027", "date": "2027-03-01", "status": "Planned", "owner": "pm-channels" },
-    { "id": "r-rec-loop", "bet": "record", "title": "Loop returns into the record", "kind": "dated", "start": "Q1 2027", "end": "Q2 2027", "date": "2027-04-30", "status": "Planned", "owner": "pm-record" },
-    { "id": "r-rec-subs", "bet": "record", "title": "Recharge and Skio subscriptions into the record", "kind": "dated", "start": "Q2 2027", "end": "Q2 2027", "date": "2027-06-30", "status": "Planned", "owner": "pm-record" },
-    { "id": "r-rec-yotpo", "bet": "record", "title": "Yotpo review fit comments into the record", "kind": "dated", "start": "Q3 2027", "end": "Q3 2027", "date": "2027-09-30", "status": "Planned", "owner": "pm-record" },
-    { "id": "r-rec-insights", "bet": "record", "title": "Product-question and voice-of-customer views read from the record", "kind": "open", "start": "Q3 2027", "end": "Q4 2027", "status": "Exploring", "owner": "pm-record" },
-    { "id": "r-rec-network", "bet": "record", "title": "Cross-brand size offsets", "kind": "open", "start": "H1 2028", "end": "H2 2028", "gate": "gate-2", "status": "Blocked", "statusNote": "Needs a legal read on brand contracts first", "owner": "pm-record" },
-
-    { "id": "r-sup-baseline", "bet": "support", "title": "Retention and resolution baseline in Product OS", "kind": "dated", "start": "Q4 2026", "end": "Q4 2026", "date": "2026-12-18", "status": "In progress", "owner": "pm-support" },
-    { "id": "r-sup-qa", "bet": "support", "title": "QA scoring moves into the support agent", "kind": "dated", "start": "Q1 2027", "end": "Q1 2027", "date": "2027-03-31", "status": "Planned", "owner": "pm-support" },
-    { "id": "r-sup-resolution", "bet": "support", "title": "Per-resolution pricing option", "kind": "open", "start": "Q1 2027", "end": "Q2 2027", "status": "Exploring", "owner": "pm-support" },
-    { "id": "r-sup-peak", "bet": "support", "title": "Holiday 2027 peak readiness", "kind": "dated", "start": "Q3 2027", "end": "Q4 2027", "date": "2027-10-31", "status": "Planned", "owner": "pm-support" },
-
-    { "id": "r-dep-baseline", "bet": "deploy", "title": "Days-to-live baseline from the last 20 go-lives", "kind": "dated", "start": "Q4 2026", "end": "Q4 2026", "date": "2026-12-11", "status": "In progress", "owner": "dep-lead" },
-    { "id": "r-dep-templates", "bet": "deploy", "title": "Apparel and subscription deployment templates", "kind": "dated", "start": "Q1 2027", "end": "Q1 2027", "date": "2027-03-15", "status": "Planned", "owner": "dep-lead" },
-    { "id": "r-dep-auto", "bet": "deploy", "title": "Agent setup drafted from store and helpdesk history", "kind": "open", "start": "Q2 2027", "end": "Q2 2027", "status": "Exploring", "owner": "dep-lead" },
-    { "id": "r-dep-21", "bet": "deploy", "title": "Median go-live at 21 days", "kind": "dated", "start": "Q2 2027", "end": "Q2 2027", "date": "2027-06-30", "status": "Planned", "owner": "dep-lead" },
-
-    { "id": "r-voice-study", "bet": "voice", "title": "Call volume study by category", "kind": "dated", "start": "Q2 2027", "end": "Q2 2027", "date": "2027-06-30", "status": "Planned", "owner": "pm-channels" },
-    { "id": "r-voice-beta", "bet": "voice", "title": "Voice beta with 5 subscription brands", "kind": "open", "start": "H1 2028", "end": "H1 2028", "gate": "gate-2", "status": "Not started", "owner": "pm-channels" },
-    { "id": "r-voice-ga", "bet": "voice", "title": "Voice GA", "kind": "open", "start": "H1 2028", "end": "H2 2028", "gate": "gate-2", "status": "Not started", "owner": "pm-channels" }
+    {
+      "id": "r-sa-v1",
+      "bet": "shopping",
+      "title": "Shopping Agent v1 on a real store",
+      "kind": "dated",
+      "start": "Q4 2026",
+      "end": "Q4 2026",
+      "date": "2026-11-21",
+      "status": "Shipped",
+      "owner": "head-product"
+    },
+    {
+      "id": "r-sa-pilots",
+      "bet": "shopping",
+      "title": "Three 90-day fashion pilots",
+      "kind": "dated",
+      "start": "Q1 2027",
+      "end": "Q1 2027",
+      "date": "2027-01-11",
+      "status": "Planned",
+      "owner": "pm-shopping"
+    },
+    {
+      "id": "r-sa-judge",
+      "bet": "shopping",
+      "title": "Judge-based context-used metric on live traffic",
+      "kind": "dated",
+      "start": "Q1 2027",
+      "end": "Q1 2027",
+      "date": "2027-01-31",
+      "status": "Planned",
+      "owner": "pm-shopping"
+    },
+    {
+      "id": "r-sa-pricing",
+      "bet": "shopping",
+      "title": "Pricing on assisted orders, with holdout tests",
+      "kind": "open",
+      "start": "Q1 2027",
+      "end": "Q2 2027",
+      "gate": "gate-1",
+      "status": "Exploring",
+      "owner": "pm-shopping"
+    },
+    {
+      "id": "r-sa-bundle",
+      "bet": "shopping",
+      "title": "Support plus shopping bundle launch",
+      "kind": "dated",
+      "start": "Q2 2027",
+      "end": "Q2 2027",
+      "date": "2027-06-15",
+      "gate": "gate-1",
+      "status": "Planned",
+      "owner": "pm-shopping"
+    },
+    {
+      "id": "r-sa-fitlearn",
+      "bet": "shopping",
+      "title": "Size map learned from kept and returned sizes",
+      "kind": "open",
+      "start": "Q2 2027",
+      "end": "Q3 2027",
+      "gate": "gate-1",
+      "status": "Exploring",
+      "owner": "pm-shopping"
+    },
+    {
+      "id": "r-sa-attach",
+      "bet": "shopping",
+      "title": "Shopping rollouts to 50 existing customers",
+      "kind": "dated",
+      "start": "Q3 2027",
+      "end": "Q4 2027",
+      "date": "2027-12-15",
+      "status": "Planned",
+      "owner": "dep-lead"
+    },
+    {
+      "id": "r-rec-dm",
+      "bet": "record",
+      "title": "DM fact capture in the Social Agent",
+      "kind": "dated",
+      "start": "Q1 2027",
+      "end": "Q1 2027",
+      "date": "2027-03-01",
+      "status": "Planned",
+      "owner": "pm-channels"
+    },
+    {
+      "id": "r-rec-loop",
+      "bet": "record",
+      "title": "Loop returns into the record",
+      "kind": "dated",
+      "start": "Q1 2027",
+      "end": "Q2 2027",
+      "date": "2027-04-30",
+      "status": "Planned",
+      "owner": "pm-record"
+    },
+    {
+      "id": "r-rec-subs",
+      "bet": "record",
+      "title": "Recharge and Skio subscriptions into the record",
+      "kind": "dated",
+      "start": "Q2 2027",
+      "end": "Q2 2027",
+      "date": "2027-06-30",
+      "status": "Planned",
+      "owner": "pm-record"
+    },
+    {
+      "id": "r-rec-yotpo",
+      "bet": "record",
+      "title": "Yotpo review fit comments into the record",
+      "kind": "dated",
+      "start": "Q3 2027",
+      "end": "Q3 2027",
+      "date": "2027-09-30",
+      "status": "Planned",
+      "owner": "pm-record"
+    },
+    {
+      "id": "r-rec-insights",
+      "bet": "record",
+      "title": "Product-question and voice-of-customer views read from the record",
+      "kind": "open",
+      "start": "Q3 2027",
+      "end": "Q4 2027",
+      "status": "Exploring",
+      "owner": "pm-record"
+    },
+    {
+      "id": "r-rec-network",
+      "bet": "record",
+      "title": "Cross-brand size offsets",
+      "kind": "open",
+      "start": "H1 2028",
+      "end": "H2 2028",
+      "gate": "gate-2",
+      "status": "Blocked",
+      "statusNote": "Needs a legal read on brand contracts first",
+      "owner": "pm-record"
+    },
+    {
+      "id": "r-sup-baseline",
+      "bet": "support",
+      "title": "Retention and resolution baseline in Product OS",
+      "kind": "dated",
+      "start": "Q4 2026",
+      "end": "Q4 2026",
+      "date": "2026-12-18",
+      "status": "In progress",
+      "owner": "pm-support"
+    },
+    {
+      "id": "r-sup-qa",
+      "bet": "support",
+      "title": "QA scoring moves into the support agent",
+      "kind": "dated",
+      "start": "Q1 2027",
+      "end": "Q1 2027",
+      "date": "2027-03-31",
+      "status": "Planned",
+      "owner": "pm-support"
+    },
+    {
+      "id": "r-sup-resolution",
+      "bet": "support",
+      "title": "Per-resolution pricing option",
+      "kind": "open",
+      "start": "Q1 2027",
+      "end": "Q2 2027",
+      "status": "Exploring",
+      "owner": "pm-support"
+    },
+    {
+      "id": "r-sup-peak",
+      "bet": "support",
+      "title": "Holiday 2027 peak readiness",
+      "kind": "dated",
+      "start": "Q3 2027",
+      "end": "Q4 2027",
+      "date": "2027-10-31",
+      "status": "Planned",
+      "owner": "pm-support"
+    },
+    {
+      "id": "r-dep-baseline",
+      "bet": "deploy",
+      "title": "Days-to-live baseline from the last 20 go-lives",
+      "kind": "dated",
+      "start": "Q4 2026",
+      "end": "Q4 2026",
+      "date": "2026-12-11",
+      "status": "In progress",
+      "owner": "dep-lead"
+    },
+    {
+      "id": "r-dep-templates",
+      "bet": "deploy",
+      "title": "Apparel and subscription deployment templates",
+      "kind": "dated",
+      "start": "Q1 2027",
+      "end": "Q1 2027",
+      "date": "2027-03-15",
+      "status": "Planned",
+      "owner": "dep-lead"
+    },
+    {
+      "id": "r-dep-auto",
+      "bet": "deploy",
+      "title": "Agent setup drafted from store and helpdesk history",
+      "kind": "open",
+      "start": "Q2 2027",
+      "end": "Q2 2027",
+      "status": "Exploring",
+      "owner": "dep-lead"
+    },
+    {
+      "id": "r-dep-21",
+      "bet": "deploy",
+      "title": "Median go-live at 21 days",
+      "kind": "dated",
+      "start": "Q2 2027",
+      "end": "Q2 2027",
+      "date": "2027-06-30",
+      "status": "Planned",
+      "owner": "dep-lead"
+    },
+    {
+      "id": "r-voice-study",
+      "bet": "voice",
+      "title": "Call volume study by category",
+      "kind": "dated",
+      "start": "Q2 2027",
+      "end": "Q2 2027",
+      "date": "2027-06-30",
+      "status": "Planned",
+      "owner": "pm-channels"
+    },
+    {
+      "id": "r-voice-beta",
+      "bet": "voice",
+      "title": "Voice beta with 5 subscription brands",
+      "kind": "open",
+      "start": "H1 2028",
+      "end": "H1 2028",
+      "gate": "gate-2",
+      "status": "Not started",
+      "owner": "pm-channels"
+    },
+    {
+      "id": "r-voice-ga",
+      "bet": "voice",
+      "title": "Voice GA",
+      "kind": "open",
+      "start": "H1 2028",
+      "end": "H2 2028",
+      "gate": "gate-2",
+      "status": "Not started",
+      "owner": "pm-channels"
+    }
   ],
   "refused": [
-    { "what": "Separate Reviews Agent and QA Agent", "why": "Reviews are worth more as fit data in the record. QA belongs inside the support agent.", "revisit": "If 10% of new deals ask for them by name" },
-    { "what": "Checkout inside chat or inside AI apps", "why": "Shopify's Checkout MCP and Agentic Storefronts do it for free. We hand off to the store's cart.", "revisit": "If Shopify charges for it" },
-    { "what": "Chasing first-time AI shopping traffic", "why": "Our only edge is a record the shopper already built with the brand. A first-time visitor has none, and Shopify Inbox serves them as well.", "revisit": "When shopper agents can bring a consented identity to the brand" },
-    { "what": "Payment collection in chat", "why": "A security and PCI project for a small gain. Pricier swaps go to a person.", "revisit": "After $25M" },
-    { "what": "Social publishing and scheduling", "why": "Doesn't feed the record. Frozen at today's features.", "revisit": "At $50M" },
-    { "what": "Commerce platforms beyond Shopify and Fulfil", "why": "Prove the record on Shopify first. Each platform is a quarter of record and identity work.", "revisit": "At $50M, or for an upmarket deal over $500K" },
-    { "what": "Pooling shopper data across brands", "why": "Mid-market contracts and Meta's terms forbid it. Only derived numbers like size offsets, and only if contracts allow.", "revisit": "Never for raw data" }
+    {
+      "what": "Separate Reviews Agent and QA Agent",
+      "why": "Reviews are worth more as fit data in the record. QA belongs inside the support agent.",
+      "revisit": "If 10% of new deals ask for them by name"
+    },
+    {
+      "what": "Checkout inside chat or inside AI apps",
+      "why": "Shopify's Checkout MCP and Agentic Storefronts do it for free. We hand off to the store's cart.",
+      "revisit": "If Shopify charges for it"
+    },
+    {
+      "what": "Chasing first-time AI shopping traffic",
+      "why": "Our only edge is a record the shopper already built with the brand. A first-time visitor has none, and Shopify Inbox serves them as well.",
+      "revisit": "When shopper agents can bring a consented identity to the brand"
+    },
+    {
+      "what": "Payment collection in chat",
+      "why": "A security and PCI project for a small gain. Pricier swaps go to a person.",
+      "revisit": "After $25M"
+    },
+    {
+      "what": "Social publishing and scheduling",
+      "why": "Doesn't feed the record. Frozen at today's features.",
+      "revisit": "At $50M"
+    },
+    {
+      "what": "Commerce platforms beyond Shopify and Fulfil",
+      "why": "Prove the record on Shopify first. Each platform is a quarter of record and identity work.",
+      "revisit": "At $50M, or for an upmarket deal over $500K"
+    },
+    {
+      "what": "Pooling shopper data across brands",
+      "why": "Mid-market contracts and Meta's terms forbid it. Only derived numbers like size offsets, and only if contracts allow.",
+      "revisit": "Never for raw data"
+    }
+  ],
+  "horizons": [
+    {
+      "id": "now",
+      "label": "Now",
+      "quarters": [
+        "Q4 2026",
+        "Q1 2027"
+      ],
+      "note": "Building or committed. Ends at Gate 1."
+    },
+    {
+      "id": "next",
+      "label": "Next",
+      "quarters": [
+        "Q2 2027",
+        "Q3 2027"
+      ],
+      "note": "Unlocked by Gate 1 on Apr 15, 2027. Ends at Gate 2.",
+      "gate": "gate-1"
+    },
+    {
+      "id": "later",
+      "label": "Later",
+      "quarters": [
+        "Q4 2027",
+        "H1 2028",
+        "H2 2028"
+      ],
+      "note": "Unlocked by Gate 2 on Sep 15, 2027. Direction, not commitment.",
+      "gate": "gate-2"
+    }
   ]
 }

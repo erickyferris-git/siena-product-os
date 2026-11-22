@@ -31,7 +31,9 @@
       "90-day pilots (Jan to Mar 2027)",
       "Gate 1 (Apr 2027)",
       "Bundle launch with support (Jun 2027)"
-    ]
+    ],
+    "color": "coral",
+    "short": "Shopping"
   },
   {
     "id": "record",
@@ -61,7 +63,9 @@
       "Loop returns feed (Q2 2027)",
       "Subscriptions feed (Q2 2027)",
       "Insights read from the record (Q3 2027)"
-    ]
+    ],
+    "color": "sky",
+    "short": "Record"
   },
   {
     "id": "support",
@@ -90,7 +94,9 @@
       "Baseline retention and automation in Product OS (Dec 2026)",
       "QA scoring moves under support (Q1 2027)",
       "Resolution pricing decision (Q1 2027)"
-    ]
+    ],
+    "color": "butter",
+    "short": "Support"
   },
   {
     "id": "deploy",
@@ -120,7 +126,9 @@
       "Apparel and subscription templates (Q1 2027)",
       "Setup drafted from store and helpdesk (Q2 2027)",
       "Median 21 days (Jun 2027)"
-    ]
+    ],
+    "color": "peach",
+    "short": "Deploy"
   },
   {
     "id": "voice",
@@ -149,6 +157,8 @@
       "Gate 2 (Sep 2027)",
       "Beta with 5 subscription brands (Q1 2028)",
       "GA (Q2 2028)"
-    ]
+    ],
+    "color": "violet",
+    "short": "Voice"
   }
 ]

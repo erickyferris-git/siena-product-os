@@ -1,36 +1,37 @@
-import { FILES, computeFlags, personName, statusTone, iso, daysBetween } from './lib.js';
+import { FILES, computeFlags, personName, statusTone, iso } from './lib.js';
 
 const $app = document.getElementById('app');
 let D = null;
-
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const pill = (s, extra = '') => `<span class="pill ${statusTone(s)} ${extra}">${esc(s)}</span>`;
-const who = (id) => esc(personName(D.org, id));
-const fmtDate = (d) => (d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '');
-const betName = (id) => D.bets.find((b) => b.id === id)?.name ?? id;
-const lineName = (id) => D.org.lines.find((l) => l.id === id)?.name ?? id;
-const scopeName = (s) => (s === 'company' ? 'Company' : D.bets.find((b) => b.id === s)?.name ?? lineName(s));
 const today = iso(Date.now());
+
+/* ---------- helpers ---------- */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const chip = (s) => `<span class="chip ${statusTone(s)}">${esc(s)}</span>`;
+const fmt = (d, year = true) => (d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', year ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }) : '');
+const bet = (id) => D.bets.find((b) => b.id === id);
+const line = (id) => D.org.lines.find((l) => l.id === id);
+const betTag = (id) => { const b = bet(id); return b ? `<a class="tag c-${b.color}" href="#/bets/${b.id}">${esc(b.short)}</a>` : ''; };
+const initials = (name) => { const w = name.replace(/\(.*\)/, '').trim().split(/\s+/); return (/^(PM|lead|of|Engineering)$/.test(w[1] || '') || w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[1][0]).toUpperCase(); };
+const who = (id) => { const n = personName(D.org, id); return `<span class="who"><span class="avatar">${esc(initials(n))}</span>${esc(n)}</span>`; };
+const scopeLabel = (s) => (s === 'company' ? 'Company' : bet(s)?.short ?? line(s)?.name.split(' (')[0] ?? s);
+const scopeTag = (s) => (bet(s) ? betTag(s) : `<span class="tag c-${s === 'company' ? 'violet' : 'peach'}" style="opacity:.85">${esc(scopeLabel(s))}</span>`);
+const italic = (s) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
 
 const ROUTES = [
   ['', 'Overview', overview],
   ['roadmap', 'Roadmap', roadmap],
   ['bets', 'Bets', bets],
-  ['lines', 'Product lines', lines],
   ['metrics', 'Metrics', metrics],
   ['decisions', 'Decisions', decisions],
   ['team', 'Team', team],
-  ['cadence', 'Cadence', cadence],
-  ['updates', 'Updates', updates],
-  ['models', 'Model watch', models],
-  ['plan', 'Plan and people', plan]
+  ['updates', 'Updates', updates]
 ];
 
 async function load() {
   const parts = await Promise.all(FILES.map((f) => fetch(`data/${f}.json`, { cache: 'no-cache' }).then((r) => r.json())));
   D = Object.fromEntries(FILES.map((f, i) => [f, parts[i]]));
   D.flags = computeFlags(D, today);
-  document.getElementById('asof').textContent = `Data as of ${fmtDate(D.org.asOf)}`;
+  document.getElementById('asof').textContent = `Updated ${fmt(D.org.asOf)}`;
   route();
 }
 
@@ -43,391 +44,265 @@ function route() {
   $app.innerHTML = r[2](id, params);
   document.title = r[0] ? `${r[1]} · Siena Product OS` : 'Siena Product OS';
   window.scrollTo(0, 0);
-  bindFilters();
+  $app.querySelectorAll('[data-href]').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.href; }));
 }
 
-/* ---------- Overview ---------- */
+const pageHead = (title, sub, right = '') => `<div class="page-head"><div><h1>${esc(title)}</h1><p>${sub}</p></div>${right}</div>`;
+const toolbar = (opts, current, base, key) => `<div class="toolbar">${opts.map(([k, label]) => k === '|' ? '<span class="sep"></span>' : `<button data-href="${base}${k === 'all' ? '' : `?${key}=${k}`}" class="${k === current ? 'on' : ''}">${esc(label)}</button>`).join('')}</div>`;
+
+/* ---------- Overview (editorial) ---------- */
 function overview() {
-  const c = D.org.company;
-  const arrPct = (c.arrNow / 50) * 100;
-  const openDecisions = D.decisions.filter((d) => d.status === 'Open').sort((a, b) => a.due.localeCompare(b.due));
-  const recent = D.decisions.filter((d) => d.status === 'Decided').slice(0, 4);
-  const nextGate = D.roadmap.gates.find((g) => g.date >= today);
-  return `
-  <h1>How Siena's product org runs</h1>
-  <p class="lead">Five bets, one owner each, every number with a target and a person who acts when it moves. Open this page on Monday and you know where things stand.</p>
+  const O = D.overview, org = D.org;
+  const plan = org.plan.filter((p) => p.added);
+  const fy = (y) => plan.filter((p) => p.period === y).map((p) => `<li><b>+$${p.added.toFixed(1)}M</b> from ${esc(p.source.toLowerCase())}. <span class="note">${esc(p.assumption)}.</span></li>`).join('');
+  const h1 = org.areas.map((a) => `${a['h1-2027']} on ${a.name.replace(' (DM capture)', '')}`).filter((s) => !s.startsWith('0 ')).join(', ');
+  return `<article class="ed">
+    <div class="ed-kicker">${esc(O.kicker)}</div>
+    <h1>${italic(O.title)}</h1>
+    <p class="ed-dek">${esc(O.dek)}</p>
+    <div class="ed-byline"><span>${esc(O.author)}</span><span>${fmt(org.asOf)}</span><span>${esc(O.readTime)}</span></div>
 
-  <div class="grid g3">
-    <div class="card">
-      <div class="stat-label">ARR, estimated</div>
-      <div class="stat">$${c.arrNow}M</div>
-      <div class="progress"><span style="width:${arrPct}%"></span></div>
-      <div class="ticks"><span>Now</span><span>$25M Dec 2027</span><span>$50M Dec 2028</span></div>
+    <p class="first">${esc(O.argument[0])}</p>
+    <p>${esc(O.argument[1])}</p>
+    <div class="figures">
+      <div><b>$${org.company.arrNow}M</b><span>ARR today, est.</span></div>
+      <div><b>$25M</b><span>Dec 2027</span></div>
+      <div><b>$50M</b><span>Dec 2028</span></div>
     </div>
-    <div class="card">
-      <div class="stat-label">Next gate</div>
-      <div class="stat">${nextGate ? fmtDate(nextGate.date) : 'None'}</div>
-      <p class="small muted" style="margin-top:8px">${nextGate ? `${esc(nextGate.name)}. ${daysBetween(today, nextGate.date)} days away.` : ''} <a href="#/roadmap">Criteria</a></p>
-    </div>
-    <div class="card">
-      <div class="stat-label">Needs attention</div>
-      <div class="stat">${D.flags.length} flags</div>
-      <p class="small muted" style="margin-top:8px">${openDecisions.length} open decisions. Flags come from the data, not from status reports. <a href="#/team">See by PM</a></p>
-    </div>
-  </div>
+    <div class="pull">${esc(O.pull)}</div>
 
-  <h2>Bets</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Bet</th><th>Owner</th><th>Status</th><th>Kill metric</th><th>Target</th><th>Now</th><th>Engineers</th></tr></thead>
-    <tbody>${D.bets.map((b) => {
-      const k = D.metrics.find((m) => m.id === b.killMetric);
-      return `<tr>
-        <td><a href="#/bets/${b.id}"><b>${esc(b.name)}</b></a><div class="tag">${esc(b.kind)}</div></td>
-        <td>${who(b.owner)}${b.actingOwner ? `<div class="tag">Acting: ${who(b.actingOwner)}</div>` : ''}</td>
-        <td>${pill(b.status)}</td>
-        <td>${esc(k?.name)}</td>
-        <td class="small">${esc(k?.target)}</td>
-        <td class="small">${k?.current ? esc(k.current) : '<span class="faint">No baseline</span>'}</td>
-        <td class="small">${esc(b.engineers)}</td></tr>`;
-    }).join('')}</tbody></table></div>
+    <h2><span class="n">01</span>Five bets</h2>
+    <p>${esc(O.betsIntro)}</p>
+    ${D.bets.map((b, i) => `<div class="bet-essay">
+      <div class="idx">${i + 1}</div>
+      <div>
+        <h3><a href="#/bets/${b.id}">${esc(b.name)}</a></h3>
+        <div class="meta">${esc(personName(org, b.owner))} · ${esc(b.status)} · ${esc(b.engineers)} engineers</div>
+        <p>${esc(b.thesis)}</p>
+        <p><i>Stops if:</i> ${esc(b.killRule)}</p>
+      </div></div>`).join('')}
 
-  <div class="two" style="margin-top:12px">
-    <div class="card">
-      <h3>Open decisions</h3>
-      ${openDecisions.map((d) => `<div class="flag"><span class="dot ${d.due < today ? 'bad' : ''}"></span><div><b>${esc(d.title)}</b><div class="tag">${who(d.owner)} · due ${fmtDate(d.due)}</div></div></div>`).join('')}
-      <p class="small" style="margin:8px 0 0"><a href="#/decisions">All decisions</a></p>
-    </div>
-    <div class="card">
-      <h3>Recently decided</h3>
-      ${recent.map((d) => `<div class="flag"><span class="dot good"></span><div><b>${esc(d.title)}</b><div class="tag">${fmtDate(d.date)} · ${who(d.owner)}</div></div></div>`).join('')}
-      <p class="small" style="margin:8px 0 0"><a href="#/updates">What changes for sales, deployment and CS</a></p>
-    </div>
-  </div>
+    <h2><span class="n">02</span>Where the money comes from</h2>
+    <p>${esc(O.moneyIntro)}</p>
+    <p><b>FY27, $8M to about $25M</b></p><ul>${fy('FY27')}</ul>
+    <p><b>FY28, $25M to about $50M</b></p><ul>${fy('FY28')}</ul>
+    <p>${esc(O.moneyRisk)}</p>
+    <p>We hold engineering at today's 13 through 2027: ${esc(h1)} in the first half. Four platform PMs, three deployment PMs and a lead.</p>
 
-  <h2>This week</h2>
-  <div class="grid g3">
-    ${D.cadence.meetings.filter((m) => m.rhythm === 'Weekly').map((m) => `
-      <div class="card"><div class="card-head"><h3>${esc(m.name)}</h3></div>
-      <p class="small muted">${esc(m.when)}</p>
-      <p class="small"><b>Decides:</b> ${esc(m.decides)}</p>
-      <p class="small" style="margin:0"><b>Writes back:</b> ${esc(m.writesBack)}</p></div>`).join('')}
-  </div>`;
+    <h2><span class="n">03</span>What we won't build</h2>
+    <p>${esc(O.refuseIntro)}</p>
+    <ul>${D.roadmap.refused.map((r) => `<li><b>${esc(r.what)}.</b> ${esc(r.why)}</li>`).join('')}</ul>
+
+    <h2><span class="n">04</span>If the next model ships</h2>
+    <p>${esc(O.modelsIntro)}</p>
+    <ul>${D.models.watch.map((w) => `<li><b>${esc(bet(w.bet).short)}, holds: ${esc(w.confidence.toLowerCase())}.</b> ${esc(w.kills.split('. ')[0])}. We'd respond: ${esc(w.response.split('. ')[0].toLowerCase())}.</li>`).join('')}</ul>
+
+    <h2><span class="n">05</span>How we run</h2>
+    <p>${esc(O.runIntro)}</p>
+    <ul>${D.cadence.meetings.filter((m) => !m.name.includes('PM quarter')).map((m) => `<li><b>${esc(m.name)}</b> (${esc(m.when.split(',')[0].toLowerCase())}). ${esc(m.decides)}</li>`).join('')}</ul>
+    <p class="note">Owners, numbers and the week-to-week view live in <a href="#/roadmap">Roadmap</a>, <a href="#/metrics">Metrics</a> and <a href="#/team">Team</a>.</p>
+
+    <h2><span class="n">06</span>What we assumed</h2>
+    <p>${esc(O.assumedIntro)}</p>
+    <ul>${org.assumptions.filter((a) => a.askFirst).map((a) => `<li><b>${esc(a.item)}:</b> ${esc(a.value)}.</li>`).join('')}</ul>
+    <div class="ed-end">§</div>
+  </article>`;
 }
 
-/* ---------- Roadmap ---------- */
-function roadmap() {
+/* ---------- Roadmap: Now / Next / Later ---------- */
+function roadmap(_, params) {
   const R = D.roadmap;
-  const qs = R.quarters;
-  const col = (q) => qs.indexOf(q) + 2;
-  const gateQ = { '2027-04-15': 'Q2 2027', '2027-09-15': 'Q3 2027' };
-  const rows = D.bets.map((b) => {
-    const items = R.items.filter((i) => i.bet === b.id);
-    return `<div class="tl-bet"><a href="#/bets/${b.id}">${esc(b.name)}</a> <span class="tag">${who(b.owner)}</span></div>` +
-      items.map((i) => {
-        const cls = [i.kind === 'open' ? 'open' : '', i.status === 'Shipped' ? 'shipped' : '', i.status === 'Blocked' ? 'blocked' : ''].join(' ');
-        const label = i.kind === 'dated' ? `${fmtDate(i.date).replace(/, \d{4}$/, '')}` : (i.gate ? `held to ${R.gates.find((g) => g.id === i.gate)?.name.split(':')[0]}` : 'no date, reviewed monthly');
-        return `<div class="tl-label"><span class="tl-title">${esc(i.title)}</span><span class="tag">${esc(i.status)} · ${who(i.owner)}${i.statusNote ? ` · ${esc(i.statusNote)}` : ''}</span></div>
-          <div class="tl-bar ${cls}" style="grid-column:${col(i.start)} / ${col(i.end) + 1}" title="${esc(i.title)}">${esc(label)}</div>`;
-      }).join('');
-  }).join('');
-
-  return `
-  <h1>Roadmap</h1>
-  <p class="lead">${esc(R.rule)}</p>
-  <div class="legend">
-    <span><span class="sw"></span>Dated: known destination, slip is news</span>
-    <span><span class="sw open"></span>Open-ended: no honest date, held to a gate</span>
-    <span><span class="sw shipped"></span>Shipped</span>
-  </div>
-  <div class="tl-scroll"><div class="tl" style="--cols:${qs.length}">
-    <div class="tl-h">Work</div>${qs.map((q) => `<div class="tl-h">${q}${Object.entries(gateQ).filter(([, v]) => v === q).map(([d]) => `<div class="tl-gate">Gate ${d === '2027-04-15' ? 1 : 2} · ${fmtDate(d).replace(/, \d{4}$/, '')}</div>`).join('')}</div>`).join('')}
-    ${rows}
-  </div></div>
-
-  <h2>Gates</h2>
-  <p class="section-note">Open-ended work keeps going only if its gate passes. Each gate says what happens if it fails, written before we know the answer.</p>
-  <div class="grid g2">${R.gates.map((g) => `
-    <div class="card gate-card">
-      <div class="card-head"><h3>${esc(g.name)}</h3><span class="pill accent">${fmtDate(g.date)}</span></div>
-      <p class="tag">Owner: ${who(g.owner)}</p>
-      <ul class="list small">${g.criteria.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
-      <p class="small"><b>Pass:</b> ${esc(g.pass)}</p>
-      <p class="small" style="margin:0"><b>Fail:</b> ${esc(g.fail)}</p>
-    </div>`).join('')}</div>
-
-  <h2>What we refuse to build</h2>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Not building</th><th>Why</th><th>What would change our mind</th></tr></thead>
-    <tbody>${R.refused.map((r) => `<tr><td><b>${esc(r.what)}</b></td><td>${esc(r.why)}</td><td class="small muted">${esc(r.revisit)}</td></tr>`).join('')}</tbody>
-  </table></div>`;
+  const f = params.get('bet') || 'all';
+  const items = R.items.filter((i) => f === 'all' || i.bet === f);
+  const lane = (h) => {
+    const its = items.filter((i) => h.quarters.includes(i.start)).sort((a, b) => (a.status === 'Shipped') - (b.status === 'Shipped') || (a.date || a.start).localeCompare(b.date || b.start));
+    const g = h.gate && R.gates.find((x) => x.id === h.gate);
+    return `<section class="lane">
+      <div class="lane-h"><div class="t"><h2>${esc(h.label)}</h2><span class="count">${its.length} items</span></div><p>${esc(h.note)}</p></div>
+      ${g ? `<div class="gate-strip"><b>${esc(g.name)}</b> · ${fmt(g.date)}<br>${esc(g.criteria.slice(0, 2).join('; '))}…</div>` : ''}
+      ${its.map(card).join('') || '<p class="empty">Nothing here for this filter.</p>'}
+    </section>`;
+  };
+  const card = (i) => `<div class="card ${i.status === 'Shipped' ? 'done' : ''}">
+    <div class="card-top">${betTag(i.bet)}${chip(i.status)}</div>
+    <div class="card-t">${esc(i.title)}</div>
+    ${i.statusNote ? `<div class="card-note">${esc(i.statusNote)}</div>` : ''}
+    <div class="card-f">${who(i.owner)}<span class="when ${i.kind === 'open' ? 'open' : ''}">${i.kind === 'dated' ? fmt(i.date) : i.gate ? `Gate ${i.gate.slice(-1)}` : 'Open-ended'}</span></div>
+  </div>`;
+  return `${pageHead('Roadmap', esc(R.rule))}
+    ${toolbar([['all', 'All bets'], ...D.bets.map((b) => [b.id, b.short])], f, '#/roadmap', 'bet')}
+    <div class="board">${R.horizons.map(lane).join('')}</div>
+    <h2 class="sec">Gates <span class="mono">pass and fail written before we know the answer</span></h2>
+    <div class="cols-2">${R.gates.map((g) => `<div class="panel">
+      <div class="panel-h"><h2>${esc(g.name)}</h2><span class="when">${fmt(g.date)}</span></div>
+      <div class="panel-b"><dl class="kv">
+        <dt>Criteria</dt><dd>${g.criteria.map(esc).join('<br>')}</dd>
+        <dt>If it passes</dt><dd>${esc(g.pass)}</dd>
+        <dt>If it fails</dt><dd>${esc(g.fail)}</dd>
+        <dt>Owner</dt><dd>${who(g.owner)}</dd>
+      </dl></div></div>`).join('')}</div>`;
 }
 
 /* ---------- Bets ---------- */
 function bets(id) {
   if (id) return betDetail(id);
-  return `
-  <h1>Bets</h1>
-  <p class="lead">Five bets. Three get engineers now, one is a dated delivery bet, one waits for a gate. Each has one owner and one number that would kill it.</p>
-  <div class="grid g2">${D.bets.map((b) => {
-    const k = D.metrics.find((m) => m.id === b.killMetric);
-    return `<a class="card" href="#/bets/${b.id}">
-      <div class="card-head"><h3>${esc(b.name)}</h3>${pill(b.status)}</div>
-      <p class="tag">${who(b.owner)}${b.actingOwner ? ` (acting: ${who(b.actingOwner)})` : ''} · ${esc(b.kind)} · ${esc(b.engineers)} engineers</p>
-      <p class="small">${esc(b.thesis)}</p>
-      <p class="small muted" style="margin:0"><b>Kill metric:</b> ${esc(k?.name)}. ${esc(b.killRule)}</p>
-    </a>`;
-  }).join('')}</div>`;
+  const next = (b) => D.roadmap.items.filter((i) => i.bet === b.id && i.status !== 'Shipped').sort((a, c) => (a.date || '9').localeCompare(c.date || '9'))[0];
+  return `${pageHead('Bets', 'Five bets, one owner each. The kill metric is the number that would stop the bet.')}
+  <div class="panel tbl"><table>
+    <thead><tr><th>Bet</th><th>Owner</th><th>Status</th><th>Kill metric</th><th>Target</th><th>Now</th><th>Next up</th><th class="num">Eng</th></tr></thead>
+    <tbody>${D.bets.map((b) => { const k = D.metrics.find((m) => m.id === b.killMetric); const n = next(b); return `<tr>
+      <td class="title-cell">${betTag(b.id)} <a href="#/bets/${b.id}">${esc(b.name)}</a><div class="sub">${esc(b.kind)}</div></td>
+      <td>${who(b.owner)}</td><td>${chip(b.status)}</td>
+      <td>${esc(k?.name)}</td><td class="sub" style="color:var(--ink-2)">${esc(k?.target)}</td>
+      <td>${k?.current ? esc(k.current) : '<span class="faint">No baseline</span>'}</td>
+      <td class="sub" style="color:var(--ink-2)">${n ? `${esc(n.title)}<div class="sub">${n.date ? fmt(n.date) : 'Open-ended'}</div>` : ''}</td>
+      <td class="num">${esc(String(b.engineers).split(' ')[0])}</td></tr>`; }).join('')}</tbody></table></div>
+
+  <h2 class="sec">Product lines <span class="mono">where the engineers go and what gets less</span></h2>
+  <div class="panel tbl"><table>
+    <thead><tr><th>Line</th><th>Stance</th><th>Owner</th><th class="num">H1 27</th><th class="num">H2 27</th><th class="num">2028</th><th>Why, and what would change our mind</th></tr></thead>
+    <tbody>${D.org.lines.map((l) => `<tr>
+      <td class="title-cell">${esc(l.name)}</td><td>${chip(l.stance)}</td><td>${who(l.owner)}</td>
+      <td class="num">${l.engineers['h1-2027']}</td><td class="num">${l.engineers['h2-2027']}</td><td class="num">${l.engineers['2028']}</td>
+      <td><details class="row-more"><summary>${esc(l.why.split('. ')[0])}.</summary><div>${esc(l.why)}<br><b>Less attention:</b> ${esc(l.lessAttention)}<br><b>Changes our mind:</b> ${esc(l.changeMind)}</div></details></td></tr>`).join('')}</tbody></table></div>
+  <p class="sub" style="margin-top:8px">The customer record (3) and deployment tooling (1) are platform work outside these lines. Total: 13 engineers.</p>`;
 }
 
 function betDetail(id) {
-  const b = D.bets.find((x) => x.id === id);
+  const b = bet(id);
   if (!b) return `<p>Unknown bet. <a href="#/bets">All bets</a></p>`;
   const ms = D.metrics.filter((m) => m.scope === b.id);
   const mw = D.models.watch.find((w) => w.id === b.nextModel);
   const ds = D.decisions.filter((d) => d.bet === b.id);
   const items = D.roadmap.items.filter((i) => i.bet === b.id);
-  const flags = D.flags.filter((f) => f.href === `#/bets/${b.id}` || f.href === `#/metrics?scope=${b.id}`);
-  return `
-  <a class="back" href="#/bets">← All bets</a>
-  <div class="card-head"><h1>${esc(b.name)}</h1>${pill(b.status)}</div>
-  <p class="lead">${esc(b.thesis)}</p>
-
-  <div class="two">
-    <div class="card"><dl class="kv">
-      <dt>Owner</dt><dd>${who(b.owner)}${b.actingOwner ? ` (acting: ${who(b.actingOwner)})` : ''}</dd>
-      <dt>Kind</dt><dd>${esc(b.kind)}</dd>
+  const flags = D.flags.filter((f) => f.href.includes(b.id));
+  return `<a class="back" href="#/bets">← Bets</a>
+  ${pageHead(b.name, esc(b.thesis), `<div>${chip(b.status)}</div>`)}
+  <div class="cols-2">
+    <div class="panel"><div class="panel-b"><dl class="kv">
+      <dt>Owner</dt><dd>${who(b.owner)}${b.actingOwner ? ` <span class="sub">acting: ${esc(personName(D.org, b.actingOwner))}</span>` : ''}</dd>
       <dt>Engineers</dt><dd>${esc(b.engineers)}</dd>
-      <dt>Product lines</dt><dd>${b.lines.map(lineName).map(esc).join(', ')}</dd>
       <dt>ARR</dt><dd>${esc(b.arr)}</dd>
-      <dt>Last demo</dt><dd>${b.lastDemo ? fmtDate(b.lastDemo) : '<span class="faint">None logged</span>'}</dd>
-      <dt>Status note</dt><dd>${esc(b.statusNote)}</dd>
-      ${b.build ? `<dt>Build</dt><dd>${esc(b.build.label)}</dd>` : ''}
-    </dl></div>
-    <div class="card"><dl class="kv">
+      <dt>Last demo</dt><dd>${b.lastDemo ? fmt(b.lastDemo) : '<span class="faint">None logged</span>'}</dd>
+      <dt>Status</dt><dd>${esc(b.statusNote)}</dd>
+      <dt>Kill rule</dt><dd><b>${esc(b.killRule)}</b></dd>
+    </dl></div></div>
+    <div class="panel"><div class="panel-b"><dl class="kv">
       <dt>Customer gets</dt><dd>${esc(b.customerGets)}</dd>
       <dt>Siena gets</dt><dd>${esc(b.sienaGets)}</dd>
       <dt>For whom</dt><dd>${esc(b.forWhom)}</dd>
       <dt>Why it holds</dt><dd>${esc(b.moat)}</dd>
-      <dt>Kill rule</dt><dd><b>${esc(b.killRule)}</b></dd>
-    </dl></div>
+    </dl></div></div>
   </div>
-
-  ${flags.length ? `<div class="card" style="margin-top:12px"><h3>Flags</h3>${flags.map((f) => `<div class="flag"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div>${esc(f.text)}</div></div>`).join('')}</div>` : ''}
-
-  <h2>Metrics</h2>
-  ${metricTable(ms)}
-
-  <h2>Roadmap</h2>
-  <div class="table-wrap"><table><thead><tr><th>Item</th><th>Kind</th><th>When</th><th>Owner</th><th>Status</th></tr></thead><tbody>
-  ${items.map((i) => `<tr><td>${esc(i.title)}${i.statusNote ? `<div class="tag">${esc(i.statusNote)}</div>` : ''}</td><td>${i.kind === 'dated' ? 'Dated' : 'Open-ended'}</td><td class="small">${i.kind === 'dated' ? fmtDate(i.date) : `${esc(i.start)} to ${esc(i.end)}${i.gate ? `, after ${esc(D.roadmap.gates.find((g) => g.id === i.gate)?.name.split(':')[0])}` : ''}`}</td><td class="small">${who(i.owner)}</td><td>${pill(i.status)}</td></tr>`).join('')}
+  ${flags.length ? `<h2 class="sec">Flags</h2><div class="panel"><div class="panel-b">${flags.map((f) => `<div class="item"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div>${esc(f.text)}</div></div>`).join('')}</div></div>` : ''}
+  <h2 class="sec">Metrics</h2>${metricTable(ms)}
+  <h2 class="sec">Roadmap</h2>
+  <div class="panel tbl"><table><thead><tr><th>Item</th><th>Horizon</th><th>When</th><th>Owner</th><th>Status</th></tr></thead><tbody>
+  ${items.map((i) => `<tr><td class="title-cell">${esc(i.title)}${i.statusNote ? `<div class="sub">${esc(i.statusNote)}</div>` : ''}</td><td>${esc(D.roadmap.horizons.find((h) => h.quarters.includes(i.start))?.label)}</td><td class="when">${i.kind === 'dated' ? fmt(i.date) : i.gate ? `Gate ${i.gate.slice(-1)}` : 'Open-ended'}</td><td>${who(i.owner)}</td><td>${chip(i.status)}</td></tr>`).join('')}
   </tbody></table></div>
-
-  ${mw ? `<h2>If the next model ships</h2>
-  <div class="card"><dl class="kv">
+  ${mw ? `<h2 class="sec">If the next model ships <span class="mono">holds: ${esc(mw.confidence)}</span></h2>
+  <div class="panel"><div class="panel-b"><dl class="kv">
     <dt>What would hurt it</dt><dd>${esc(mw.kills)}</dd>
     <dt>Early signal</dt><dd>${esc(mw.signal)}</dd>
     <dt>Our response</dt><dd>${esc(mw.response)}</dd>
     <dt>How models help</dt><dd>${esc(mw.helps)}</dd>
-    <dt>Confidence it holds</dt><dd>${pill(mw.confidence)}</dd>
-  </dl></div>` : ''}
-
-  <h2>Decisions</h2>
-  ${ds.length ? decisionList(ds) : '<p class="empty">None yet.</p>'}`;
-}
-
-/* ---------- Product lines ---------- */
-function lines() {
-  const L = D.org.lines;
-  return `
-  <h1>Product lines</h1>
-  <p class="lead">Six lines today. One gets real investment, one is defended, one waits for a gate, and three get less: Intelligence folds into the record, Social publishing is frozen, and the revenue bets with no customers stop.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Line</th><th>Stance</th><th>Owner</th><th class="num">H1 2027</th><th class="num">H2 2027</th><th class="num">2028</th><th>Kept number</th></tr></thead>
-    <tbody>${L.map((l) => {
-      const ms = D.metrics.filter((m) => m.scope === l.id);
-      return `<tr><td><b>${esc(l.name)}</b></td><td>${pill(l.stance)}</td><td>${who(l.owner)}</td>
-        <td class="num">${l.engineers['h1-2027']}</td><td class="num">${l.engineers['h2-2027']}</td><td class="num">${l.engineers['2028']}</td>
-        <td class="small">${ms.map((m) => esc(m.name)).join(', ') || '<span class="faint">None</span>'}</td></tr>`;
-    }).join('')}</tbody>
-  </table></div>
-  <p class="small muted" style="margin-top:6px">Engineers by line. The customer record and deployment tooling are platform work, so they carry 4 of the 13 engineers outside these lines. See <a href="#/plan">Plan and people</a>.</p>
-
-  <div class="grid g2" style="margin-top:16px">${L.map((l) => `
-    <div class="card">
-      <div class="card-head"><h3>${esc(l.name)}</h3>${pill(l.stance)}</div>
-      <p class="small">${esc(l.why)}</p>
-      <p class="small"><b>Gets less attention:</b> ${esc(l.lessAttention)}</p>
-      <p class="small" style="margin:0"><b>What would change our mind:</b> ${esc(l.changeMind)}</p>
-    </div>`).join('')}</div>`;
+  </dl></div></div>` : ''}
+  <h2 class="sec">Decisions</h2>${ds.length ? decisionTable(ds) : '<p class="empty">None yet.</p>'}`;
 }
 
 /* ---------- Metrics ---------- */
 function metricTable(ms) {
   if (!ms.length) return '<p class="empty">No metrics.</p>';
-  return `<div class="table-wrap"><table>
-    <thead><tr><th>Metric</th><th>Definition</th><th>Target</th><th>Now</th><th>Who acts</th><th>When it moves</th></tr></thead>
+  return `<div class="panel tbl"><table>
+    <thead><tr><th>Metric</th><th>Target</th><th>Now</th><th>Status</th><th>Who acts</th></tr></thead>
     <tbody>${ms.map((m) => `<tr>
-      <td><b>${esc(m.name)}</b>${m.kill ? ' <span class="pill bad">kill</span>' : ''}<div class="tag">${esc(scopeName(m.scope))}</div></td>
-      <td class="small">${esc(m.definition)}<div class="tag">Source: ${esc(m.source)}</div></td>
-      <td class="small">${esc(m.target)}</td>
-      <td class="small">${m.current ? esc(m.current) : ''} ${pill(m.status)}${m.currentNote ? `<div class="tag">${esc(m.currentNote)}</div>` : ''}</td>
-      <td class="small">${who(m.actor)}</td>
-      <td class="small">${esc(m.whenMoves)}</td></tr>`).join('')}</tbody></table></div>`;
+      <td class="title-cell">${scopeTag(m.scope)} ${esc(m.name)}${m.kill ? ' <span class="chip bad plain">kill</span>' : ''}
+        <details class="row-more"><summary>Definition and action</summary><div>${esc(m.definition)}<br><b>When it moves:</b> ${esc(m.whenMoves)}<br><span class="sub">Source: ${esc(m.source)}</span></div></details></td>
+      <td style="max-width:260px">${esc(m.target)}</td>
+      <td style="max-width:220px">${m.current ? esc(m.current) : '<span class="faint">None yet</span>'}${m.currentNote ? `<div class="sub">${esc(m.currentNote)}</div>` : ''}</td>
+      <td>${chip(m.status)}</td><td>${who(m.actor)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 function metrics(_, params) {
-  const scope = params.get('scope') || 'all';
-  const groups = [['all', 'All'], ['company', 'Company'], ...D.bets.map((b) => [b.id, b.name.split(' ').slice(0, 2).join(' ')]), ...D.org.lines.filter((l) => D.metrics.some((m) => m.scope === l.id)).map((l) => [l.id, l.name.split(' (')[0]])];
-  const ms = scope === 'all' ? D.metrics : D.metrics.filter((m) => m.scope === scope);
+  const s = params.get('scope') || 'all';
+  const ms = s === 'all' ? D.metrics : D.metrics.filter((m) => m.scope === s || (s === 'lines' && !bet(m.scope) && m.scope !== 'company'));
   const nb = D.metrics.filter((m) => m.status === 'No baseline').length;
-  return `
-  <h1>Metrics</h1>
-  <p class="lead">Every number we track, how it's defined, the target, and the one person who acts when it moves. ${nb} of ${D.metrics.length} have no baseline yet; filling them is December's work. Shopping numbers come from build and eval traffic until pilots start.</p>
-  <div class="filters">${groups.map(([k, label]) => `<button data-href="#/metrics${k === 'all' ? '' : '?scope=' + k}" class="${k === scope ? 'on' : ''}">${esc(label)}</button>`).join('')}</div>
-  ${metricTable(ms)}`;
+  return `${pageHead('Metrics', `Every number has a definition, a target and one person who acts when it moves. ${nb} of ${D.metrics.length} have no baseline yet; December fills them. Shopping numbers come from build and eval traffic until pilots start.`)}
+    ${toolbar([['all', 'All'], ['company', 'Company'], ['|'], ...D.bets.map((b) => [b.id, b.short]), ['|'], ['lines', 'Product lines']], s, '#/metrics', 'scope')}
+    ${metricTable(ms)}`;
 }
 
 /* ---------- Decisions ---------- */
-function decisionList(ds) {
-  return `<div class="grid">${ds.map((d) => `
-    <div class="card">
-      <div class="card-head"><h3>${esc(d.title)}</h3>${pill(d.status)}</div>
-      <p class="tag">${d.date ? fmtDate(d.date) : `Due ${fmtDate(d.due)}`} · ${who(d.owner)}${d.bet ? ` · <a href="#/bets/${d.bet}">${esc(betName(d.bet))}</a>` : ''}</p>
-      ${d.decision ? `<p class="small"><b>Decision:</b> ${esc(d.decision)}</p>` : ''}
-      <p class="small"><b>Why:</b> ${esc(d.why)}</p>
-      ${d.rejected ? `<p class="small"><b>Rejected:</b> ${esc(d.rejected)}</p>` : ''}
-      ${d.options ? `<p class="small"><b>Options:</b> ${d.options.map(esc).join(' · ')}</p>` : ''}
-      ${d.revisit ? `<p class="small muted"><b>Revisit if:</b> ${esc(d.revisit)}</p>` : ''}
-      ${d.forYou ? `<p class="small" style="margin:0"><b>For ${d.tell.map(esc).join(', ') || 'everyone'}:</b> ${esc(d.forYou)}</p>` : ''}
-    </div>`).join('')}</div>`;
+function decisionTable(ds) {
+  return `<div class="panel tbl"><table>
+    <thead><tr><th>Decision</th><th>Bet</th><th>Owner</th><th>Date</th><th>Status</th></tr></thead>
+    <tbody>${ds.map((d) => `<tr>
+      <td class="title-cell">${esc(d.title)}
+        <details class="row-more"><summary>${d.status === 'Open' ? 'Options and context' : 'What, why, what we rejected'}</summary><div>
+          ${d.decision ? `<b>Decision:</b> ${esc(d.decision)}<br>` : ''}<b>Why:</b> ${esc(d.why)}<br>
+          ${d.rejected ? `<b>Rejected:</b> ${esc(d.rejected)}<br>` : ''}${d.options ? `<b>Options:</b> ${d.options.map(esc).join(' · ')}<br>` : ''}
+          ${d.revisit ? `<b>Revisit if:</b> ${esc(d.revisit)}<br>` : ''}${d.forYou ? `<b>For ${esc(d.tell.join(', '))}:</b> ${esc(d.forYou)}` : ''}
+        </div></details></td>
+      <td>${d.bet ? betTag(d.bet) : '<span class="faint">All</span>'}</td>
+      <td>${who(d.owner)}</td>
+      <td class="when">${d.date ? fmt(d.date) : `<span style="color:${d.due < today ? 'var(--bad)' : 'inherit'}">Due ${fmt(d.due)}</span>`}</td>
+      <td>${chip(d.status)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 function decisions(_, params) {
   const f = params.get('status') || 'all';
-  const ds = D.decisions.filter((d) => f === 'all' || d.status === f);
-  return `
-  <h1>Decisions</h1>
-  <p class="lead">Every call, with one owner, what we rejected, and what would make us revisit it. Open decisions have a due date; past due shows up as a flag on the owner.</p>
-  <div class="filters">${['all', 'Open', 'Decided'].map((k) => `<button data-href="#/decisions${k === 'all' ? '' : '?status=' + k}" class="${k === f ? 'on' : ''}">${k === 'all' ? 'All' : k}</button>`).join('')}</div>
-  ${decisionList(ds)}`;
+  const ds = D.decisions.filter((d) => f === 'all' || d.status === f).sort((a, b) => (a.status === 'Open' ? 0 : 1) - (b.status === 'Open' ? 0 : 1) || (a.due || '').localeCompare(b.due || '') || (b.date || '').localeCompare(a.date || ''));
+  return `${pageHead('Decisions', 'Every call with one owner, what we rejected, and what would make us revisit it. Open decisions carry a due date; past due flags the owner.')}
+    ${toolbar([['all', 'All'], ['Open', 'Open'], ['Decided', 'Decided']], f, '#/decisions', 'status')}
+    ${decisionTable(ds)}`;
 }
 
 /* ---------- Team ---------- */
 function team() {
-  const pms = D.org.people.filter((p) => p.id.startsWith('pm-') || p.id.startsWith('dep-') || p.id === 'head-product');
-  const S = D.cadence.signals;
-  return `
-  <h1>Team</h1>
-  <p class="lead">What each PM owns, the numbers they act on, and the flags Product OS raises from the data. A flag is a prompt for a conversation that week, not a grade.</p>
-  <div class="grid g2">${pms.map((p) => {
-    const ownBets = D.bets.filter((b) => b.owner === p.id || b.actingOwner === p.id);
-    const ownLines = D.org.lines.filter((l) => l.owner === p.id);
-    const ms = D.metrics.filter((m) => m.actor === p.id);
-    const fl = D.flags.filter((f) => f.owner === p.id);
-    return `<div class="card">
-      <div class="card-head"><h3>${esc(p.name)}</h3>${fl.length ? `<span class="pill ${fl.some((f) => f.severity === 'bad') ? 'bad' : 'warn'}">${fl.length} flag${fl.length > 1 ? 's' : ''}</span>` : '<span class="pill good">No flags</span>'}</div>
-      <p class="tag">${esc(p.role)}</p>
-      <p class="small">${esc(p.owns)}</p>
-      ${ownBets.length ? `<p class="small"><b>Bets:</b> ${ownBets.map((b) => `<a href="#/bets/${b.id}">${esc(b.name)}</a>${b.actingOwner === p.id ? ' (acting)' : ''}`).join(', ')}</p>` : ''}
-      ${ownLines.length ? `<p class="small"><b>Lines:</b> ${ownLines.map((l) => esc(l.name)).join(', ')}</p>` : ''}
-      ${ms.length ? `<p class="small"><b>Acts on:</b> ${ms.map((m) => esc(m.name)).join(', ')}</p>` : ''}
-      ${fl.map((f) => `<div class="flag"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div>${esc(f.text)}</div></div>`).join('')}
-    </div>`;
-  }).join('')}</div>
-
-  <h2>${esc(D.cadence.review.title)}</h2>
-  <div class="card"><ul class="list">${D.cadence.review.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-
-  <h2>${esc(S.title)}</h2>
-  <p class="section-note">${esc(S.intro)}</p>
-  <div class="table-wrap"><table><thead><tr><th>Flag</th><th>Why it matters</th></tr></thead>
-  <tbody>${S.list.map((x) => `<tr><td><b>${esc(x.flag)}</b></td><td>${esc(x.why)}</td></tr>`).join('')}</tbody></table></div>
-  <p class="small" style="margin-top:10px"><b>What happens next:</b> ${esc(S.action)}</p>
-
-  <h2>${esc(D.cadence.deployment.title)}</h2>
-  <div class="card"><ul class="list">${D.cadence.deployment.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
-}
-
-/* ---------- Cadence ---------- */
-function cadence() {
   const C = D.cadence;
-  const groups = ['Weekly', 'Monthly', 'Quarterly', 'On every major model release'];
-  return `
-  <h1>Cadence</h1>
-  <p class="lead">${esc(C.principle)}</p>
-  ${groups.map((g) => {
-    const ms = C.meetings.filter((m) => m.rhythm === g);
-    return `<h2>${esc(g)}</h2><div class="table-wrap"><table>
-      <thead><tr><th>Meeting</th><th>Who</th><th>Comes in</th><th>Decides</th><th>Written back to Product OS</th></tr></thead>
-      <tbody>${ms.map((m) => `<tr>
-        <td><b>${esc(m.name)}</b><div class="tag">${esc(m.when)}</div></td>
-        <td class="small">${m.who.map((w) => (D.org.people.some((p) => p.id === w) ? who(w) : esc(w))).join(', ')}</td>
-        <td class="small">${esc(m.input)}</td>
-        <td class="small">${esc(m.decides)}</td>
-        <td class="small">${esc(m.writesBack)}</td></tr>`).join('')}</tbody></table></div>`;
-  }).join('')}`;
+  const ppl = D.org.people.filter((p) => p.id.startsWith('pm-') || p.id.startsWith('dep-') || p.id === 'head-product');
+  const groups = [['Weekly', ['Weekly']], ['Monthly', ['Monthly', 'On every major model release']], ['Quarterly', ['Quarterly']]];
+  return `${pageHead('Team', 'Who owns what, the flags Product OS raises from the data, and the rhythm the team runs on.')}
+  <div class="panel tbl"><table>
+    <thead><tr><th>Person</th><th>Owns</th><th>Bets</th><th>Acts on</th><th>Flags</th></tr></thead>
+    <tbody>${ppl.map((p) => {
+      const bs = D.bets.filter((b) => b.owner === p.id || b.actingOwner === p.id);
+      const ms = D.metrics.filter((m) => m.actor === p.id);
+      const fl = D.flags.filter((f) => f.owner === p.id);
+      return `<tr><td>${who(p.id)}<div class="sub" style="margin-left:28px">${esc(p.role)}</div></td>
+        <td style="max-width:340px" class="sub">${esc(p.owns)}</td>
+        <td>${bs.map((b) => betTag(b.id)).join(' ') || '<span class="faint">None</span>'}</td>
+        <td class="num">${ms.length} metric${ms.length === 1 ? '' : 's'}</td>
+        <td style="max-width:280px">${fl.length ? fl.map((f) => `<div class="item"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div class="sub" style="color:var(--ink-2)">${esc(f.text)}</div></div>`).join('') : '<span class="chip good">Clear</span>'}</td></tr>`;
+    }).join('')}</tbody></table></div>
+
+  <h2 class="sec">How we run <span class="mono">every meeting writes back to this site</span></h2>
+  <div class="rhythm">${groups.map(([label, rhythms]) => `<div class="panel"><div class="panel-h"><h2>${label}</h2></div><div class="panel-b">
+    ${C.meetings.filter((m) => rhythms.includes(m.rhythm)).map((m) => `<div class="meet"><b>${esc(m.name)}</b><span class="mono">${esc(m.when)}</span>
+      <p><b>Decides:</b> ${esc(m.decides)}</p><p class="sub"><b>Writes back:</b> ${esc(m.writesBack)}</p></div>`).join('')}
+  </div></div>`).join('')}</div>
+
+  <div class="cols-2" style="margin-top:14px">
+    <div class="panel"><div class="panel-h"><h2>${esc(C.review.title)}</h2></div><div class="panel-b">${C.review.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>
+    <div class="panel"><div class="panel-h"><h2>${esc(C.signals.title)}</h2></div><div class="panel-b">
+      ${C.signals.list.map((x) => `<div class="item"><span class="dot"></span><div><b>${esc(x.flag)}.</b> <span class="muted">${esc(x.why)}</span></div></div>`).join('')}
+      <p class="sub" style="margin-top:10px">${esc(C.signals.action)}</p></div></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="panel-h"><h2>${esc(C.deployment.title)}</h2></div><div class="panel-b">${C.deployment.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>`;
 }
 
 /* ---------- Updates ---------- */
 function updates(_, params) {
   const f = params.get('type') || 'all';
-  const us = [...D.updates].filter((u) => f === 'all' || u.type === f).sort((a, b) => (a.type === 'Coming' && b.type === 'Coming' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
-  const C = D.cadence.comms;
-  return `
-  <h1>Updates</h1>
-  <p class="lead">For sales, deployment and CS: what shipped, what's coming and what got cut, with whether you can sell it. Posted to #product-updates every Friday.</p>
-  <div class="filters">${['all', 'Shipped', 'Coming', 'Cut'].map((k) => `<button data-href="#/updates${k === 'all' ? '' : '?type=' + k}" class="${k === f ? 'on' : ''}">${k === 'all' ? 'All' : k}</button>`).join('')}</div>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Date</th><th>What</th><th>Line</th><th>Can I sell it?</th><th>What changes for you</th></tr></thead>
-    <tbody>${us.map((u) => `<tr><td class="small" style="white-space:nowrap">${pill(u.type)}<div class="tag">${fmtDate(u.date)}</div></td><td><b>${esc(u.title)}</b></td><td class="small">${esc(lineName(u.line))}</td><td>${pill(u.sell)}</td><td class="small">${esc(u.forYou)}</td></tr>`).join('')}</tbody>
-  </table></div>
-  <h2>${esc(C.title)}</h2>
-  <div class="card"><ul class="list">${C.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
-}
-
-/* ---------- Model watch ---------- */
-function models() {
-  const M = D.models;
-  return `
-  <h1>Model watch</h1>
-  <p class="lead">${esc(M.rule)}</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>Bet</th><th>What the next model would have to do</th><th>Early signal</th><th>Our response</th><th>Holds?</th></tr></thead>
-    <tbody>${M.watch.map((w) => `<tr><td><a href="#/bets/${w.bet}"><b>${esc(betName(w.bet))}</b></a></td><td class="small">${esc(w.kills)}</td><td class="small">${esc(w.signal)}</td><td class="small">${esc(w.response)}</td><td>${pill(w.confidence)}</td></tr>`).join('')}</tbody>
-  </table></div>
-  <p class="small muted" style="margin-top:6px">Holds? is our confidence the bet keeps its value through the next two releases. Support is Low on purpose: simple tickets are already going free.</p>
-  <h2>Release log</h2>
-  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Release</th><th>Result</th><th>Action</th></tr></thead>
-  <tbody>${M.releases.map((r) => `<tr><td class="small">${fmtDate(r.date)}</td><td><b>${esc(r.model)}</b></td><td class="small">${esc(r.result)}</td><td class="small">${esc(r.action)}</td></tr>`).join('')}</tbody></table></div>`;
-}
-
-/* ---------- Plan and people ---------- */
-function plan() {
-  const O = D.org;
-  const tot = (k) => O.areas.reduce((s, a) => s + a[k], 0);
-  return `
-  <h1>Plan and people</h1>
-  <p class="lead">How the bets add up to $25M and then $50M, where the 13 engineers go, and the numbers we assumed. ${esc(O.company.fiscalYearNote)}</p>
-
-  <h2>ARR bridge ($M)</h2>
-  <div class="table-wrap"><table><thead><tr><th>Period</th><th>Source</th><th class="num">Added</th><th class="num">Running</th><th>Assumption</th></tr></thead>
-  <tbody>${O.plan.map((p) => `<tr><td>${esc(p.period)}</td><td>${esc(p.source)}</td><td class="num">${p.added == null ? '' : '+' + p.added.toFixed(2)}</td><td class="num"><b>${p.running.toFixed(1)}</b></td><td class="small muted">${esc(p.assumption)}</td></tr>`).join('')}</tbody></table></div>
-  <p class="section-note" style="margin-top:8px">${esc(O.planNote)}</p>
-
-  <h2>Engineers by area</h2>
-  <div class="table-wrap"><table><thead><tr><th>Area</th><th class="num">H1 2027</th><th class="num">H2 2027</th><th class="num">2028</th></tr></thead>
-  <tbody>${O.areas.map((a) => `<tr><td>${esc(a.name)}</td><td class="num">${a['h1-2027']}</td><td class="num">${a['h2-2027']}</td><td class="num">${a['2028']}</td></tr>`).join('')}
-  <tr><td><b>Total</b></td><td class="num"><b>${tot('h1-2027')}</b></td><td class="num"><b>${tot('h2-2027')}</b></td><td class="num"><b>${tot('2028')}</b></td></tr></tbody></table></div>
-  <p class="section-note" style="margin-top:8px">${esc(O.areaNote)} Four platform PMs, three deployment PMs and a lead.</p>
-
-  <h2>Assumptions</h2>
-  <p class="section-note">We don't have Siena's numbers. These are ours. The ones marked first are what we'd ask for in week one, because each one sets a target on this site.</p>
-  <div class="table-wrap"><table><thead><tr><th>Assumption</th><th>Value used</th><th>Ask first</th></tr></thead>
-  <tbody>${O.assumptions.map((a) => `<tr><td>${esc(a.item)}</td><td class="small">${esc(a.value)}</td><td>${a.askFirst ? '<span class="pill warn">Ask first</span>' : ''}</td></tr>`).join('')}</tbody></table></div>`;
-}
-
-function bindFilters() {
-  $app.querySelectorAll('.filters button').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.href; }));
+  const us = D.updates.filter((u) => f === 'all' || u.type === f).sort((a, b) => (a.type === 'Coming') - (b.type === 'Coming') || (a.type === 'Coming' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
+  return `${pageHead('Updates', 'For sales, deployment and CS: what shipped, what is coming and what got cut, and whether you can sell it. Posted to #product-updates every Friday.')}
+    ${toolbar([['all', 'All'], ['Shipped', 'Shipped'], ['Coming', 'Coming'], ['Cut', 'Cut']], f, '#/updates', 'type')}
+    <div class="panel tbl"><table>
+      <thead><tr><th>Update</th><th>Type</th><th>Date</th><th>Can I sell it?</th><th>What changes for you</th></tr></thead>
+      <tbody>${us.map((u) => `<tr><td class="title-cell">${esc(u.title)}<div class="sub">${esc(line(u.line)?.name ?? u.line)}</div></td><td>${chip(u.type)}</td><td class="when">${fmt(u.date)}</td><td>${chip(u.sell)}</td><td class="sub" style="color:var(--ink-2);max-width:380px">${esc(u.forYou)}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <h2 class="sec">How everyone finds out</h2>
+    <div class="panel"><div class="panel-b">${D.cadence.comms.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>`;
 }
 
 window.addEventListener('hashchange', route);

@@ -62,6 +62,12 @@ for (const i of D.roadmap.items) {
   if (i.gate && !D.roadmap.gates.some((g) => g.id === i.gate)) err(w, `gate "${i.gate}" unknown`);
 }
 
+// Now / Next / Later: every item lands in exactly one horizon.
+for (const i of D.roadmap.items) {
+  const n = D.roadmap.horizons.filter((h) => h.quarters.includes(i.start)).length;
+  if (n !== 1) err(`roadmap ${i.id}`, `start ${i.start} is in ${n} horizons, expected 1`);
+}
+
 // Cadence: every meeting writes something back.
 for (const m of D.cadence.meetings) if (!m.writesBack) err(`meeting ${m.id}`, 'must say what is written back');
 

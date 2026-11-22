@@ -1,0 +1,19 @@
+{
+  "kicker": "Product plan · FY27 to FY28",
+  "title": "One customer record, *five bets*, and the numbers that would stop us",
+  "dek": "Siena reaches $25M by selling a second agent on top of support, built on what only Siena knows about each shopper. This is what we are building, what we are not, who owns each piece, and how we will know if we are wrong.",
+  "author": "Ricky Ferris, Head of Product",
+  "readTime": "6 min read",
+  "argument": [
+    "Support pays the bills today, and it is getting cheaper to copy. Shopify and Anthropic released a free storefront agent in September 2026, and Gorgias bills only when a ticket is resolved. Growing on per-ticket revenue would mean more than tripling automated ticket volume while the price of each ticket falls.",
+    "What doesn't get cheaper is what a shopper has already told the brand. Siena holds the support tickets, the Instagram DMs and the sizes a shopper wears in other brands. Shopify knows who bought. Siena knows what they said. Every bet below either uses that record to make money or makes the record deeper."
+  ],
+  "pull": "Our edge is the data, not the model.",
+  "betsIntro": "Five bets, each with one owner and one number that would kill it. Three get engineers now. One is a delivery bet with a date. One waits for a gate.",
+  "moneyIntro": "New brands bring most of the growth: 85% in FY27 and 75% in FY28. The Shopping Agent matters because it lifts what each new brand pays, from about $75K for support alone to $130K with shopping.",
+  "moneyRisk": "The weakest number is what a new brand pays in year one. At $90K instead of $130K, FY27 needs about 160 new brands instead of 110. Deployment, not sales, caps the plan, which is why getting live in three weeks is its own bet.",
+  "refuseIntro": "Saying no is most of the plan. These are real things customers and the website already ask for.",
+  "modelsIntro": "Each bet is only safe from the next Claude or ChatGPT release if its value is data or position a model can't get. For each one we wrote down what the release would have to do to hurt it, and we check within 48 hours of every major launch.",
+  "runIntro": "Three standing meetings a week at most, and every meeting ends with a write-back to this site. That write-back is how sales, deployment and CS find out what product decided, without asking anyone. If it isn't here, it isn't decided.",
+  "assumedIntro": "We don't have Siena's numbers. Every target here rests on assumptions, and these are the ones we would ask for in week one, because each one moves a target."
+}

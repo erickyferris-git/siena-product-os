@@ -1,6 +1,6 @@
 // Shared by the site (app.js) and the scripts (check, digest). No DOM here.
 
-export const FILES = ['org', 'bets', 'metrics', 'roadmap', 'decisions', 'cadence', 'updates', 'models'];
+export const FILES = ['org', 'bets', 'metrics', 'roadmap', 'decisions', 'cadence', 'updates', 'models', 'overview'];
 
 export const DAY = 86400000;
 export const daysBetween = (a, b) => Math.floor((new Date(b) - new Date(a)) / DAY);
