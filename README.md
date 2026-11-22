@@ -2,7 +2,7 @@
 
 The app Siena's product org runs on: the roadmap, the bets and their owners, every metric with its definition, target and the person who acts when it moves, the decision log, the weekly, monthly and quarterly cadence, how PMs are reviewed, and what sales, deployment and CS need to know.
 
-Built for the Siena product leadership case (Nov 2026). The Shopping Agent it tracks as a bet lives in a separate repo, `siena-shopping-agent`.
+Live at https://siena-productos.vercel.app. Built for the Siena product leadership case (Nov 2026). The Shopping Agent it tracks as a bet lives in a separate repo, `siena-shopping-agent`.
 
 ## How it works
 
