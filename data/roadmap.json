@@ -8,7 +8,7 @@
     "H1 2028",
     "H2 2028"
   ],
-  "rule": "Now is committed. Next starts after Gate 1 (April 2027). Later starts after Gate 2 (September 2027). Items with a known scope have a date. Open-ended items are tied to a gate instead of a date.",
+  "rule": "Now is committed. Next starts after Gate 1 (Apr 2027), Later after Gate 2 (Sep 2027).",
   "gates": [
     {
       "id": "gate-1",
@@ -307,37 +307,37 @@
   "refused": [
     {
       "what": "Separate Reviews Agent and QA Agent",
-      "why": "Reviews are worth more as fit data in the record. QA belongs inside the support agent.",
+      "why": "Reviews feed the record; QA lives in support.",
       "revisit": "If 10% of new deals ask for them by name"
     },
     {
       "what": "Checkout inside chat or inside AI apps",
-      "why": "Shopify's Checkout MCP and Agentic Storefronts do it for free. We hand off to the store's cart.",
+      "why": "Shopify does it for free.",
       "revisit": "If Shopify charges for it"
     },
     {
       "what": "First-time AI shopping traffic",
-      "why": "Our advantage is history a shopper already has with the brand. First-time visitors have none, and Shopify Inbox serves them well.",
+      "why": "No history to use.",
       "revisit": "When shopper agents can bring a consented identity to the brand"
     },
     {
       "what": "Payment collection in chat",
-      "why": "A security and PCI project for a small gain. Pricier swaps go to a person.",
+      "why": "Too much security work for the gain.",
       "revisit": "After $25M"
     },
     {
       "what": "Social publishing and scheduling",
-      "why": "Doesn't feed the record. Frozen at today's features.",
+      "why": "Doesn't feed the record.",
       "revisit": "At $50M"
     },
     {
       "what": "Commerce platforms beyond Shopify and Fulfil",
-      "why": "Prove the record on Shopify first. Each platform is a quarter of record and identity work.",
+      "why": "Prove it on Shopify first.",
       "revisit": "At $50M, or for an upmarket deal over $500K"
     },
     {
       "what": "Pooling shopper data across brands",
-      "why": "Mid-market contracts and Meta's terms forbid it. Only derived numbers like size offsets, and only if contracts allow.",
+      "why": "Contracts and Meta terms forbid it.",
       "revisit": "Never for raw data"
     }
   ],

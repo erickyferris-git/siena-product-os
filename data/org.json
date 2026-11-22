@@ -5,96 +5,313 @@
     "arrNow": 8.0,
     "arrNowNote": "Estimate. Brief gives about 100 customers at about $75K ACV.",
     "targets": [
-      { "label": "End FY27 (Dec 2027)", "arr": 25 },
-      { "label": "End FY28 (Dec 2028)", "arr": 50 }
+      {
+        "label": "End FY27 (Dec 2027)",
+        "arr": 25
+      },
+      {
+        "label": "End FY28 (Dec 2028)",
+        "arr": 50
+      }
     ],
     "fiscalYearNote": "Fiscal year assumed to be the calendar year."
   },
   "people": [
-    { "id": "head-product", "name": "Ricky Ferris", "role": "Head of Product", "owns": "The roadmap, Product OS, allocation across bets, the monthly bet review. Acting owner of the Shopping bet until the Shopping PM is named." },
-    { "id": "ceo", "name": "CEO", "role": "CEO", "owns": "Co-owns strategy. Final call on stopping a bet or changing pricing." },
-    { "id": "dir-eng", "name": "Director of Engineering", "role": "Director of Engineering", "owns": "Engineer assignments within the allocation, technical risk, build quality." },
-    { "id": "pm-support", "name": "Support PM", "role": "Platform PM, Support agent", "owns": "Support agent (the revenue base), agent QA scoring, the support pricing bet." },
-    { "id": "pm-shopping", "name": "Shopping PM", "role": "Platform PM, Shopping agent", "owns": "Shopping Agent bet, the three fashion pilots, Shopping pricing, closing out the other revenue bets." },
-    { "id": "pm-record", "name": "Record PM", "role": "Platform PM, Customer record and identity", "owns": "The customer record every agent reads and writes, identity links, data feeds (Loop, Recharge, Yotpo), Intelligence views on the record." },
-    { "id": "pm-channels", "name": "Channels PM", "role": "Platform PM, Social and Voice", "owns": "Social inbox and DM fact capture, DM link volume, voice discovery and the voice bet after Gate 2." },
-    { "id": "dep-lead", "name": "Deployment lead", "role": "Deployment PM lead", "owns": "Days to go live, deployment templates, the three-week deployment bet, pilot brand success." },
-    { "id": "dep-pms", "name": "Deployment PMs (3)", "role": "Deployment PMs", "owns": "Each owns a book of customers from signed to live to renewal: go-live date, agent settings, outcome numbers the customer sees, and field feedback into Product OS." }
+    {
+      "id": "head-product",
+      "name": "Ricky Ferris",
+      "role": "Head of Product",
+      "owns": "Roadmap, Product OS, allocation. Acting Shopping owner."
+    },
+    {
+      "id": "ceo",
+      "name": "CEO",
+      "role": "CEO",
+      "owns": "Strategy, final call on stopping bets and pricing."
+    },
+    {
+      "id": "dir-eng",
+      "name": "Director of Engineering",
+      "role": "Director of Engineering",
+      "owns": "Engineer assignments and build quality."
+    },
+    {
+      "id": "pm-support",
+      "name": "Support PM",
+      "role": "Platform PM, Support agent",
+      "owns": "Support agent, QA scoring, support pricing."
+    },
+    {
+      "id": "pm-shopping",
+      "name": "Shopping PM",
+      "role": "Platform PM, Shopping agent",
+      "owns": "Shopping Agent, pilots, shopping pricing."
+    },
+    {
+      "id": "pm-record",
+      "name": "Record PM",
+      "role": "Platform PM, Customer record and identity",
+      "owns": "Customer record, identity, data feeds, insights."
+    },
+    {
+      "id": "pm-channels",
+      "name": "Channels PM",
+      "role": "Platform PM, Social and Voice",
+      "owns": "Social inbox, DM links, voice."
+    },
+    {
+      "id": "dep-lead",
+      "name": "Deployment lead",
+      "role": "Deployment PM lead",
+      "owns": "Go-live time, templates, pilot brands."
+    },
+    {
+      "id": "dep-pms",
+      "name": "Deployment PMs (3)",
+      "role": "Deployment PMs",
+      "owns": "Their customers from signed to renewal."
+    }
   ],
   "lines": [
     {
-      "id": "support", "name": "Support agent", "stance": "Defend",
-      "owner": "pm-support", "engineers": { "h1-2027": 5, "h2-2027": 4, "2028": 4 },
+      "id": "support",
+      "name": "Support agent",
+      "stance": "Defend",
+      "owner": "pm-support",
+      "engineers": {
+        "h1-2027": 5,
+        "h2-2027": 4,
+        "2028": 4
+      },
       "why": "Every customer is on it. It pays for everything else and it produces the tickets the record learns from. Shopify's free agent will take simple order-status tickets within 12 to 24 months, so we fund it to hold retention, not to grow headcount.",
       "lessAttention": "No new channels on support alone. New ticket types only when they write useful facts to the record.",
       "changeMind": "Gross retention on support drops below 90%. Then it gets an engineer back from Shopping."
     },
     {
-      "id": "intelligence", "name": "Intelligence (QA, voice of customer, insights)", "stance": "Fold in",
-      "owner": "pm-record", "engineers": { "h1-2027": 0, "h2-2027": 0, "2028": 0 },
+      "id": "intelligence",
+      "name": "Intelligence (QA, voice of customer, insights)",
+      "stance": "Fold in",
+      "owner": "pm-record",
+      "engineers": {
+        "h1-2027": 0,
+        "h2-2027": 0,
+        "2028": 0
+      },
       "why": "Insights are worth more as views on the customer record than as a separate product. QA scoring moves under the Support PM. No dedicated engineers.",
       "lessAttention": "No standalone Intelligence roadmap, no separate Reviews or QA agent (both are marked coming soon on siena.cx today).",
       "changeMind": "10% or more of new deals cite Intelligence as a reason to buy, or 30% of customers use it weekly outside the CX team."
     },
     {
-      "id": "social", "name": "Social (inbox and publishing)", "stance": "Hold",
-      "owner": "pm-channels", "engineers": { "h1-2027": 1, "h2-2027": 1, "2028": 1 },
+      "id": "social",
+      "name": "Social (inbox and publishing)",
+      "stance": "Hold",
+      "owner": "pm-channels",
+      "engineers": {
+        "h1-2027": 1,
+        "h2-2027": 1,
+        "2028": 1
+      },
       "why": "DMs are an identity and sales source for the record. One engineer on DM fact capture and DM links. Publishing is frozen.",
       "lessAttention": "Publishing, scheduling and moderation features. Existing customers keep what they have.",
       "changeMind": "Social sells as a standalone deal at $40K or more in 5 or more new logos in a quarter."
     },
     {
-      "id": "shopping", "name": "Shopping agent", "stance": "Invest",
-      "owner": "pm-shopping", "engineers": { "h1-2027": 3, "h2-2027": 4, "2028": 3 },
+      "id": "shopping",
+      "name": "Shopping agent",
+      "stance": "Invest",
+      "owner": "pm-shopping",
+      "engineers": {
+        "h1-2027": 3,
+        "h2-2027": 4,
+        "2028": 3
+      },
       "why": "The bet. Priced on revenue the brand can see, sold on top of support, and built on data only Siena holds.",
       "lessAttention": "Checkout inside chat or AI apps (Shopify does it free), payment in chat, first-time AI traffic.",
       "changeMind": "Gate 1 fails: Siena-only recognition under 5% in pilots. Then it ships as a basic add-on and we revisit the plan."
     },
     {
-      "id": "voice", "name": "Voice agent", "stance": "Gated",
-      "owner": "pm-channels", "engineers": { "h1-2027": 0, "h2-2027": 0, "2028": 2 },
+      "id": "voice",
+      "name": "Voice agent",
+      "stance": "Gated",
+      "owner": "pm-channels",
+      "engineers": {
+        "h1-2027": 0,
+        "h2-2027": 0,
+        "2028": 2
+      },
       "why": "Reads and writes the same record, so it raises contract size. Sierra, Decagon and Ada already sell voice, so we only build it once the record is proven.",
       "lessAttention": "No contact center product. No voice before Gate 2.",
       "changeMind": "Two or more upmarket deals in a quarter are lost because we have no voice. Then discovery turns into a build early."
     },
     {
-      "id": "revenue-bets", "name": "Other revenue bets (no customers yet)", "stance": "Stop",
-      "owner": "pm-shopping", "engineers": { "h1-2027": 0, "h2-2027": 0, "2028": 0 },
+      "id": "revenue-bets",
+      "name": "Other revenue bets (no customers yet)",
+      "stance": "Stop",
+      "owner": "pm-shopping",
+      "engineers": {
+        "h1-2027": 0,
+        "h2-2027": 0,
+        "2028": 0
+      },
       "why": "Shopping is the revenue agent. Bets with no customers split thirteen engineers too thin. The Shopping PM closes them out and keeps anything reusable.",
       "lessAttention": "All of them.",
       "changeMind": "A design partner signs a paid pilot for one of them."
     }
   ],
   "areas": [
-    { "id": "support", "name": "Support agent", "h1-2027": 5, "h2-2027": 4, "2028": 4 },
-    { "id": "shopping", "name": "Shopping Agent", "h1-2027": 3, "h2-2027": 4, "2028": 3 },
-    { "id": "record", "name": "Customer record and identity", "h1-2027": 3, "h2-2027": 3, "2028": 3 },
-    { "id": "social", "name": "Social Agent (DM capture)", "h1-2027": 1, "h2-2027": 1, "2028": 1 },
-    { "id": "deploy", "name": "Deployment tooling", "h1-2027": 1, "h2-2027": 1, "2028": 0 },
-    { "id": "voice", "name": "Voice", "h1-2027": 0, "h2-2027": 0, "2028": 2 }
+    {
+      "id": "support",
+      "name": "Support agent",
+      "h1-2027": 5,
+      "h2-2027": 4,
+      "2028": 4
+    },
+    {
+      "id": "shopping",
+      "name": "Shopping Agent",
+      "h1-2027": 3,
+      "h2-2027": 4,
+      "2028": 3
+    },
+    {
+      "id": "record",
+      "name": "Customer record and identity",
+      "h1-2027": 3,
+      "h2-2027": 3,
+      "2028": 3
+    },
+    {
+      "id": "social",
+      "name": "Social Agent (DM capture)",
+      "h1-2027": 1,
+      "h2-2027": 1,
+      "2028": 1
+    },
+    {
+      "id": "deploy",
+      "name": "Deployment tooling",
+      "h1-2027": 1,
+      "h2-2027": 1,
+      "2028": 0
+    },
+    {
+      "id": "voice",
+      "name": "Voice",
+      "h1-2027": 0,
+      "h2-2027": 0,
+      "2028": 2
+    }
   ],
   "areaNote": "Held at today's 13 engineers. A plan that grows ARR six times needs more; FY28 hires go to voice and the record first.",
   "plan": [
-    { "period": "Today (Nov 2026)", "source": "Support and Social, about 100 customers", "added": null, "running": 8.0, "assumption": "Current ARR, estimated" },
-    { "period": "FY27", "source": "Existing support base", "added": 0, "running": 8.0, "assumption": "100% retention on support: more tickets offset falling per-ticket prices" },
-    { "period": "FY27", "source": "Shopping sold to today's customers", "added": 2.5, "running": 10.5, "assumption": "50 of 100 at $50K a year" },
-    { "period": "FY27", "source": "New brands", "added": 14.3, "running": 24.8, "assumption": "110 brands at $130K: about $75K support plus $55K shopping" },
-    { "period": "FY28", "source": "Voice", "added": 3.0, "running": 27.8, "assumption": "75 of 210 customers at $40K, mostly subscription and health brands" },
-    { "period": "FY28", "source": "Shopping grows with brand sales", "added": 2.0, "running": 29.8, "assumption": "Priced on orders the agent helped sell" },
-    { "period": "FY28", "source": "Other surfaces, minus churn", "added": 1.25, "running": 31.05, "assumption": "Subscriptions and social feeds" },
-    { "period": "FY28", "source": "New brands", "added": 18.72, "running": 49.8, "assumption": "About 117 brands at $160K, three agents at signing" }
+    {
+      "period": "Today (Nov 2026)",
+      "source": "Support and Social, about 100 customers",
+      "added": null,
+      "running": 8.0,
+      "assumption": "Current ARR, estimated"
+    },
+    {
+      "period": "FY27",
+      "source": "Existing support base",
+      "added": 0,
+      "running": 8.0,
+      "assumption": "100% retention on support: more tickets offset falling per-ticket prices"
+    },
+    {
+      "period": "FY27",
+      "source": "Shopping sold to today's customers",
+      "added": 2.5,
+      "running": 10.5,
+      "assumption": "50 of 100 at $50K a year"
+    },
+    {
+      "period": "FY27",
+      "source": "New brands",
+      "added": 14.3,
+      "running": 24.8,
+      "assumption": "110 brands at $130K: about $75K support plus $55K shopping"
+    },
+    {
+      "period": "FY28",
+      "source": "Voice",
+      "added": 3.0,
+      "running": 27.8,
+      "assumption": "75 of 210 customers at $40K, mostly subscription and health brands"
+    },
+    {
+      "period": "FY28",
+      "source": "Shopping grows with brand sales",
+      "added": 2.0,
+      "running": 29.8,
+      "assumption": "Priced on orders the agent helped sell"
+    },
+    {
+      "period": "FY28",
+      "source": "Other surfaces, minus churn",
+      "added": 1.25,
+      "running": 31.05,
+      "assumption": "Subscriptions and social feeds"
+    },
+    {
+      "period": "FY28",
+      "source": "New brands",
+      "added": 18.72,
+      "running": 49.8,
+      "assumption": "About 117 brands at $160K, three agents at signing"
+    }
   ],
   "planNote": "New brands bring 85% of FY27 growth and 75% of FY28. The weakest number is year-one price for a new brand: at $90K instead of $130K, FY27 needs about 160 new brands. Deployment, not sales, caps the plan: 110 go-lives a year at six weeks each is about 13 running at once.",
   "assumptions": [
-    { "item": "ARR today", "value": "$8M", "askFirst": true },
-    { "item": "Average contract today", "value": "$75K", "askFirst": true },
-    { "item": "Support retention FY27", "value": "100% (gross churn offset by ticket growth)", "askFirst": true },
-    { "item": "DM volume per brand and share ending in a product link", "value": "Unknown. Caps Siena-only recognition", "askFirst": true },
-    { "item": "Share of storefront sessions from customers with a Siena support history", "value": "Unknown", "askFirst": true },
-    { "item": "Shopping Agent 1.0 usage and pricing", "value": "Unknown", "askFirst": true },
-    { "item": "Fit return rate at pilot brands", "value": "20 to 40% of orders returned, about half for size or fit, about $30 each (industry)", "askFirst": false },
-    { "item": "New brand year-one price", "value": "$130K FY27, $160K FY28", "askFirst": false },
-    { "item": "Deployment PMs", "value": "3, plus a lead", "askFirst": false },
-    { "item": "Days to go live today", "value": "About 42 (six weeks)", "askFirst": false }
+    {
+      "item": "ARR today",
+      "value": "$8M",
+      "askFirst": true
+    },
+    {
+      "item": "Average contract today",
+      "value": "$75K",
+      "askFirst": true
+    },
+    {
+      "item": "Support retention FY27",
+      "value": "100% (gross churn offset by ticket growth)",
+      "askFirst": true
+    },
+    {
+      "item": "DM volume per brand and share ending in a product link",
+      "value": "Unknown. Caps Siena-only recognition",
+      "askFirst": true
+    },
+    {
+      "item": "Share of storefront sessions from customers with a Siena support history",
+      "value": "Unknown",
+      "askFirst": true
+    },
+    {
+      "item": "Shopping Agent 1.0 usage and pricing",
+      "value": "Unknown",
+      "askFirst": true
+    },
+    {
+      "item": "Fit return rate at pilot brands",
+      "value": "20 to 40% of orders returned, about half for size or fit, about $30 each (industry)",
+      "askFirst": false
+    },
+    {
+      "item": "New brand year-one price",
+      "value": "$130K FY27, $160K FY28",
+      "askFirst": false
+    },
+    {
+      "item": "Deployment PMs",
+      "value": "3, plus a lead",
+      "askFirst": false
+    },
+    {
+      "item": "Days to go live today",
+      "value": "About 42 (six weeks)",
+      "askFirst": false
+    }
   ]
 }

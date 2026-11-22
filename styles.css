@@ -203,3 +203,6 @@ details.row-more div { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
 .meet b { display: block; }
 .meet .mono { display: block; margin: 2px 0 6px; text-transform: none; letter-spacing: 0; font-size: 11.5px; }
 .meet p { font-size: 13px; margin: 0 0 4px; color: var(--ink-2); }
+
+.ed-cols { gap: 0 24px; }
+.ed-cols ul { margin-bottom: 8px; }

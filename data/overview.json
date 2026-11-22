@@ -1,19 +1,18 @@
 {
   "kicker": "Product plan · FY27 and FY28",
   "title": "Product plan for *2027 and 2028*",
-  "dek": "How we get from $8M to $25M by the end of 2027 and $50M by the end of 2028. It covers the bets, who owns each one, how we measure them, and what we are not building.",
+  "dek": "From $8M today to $25M by end of 2027 and $50M by end of 2028.",
   "author": "Ricky Ferris, Head of Product",
-  "readTime": "5 min read",
+  "readTime": "3 min read",
   "argument": [
-    "Support is most of our revenue today. It is also getting cheaper for others to offer. Shopify released a free storefront agent in September 2026, and Gorgias charges only for resolved tickets. Growing on support alone would mean about three times today's ticket volume at lower prices.",
-    "What others don't have is Siena's customer history: support tickets, Instagram DMs, and sizes shoppers wear in other brands. Shopify knows what a shopper bought. Siena also knows what they said. Each bet below either uses that history to sell more or adds to it."
+    "Support revenue is under price pressure from free tools. Siena's advantage is customer history: tickets, DMs and sizes. Each bet uses that history to sell more, or adds to it."
   ],
   "pull": "",
-  "betsIntro": "Five bets, each with one owner and one main metric. Three get engineers now, one has a fixed date, and one waits for a review in September 2027.",
-  "moneyIntro": "Most growth comes from new brands: 85% in FY27 and 75% in FY28. The Shopping Agent raises what a new brand pays, from about $75K for support to about $130K with shopping.",
-  "moneyRisk": "The least certain number is what a new brand pays in year one. At $90K instead of $130K, FY27 needs about 160 new brands instead of 110. Deployment capacity is the main limit, so faster deployment is its own bet.",
-  "refuseIntro": "Things we have decided not to build, and what would change that.",
-  "modelsIntro": "For each bet we note what a new Claude or ChatGPT release would need to do to make it less valuable, and what we would do. We rerun our tests within 48 hours of each major release.",
-  "runIntro": "Up to three regular meetings a week. After each one, the owner updates this site. That is how sales, deployment and CS see what product decided.",
-  "assumedIntro": "We don't have Siena's actual numbers. These are the assumptions we would check first, because each one changes a target."
+  "betsIntro": "One owner and one main metric per bet.",
+  "moneyIntro": "Most growth comes from new brands buying support and shopping together.",
+  "moneyRisk": "Biggest risk: new brands pay $90K instead of $130K. Then FY27 needs 160 new brands, not 110.",
+  "refuseIntro": "",
+  "modelsIntro": "What a new AI model would need to do to hurt each bet. We retest within 48 hours of each release.",
+  "runIntro": "Owners update this site after every meeting.",
+  "assumedIntro": "Numbers to confirm first."
 }

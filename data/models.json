@@ -8,7 +8,8 @@
       "signal": "Shopify or Klaviyo announce helpdesk or Instagram DM imports. Siena-only recognition stays flat while Shop sign-in recognition grows.",
       "response": "Offer Klaviyo a two-way sync before they build their own. Sell on customer history and results, not on the chat itself.",
       "helps": "Cheaper, faster models lower cost per turn. We retest Haiku on each release (it picked the wrong size for Maya in November).",
-      "confidence": "Medium"
+      "confidence": "Medium",
+      "risk": "Shopify or Klaviyo get access to tickets and DMs."
     },
     {
       "id": "model-record",
@@ -17,7 +18,8 @@
       "signal": "More sessions arrive from AI assistants with the shopper's identity attached.",
       "response": "Let those assistants read the brand's record, with the shopper's consent. The brand still has returns, tickets and purchase history.",
       "helps": "Better models make better use of messy history, so each fact in the record is more useful.",
-      "confidence": "High"
+      "confidence": "High",
+      "risk": "Shoppers' own AI assistants carry their sizes to every store."
     },
     {
       "id": "model-support",
@@ -26,7 +28,8 @@
       "signal": "Deals lost to Inbox or Gorgias on price. Falling price per ticket. More of our automated tickets are order status.",
       "response": "Focus on tickets that need order changes across helpdesks, offer per-resolution pricing, and use customer history. Don't compete on price for order-status tickets.",
       "helps": "Better resolution rates on harder tickets at the same cost.",
-      "confidence": "Low"
+      "confidence": "Low",
+      "risk": "Simple tickets become free in Shopify Inbox."
     },
     {
       "id": "model-deploy",
@@ -35,7 +38,8 @@
       "signal": "Competitors' advertised setup times. Deals decided by time to go live.",
       "response": "Use the same tools ourselves to draft the setup from the store and helpdesk history. Treat speed as expected.",
       "helps": "Directly. A model-drafted setup is on the roadmap for Q2 2027.",
-      "confidence": "Medium"
+      "confidence": "Medium",
+      "risk": "Fast setup becomes easy for everyone."
     },
     {
       "id": "model-voice",
@@ -44,7 +48,8 @@
       "signal": "Cost per minute below $0.05. Helpdesks including voice agents for free.",
       "response": "Only offer voice that uses the customer record. Without it, use a partner integration instead of building.",
       "helps": "Cheaper voice models make a 2028 build cheaper, so waiting costs little.",
-      "confidence": "Medium"
+      "confidence": "Medium",
+      "risk": "Good voice agents become easy for anyone to offer."
     }
   ],
   "releases": [
