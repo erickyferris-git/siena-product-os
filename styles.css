@@ -26,17 +26,6 @@
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0d1719; --paper: #122023; --surface: #16272a; --sand: #1d3033;
-    --ink: #f3f0eb; --ink-2: #e2ddd3; --muted: #a7b0b1; --faint: #7d8789; --line: #24373a; --line-2: #2f4447;
-    --coral: #ff8576; --coral-soft: #3a2220; --peach: #fec796; --peach-soft: #3a2c1c;
-    --sky: #97bdff; --sky-soft: #1c2b42; --butter: #f2e59a; --butter-soft: #33301a;
-    --violet: #b3adf0; --violet-soft: #29263f; --good: #7fd4a1; --good-soft: #17332a;
-    --warn: #f2c06b; --warn-soft: #3a2f17; --bad: #ff8a7d; --bad-soft: #3d201d; --idle-soft: #1d3033;
-    color-scheme: dark;
-  }
-}
 :root[data-theme="dark"] {
   --bg: #0d1719; --paper: #122023; --surface: #16272a; --sand: #1d3033;
   --ink: #f3f0eb; --ink-2: #e2ddd3; --muted: #a7b0b1; --faint: #7d8789; --line: #24373a; --line-2: #2f4447;
