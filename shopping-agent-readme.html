@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Siena Shopping Agent README</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, like a repo README, with the install section set apart as the page's one panel. */
+:root {
+  --bg: #f6f7f5;
+  --paper: #ffffff;
+  --ink: #17201c;
+  --soft: #58635d;
+  --line: #dfe4e0;
+  --accent: #1d6b4f;
+  --accent-bg: #e6f2ec;
+  --code-bg: #eef1ee;
+  --warn: #8a5300;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1412; --paper: #161d1a; --ink: #e6ece8; --soft: #9aa8a0; --line: #2a3530;
+    --accent: #6fcfa6; --accent-bg: #173328; --code-bg: #1d2622; --warn: #f0bd6b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1412; --paper: #161d1a; --ink: #e6ece8; --soft: #9aa8a0; --line: #2a3530;
+  --accent: #6fcfa6; --accent-bg: #173328; --code-bg: #1d2622; --warn: #f0bd6b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0;
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+header { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); font-weight: 600; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 6vw, 42px); line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.2; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 500; font-size: 18px; margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.lead { font-size: 18px; color: var(--soft); }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+code { font-family: var(--mono); font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+ul, ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; max-width: 68ch; }
+li::marker { color: var(--soft); }
+b, strong { font-weight: 600; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+.tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--accent); background: var(--accent-bg); padding: 3px 10px; border-radius: 999px; }
+.steps { list-style: none; padding: 0; counter-reset: s; gap: 12px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+.steps li > div { min-width: 0; }
+.steps li::before { content: counter(s); width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--paper); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 14px; }
+.link-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.link-row code { flex: 1 1 260px; display: block; padding: 8px 10px; font-size: 12px; }
+button { font: 500 13px var(--body); color: var(--accent); background: var(--accent-bg); border: 1px solid transparent; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.limit { border-left: 3px solid var(--warn); padding-left: 14px; }
+.limit b { color: var(--warn); }
+.breaks { list-style: none; padding: 0; gap: 12px; }
+.breaks li { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.breaks li > * { min-width: 0; }
+.breaks b { font-family: var(--display); font-weight: 500; }
+@media (max-width: 520px) {
+  .panel { padding: 18px; }
+  .breaks li { grid-template-columns: 1fr; gap: 4px; }
+}
+footer { color: var(--soft); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">README · siena-shopping-agent</span>
+    <h1>Siena Shopping Agent</h1>
+    <p class="lead">A shopping agent on a real Shopify store (sienashopping.myshopify.com, 100 Bad Birdie products) that both supports and sells. It uses a joined customer record (support tickets, Instagram DMs, orders) to change what it says, and it decides what it may reveal in code before the model runs.</p>
+  </header>
+
+  <section>
+    <h2>How it fits together</h2>
+<pre><code>Instagram DM link (?siena=dmt_...)           Storefront (theme app embed: extensions/siena-widget)
+          |                                     |  writes token to cart attributes (siena_dm_token)
+          v                                     |  /apps/siena/*  -&gt;  Shopify app proxy (signed)
+   siena.ferrisworks.dev/p/&lt;code&gt;               v
+          '----------------------------&gt;  agent/server.mjs  (verifies proxy signature; customer id only from Shopify)
+                                                |
+                                                v
+                                agent/identity.mjs  -&gt; tier: anonymous | product | full
+                                agent/context.mjs   -&gt; facts, threads, orders allowed for that tier
+                                agent/chat.mjs      -&gt; Claude Messages API, own tool loop, streaming
+                                agent/tools.mjs     -&gt; tools gated by tier (no order tools below full)
+                                agent/shop.mjs      -&gt; live Shopify Admin API (catalog, stock, orders)
+                                agent/cards.mjs     -&gt; product cards from live catalog data</code></pre>
+    <ul>
+      <li><b>Tiers.</b> Signed in or verified in chat (order number plus email): full. DM link token or Klaviyo email: product help with fit and preferences, no orders or personal details. Otherwise anonymous.</li>
+      <li><b>Guardrails live in code.</b> A product-tier shopper never gets an order tool, so order data can't leak through phrasing.</li>
+      <li><b>Model.</b> Claude Sonnet 5.5 at low effort by default. The eval compares Opus, Sonnet and Haiku (<code>docs/agent-plan.md</code>).</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="install">
+    <span class="tag">Shopify app embed</span>
+    <h2>Install (merchant)</h2>
+    <p>The agent ships as a Shopify theme app embed (<code>extensions/siena-widget</code>). The merchant adds no code to the theme.</p>
+    <ol class="steps">
+      <li><div>Install the SienaShopper app. Today it's a custom app on one store, so no App Store listing yet.</div></li>
+      <li><div>Open the theme editor, then App embeds, and switch on <b>Siena chat</b>.
+        <div class="link-row">
+          <code id="deeplink">https://admin.shopify.com/store/&lt;store&gt;/themes/current/editor?context=apps&amp;activateAppId=0a91e60cb99179bfb24f5e42d8f49ca5/siena-chat</code>
+          <button type="button" id="copy-link">Copy link</button>
+        </div>
+      </div></li>
+      <li><div>Set title, greeting and accent color in the embed's settings. Save.</div></li>
+    </ol>
+    <p>The embed loads a 1 KB loader. The widget itself comes from the widget server, so it updates with <code>git push</code>, not a theme change. Storefront calls go through the app proxy (<code>/apps/siena/*</code>), which Shopify signs, so the customer id always comes from Shopify and never from the page.</p>
+    <p class="limit"><b>Single store today.</b> The server reads one <code>SHOPIFY_STORE</code> and one app secret. A second merchant would need OAuth install with a token per shop, catalog and customer record loaded per shop, and proxy requests routed by the <code>shop</code> param that is already verified in <code>agent/proxy-auth.mjs</code>.</p>
+
+    <h3>What breaks first on a real theme</h3>
+    <ul class="breaks">
+      <li><b>Cart count</b><span>Add to cart uses <code>/cart/add.js</code> and fires <code>cart:refresh</code>. Themes that don't listen for it leave the header count and cart drawer stale until reload.</span></li>
+      <li><b>Launcher collisions</b><span>The launcher sits fixed at bottom right with the top z-index. That's where Shopify Inbox, cookie banners and other chat widgets sit too.</span></li>
+      <li><b>Password-protected or headless stores</b><span>The app proxy doesn't answer behind the storefront password, and Hydrogen and other headless storefronts have no theme to embed into.</span></li>
+      <li><b>Brand defaults</b><span>The embed's default title is "Bad Birdie assistant", and <code>data-host</code> is fixed in the block. Both are fine for one store but wrong for the next one.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Run it</h2>
+<pre><code>cp .env.example .env            # fill in Shopify app and Anthropic keys
+npm install
+npm test                        # unit tests, no network needed for most
+node --env-file=.env agent/server.mjs           # widget server on :8787
+node --env-file=.env eval/run.mjs               # 30-prompt eval, then node eval/judge.mjs eval/out/&lt;run&gt;
+npm run chat -- --eval maya-01                  # CLI chat as an eval shopper
+npm run build:widget                            # rebuild the storefront widget from widget/</code></pre>
+    <p>Store data (synthetic customers, orders, conversations, identity links) is generated and loaded with the scripts in <code>generator/</code> and <code>loader/</code>; see CLAUDE.md "Kit". It lives in <code>brands/</code>, which is not committed.</p>
+  </section>
+
+  <section>
+    <h2>Docs</h2>
+    <ul>
+      <li><code>docs/agent-plan.md</code>: build order, decisions, eval results</li>
+      <li><code>docs/siena-research-brief.md</code>: business context and thesis</li>
+      <li><code>docs/demo-store-halyard.md</code>: store and dataset</li>
+    </ul>
+  </section>
+
+  <footer><a href="shopping-agent.html">← Shopping Agent page</a> · From README.md in the siena-shopping-agent repo, commit 5185679.</footer>
+</main>
+
+<script>
+document.getElementById('copy-link').addEventListener('click', function () {
+  var btn = this, text = document.getElementById('deeplink').textContent;
+  var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy link'; }, 1600); };
+  var fallback = function () {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('deeplink'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Press ⌘C';
+  };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+});
+</script>
+
+</body>
+</html>
