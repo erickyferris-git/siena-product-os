@@ -302,6 +302,21 @@ h3.sub { font-family: var(--sans); font-weight: 600; font-size: 15px; margin: 0 
 .forwho ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); }
 @media (max-width: 760px) { .forwho { grid-template-columns: 1fr; } }
 .final-dek { font-family: var(--serif-text); font-size: 19px; line-height: 1.5; color: rgba(250,247,241,.8); max-width: 36em; }
+
+/* Outcomes */
+.outcomes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.outcome { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.outcome > .mono { color: var(--coral); }
+.outcome h3 { font-size: 32px; line-height: 1.08; }
+.outcome ul { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.outcome li { position: relative; padding-left: 26px; color: var(--ink-2); font-size: 15px; }
+.outcome li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--good); font-weight: 600; }
+.outcome li b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+.outcome .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--sky-soft); color: var(--ink-2); vertical-align: 1px; }
+.outcome .measure { margin-top: auto; padding: 16px 18px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.outcome .measure .mono { display: block; color: var(--muted); font-size: 11px; margin-bottom: 4px; }
+.outcome .measure p { font-size: 14px; color: var(--ink-2); }
+@media (max-width: 860px) { .outcomes { grid-template-columns: 1fr; } .outcome { padding: 22px; } }
 </style>
 </head>
 <body>
@@ -430,6 +445,43 @@ h3.sub { font-family: var(--sans); font-weight: 600; font-size: 15px; margin: 0 
       <div class="journey-foot">
         <p>No app to download, no account to make, and she never repeats herself.</p>
         <a class="btn ghost small" href="https://siena.ferrisworks.dev/demo/maya">Try Maya's chat</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="outcomes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono" style="color:var(--coral)">What it does for you</span>
+        <h2>Fewer returns. <em>More</em> sales.</h2>
+        <p>Both come from the same idea: use what she's already told you, at the moment she decides.</p>
+      </div>
+      <div class="outcomes">
+        <article class="outcome">
+          <span class="mono">How it cuts returns</span>
+          <h3>The right size the first time, and no surprises after</h3>
+          <ul>
+            <li><b>Sizes from her history, not a chart.</b> She swapped this skort from S to M in June, so it says M, and S for polos.</li>
+            <li><b>Sizes from brands she already wears.</b> "I'm an M in lululemon" becomes your size, adjusted for items that run small, and checked against what's in stock.</li>
+            <li><b>Remembers the answer.</b> Next visit, she doesn't get asked again.</li>
+            <li><b>Fixes orders before they ship.</b> Wrong size on a gift? She swaps it in chat while the order can still be changed.</li>
+            <li><b>Says the fine print up front.</b> Final sale, codes that don't apply, and delivery dates that miss her trip, all before she pays.</li>
+          </ul>
+          <div class="measure"><span class="mono">How we measure it</span><p>Fit returns on orders the agent sized, against your usual rate for the same products, from your return reasons. Target: 25% lower.</p></div>
+        </article>
+        <article class="outcome">
+          <span class="mono">How it sells</span>
+          <h3>Shoppers you already reached, taken all the way to the cart</h3>
+          <ul>
+            <li><b>Picks up where your DMs left off.</b> Her Instagram link opens the product with the chat open and knowing who she is.</li>
+            <li><b>Two taps to the cart.</b> Product cards arrive with her size already picked. "Only 3 left" is shown when it's true.</li>
+            <li><b>Suggests the next item, in the right size.</b> After the skort, the matching polo in her polo size.</li>
+            <li><b>Saves the sale when an item is out.</b> Graystone sold out in M? The Lush Out in M, while the Black Friday price still applies.</li>
+            <li><b>Gets big orders right.</b> For 12 team shirts, it shows BF25 beats TEAM15 by $225, so the order doesn't stall on a code.</li>
+            <li><b>Remembers what she wanted.</b> <span class="tag">In pilot</span> When she comes back: her size is back, a price dropped on what she carted, or a style she likes is on sale.</li>
+          </ul>
+          <div class="measure"><span class="mono">How we measure it</span><p>Add to cart when her history changed the answer, against known shoppers where it didn't, with a small group that doesn't see suggestions. Target: 20% higher.</p></div>
+        </article>
       </div>
     </div>
   </section>
