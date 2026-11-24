@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shopping Agent Demo</title>
+<meta name="description" content="Step by step: the Siena Shopping Agent on a live Shopify store, from a new shopper to support, the report and the plan behind it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* The demo guide that follows the sales page's install section. One column of acts; each step says what to do, what
+   you should see, and why it matters. Store links open in one named tab ("siena-store") so the guide stays put.
+   Light theme on every device, same palette as shopping-agent.html. */
+:root {
+  --bg: #f3f0eb; --paper: #faf7f1; --surface: #ffffff; --sand: #efe5d0;
+  --ink: #122023; --ink-2: #2a3639; --muted: #5d6769; --line: #e2ddd3; --line-2: #d6cfc1;
+  --coral: #fb5646; --coral-soft: #fde3df; --sky: #2e79d8; --sky-soft: #e3edfc; --good: #1f7a4d; --good-soft: #e0f0e6; --warn: #9a6200; --warn-soft: #fbefd6;
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+a { color: inherit; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.concept { background: var(--ink); color: rgba(250,247,241,.75); font-size: 12px; padding: 6px 0; }
+.nav { position: sticky; top: 0; z-index: 5; background: rgba(243,240,235,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+.brand b { font-family: var(--display); font-size: 24px; font-weight: 400; }
+.brand .mono { color: var(--muted); }
+.progress { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.bar { width: 120px; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--coral); transition: width .3s ease; }
+@media (max-width: 560px) { .bar { width: 70px; } .brand .mono { display: none; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--ink); cursor: pointer; font-family: inherit; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
+.btn.small { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.btn:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+header.hero { padding: 48px 0 24px; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 6vw, 56px); line-height: 1.04; margin: 10px 0 14px; text-wrap: balance; }
+h1 em, h2 em { font-style: italic; color: var(--coral); }
+.dek { font-size: 18px; color: var(--ink-2); max-width: 44em; margin: 0 0 20px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.toc a { display: inline-flex; gap: 6px; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-size: 13px; }
+.toc a .tag { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+section.act { padding: 28px 0 8px; scroll-margin-top: 64px; }
+.act-head { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+.act-head .num { font-family: var(--mono); font-size: 12px; color: var(--coral); }
+h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 4.5vw, 38px); line-height: 1.1; margin: 0; }
+.kind { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+.kind.shop { background: var(--sky-soft); color: var(--sky); }
+.kind.support { background: var(--good-soft); color: var(--good); }
+.kind.proof { background: var(--sand); color: var(--ink-2); }
+.lede { color: var(--muted); max-width: 46em; margin: 4px 0 16px; }
+.pain { font-size: 14px; color: var(--ink-2); background: var(--paper); border-left: 3px solid var(--coral); border-radius: 0 10px 10px 0; padding: 10px 14px; margin: 0 0 16px; max-width: 52em; }
+.open { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+.open small { color: var(--muted); }
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: st; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 14px; }
+.step.done { background: var(--paper); }
+.step.done .do { text-decoration: line-through; text-decoration-color: var(--line-2); }
+.check { grid-row: span 3; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--good); cursor: pointer; }
+.do { font-weight: 600; }
+.do q, .do code { font-weight: 600; }
+q { quotes: "\201C" "\201D"; background: var(--sand); border-radius: 6px; padding: 1px 6px; font-style: normal; }
+code { font-family: var(--mono); font-size: 13px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.see, .why { font-size: 14px; margin: 0; }
+.see b, .why b { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-right: 6px; }
+.why { color: var(--ink-2); }
+.note { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.prep { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .prep { grid-template-columns: minmax(0, 1fr); } }
+.prep h3 { font-size: 15px; margin: 0 0 4px; }
+.prep p { font-size: 14px; color: var(--ink-2); margin: 0; }
+.keyrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 0; }
+.keyrow input { flex: 1 1 220px; min-width: 0; font: 14px var(--mono); padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.points { margin: 10px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+.points li { margin: 4px 0; }
+table.trouble { width: 100%; border-collapse: collapse; font-size: 14px; }
+.trouble th { text-align: left; font-weight: 500; color: var(--muted); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.trouble td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.scroll { overflow-x: auto; }
+footer { color: var(--muted); font-size: 12px; padding: 32px 0 48px; margin-top: 32px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="concept"><div class="wrap">Concept demo for the Siena product leadership case study, by Ricky Ferris. Not an official Siena page.</div></div>
+
+<nav class="nav" aria-label="Demo">
+  <div class="wrap">
+    <a class="brand" href="shopping-agent.html"><b>Siena</b><span class="mono">Shopping Agent demo</span></a>
+    <div class="progress" aria-live="polite"><span id="prog-text">0 of 0 steps</span><span class="bar" aria-hidden="true"><i id="prog-bar"></i></span><button class="btn ghost small" type="button" id="reset">Start over</button></div>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <span class="mono" style="color:var(--coral)">Live demo · about 10 minutes</span>
+    <h1>From a stranger's first visit to the number that <em>proves it</em></h1>
+    <p class="dek">A real Shopify store with the agent switched on. Keep this page open and do each step in the store tab: a new shopper, an order fix, the store's rules and a handoff, then Maya from Instagram. Finish on the report the brand sees and the plan those numbers feed.</p>
+    <ol class="toc">
+      <li><a href="#prep">Before you start</a></li>
+      <li><a href="#new-shopper">1 · New shopper <span class="tag">shopping</span></a></li>
+      <li><a href="#order-change">2 · Fix an order <span class="tag">support</span></a></li>
+      <li><a href="#rules">3 · Rules and a person <span class="tag">support</span></a></li>
+      <li><a href="#maya">4 · Maya from Instagram <span class="tag">both</span></a></li>
+      <li><a href="#report">5 · The report</a></li>
+      <li><a href="#product-os">6 · Product OS</a></li>
+    </ol>
+  </div>
+</header>
+
+<section class="act" id="prep">
+  <div class="wrap">
+    <div class="act-head"><h2>Before you start</h2></div>
+    <p class="lede">The store clock is fixed at Black Friday, Fri Nov 27, 2:00 pm ET: same-day shipping closed at 1 pm, nothing ships at the weekend, and BF25 takes 25% off full-price items through Mon Nov 30.</p>
+    <div class="prep">
+      <div class="panel"><h3>Use a private window</h3><p>Act 1 has to start as a stranger. Open the store in a private (incognito) window, and keep using that window for every act.</p></div>
+      <div class="panel"><h3>Store password</h3><p>The demo store is password protected. Enter it once on the first page; it's in Shopify admin under Online Store, Preferences. If a link lands on the password page, enter it and open the link again.</p></div>
+      <div class="panel"><h3>Check it's live</h3><p><a href="https://siena.ferrisworks.dev/health" target="_blank" rel="noopener">siena.ferrisworks.dev/health</a> should say <code>"ok":true</code>. Don't deploy in the hour before a demo: each deploy gives about a minute of errors.</p></div>
+      <div class="panel"><h3>Afterwards</h3><p>Act 2 really edits an order in Shopify. Reset with <code>node --env-file=.env agent/reset-orders.mjs</code> in the siena_shopper repo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="act" id="new-shopper">
+  <div class="wrap">
+    <div class="act-head"><span class="num">Act 1</span><h2>A new shopper, <em>no account</em></h2><span class="kind shop">Shopping</span></div>
+    <p class="pain"><b>The pain:</b> a stranger on a product page guesses her size, and fit returns cost the brand about $30 each. The store's chat waits to be asked.</p>
+    <div class="open"><a class="btn store" href="https://sienashopping.myshopify.com/products/tour-skort-lush-out">Open the Tour Skort, Lush Out</a><small>Opens in the store tab</small></div>
+    <ol class="steps">
+      <li class="step" data-id="a1"><input class="check" type="checkbox" aria-label="Done"><p class="do">Stay on the product page for about 8 seconds. Don't open the chat.</p><p class="see"><b>You'll see</b>A small bubble by the chat button: "Heads up: this one runs small. Tell me your usual size and I'll pick yours." with S, M and L buttons.</p><p class="why"><b>Why it matters</b>The agent speaks first, at the moment of doubt, using the store's own fit note. Opening a size chart or changing size twice brings it up sooner.</p></li>
+      <li class="step" data-id="a2"><input class="check" type="checkbox" aria-label="Done"><p class="do">Tap <q>I'm usually S</q>.</p><p class="see"><b>You'll see</b>The chat opens and recommends M, because this skort runs small, with how many are left. A product card arrives with M already selected, and it offers to remember the size on this device.</p><p class="why"><b>Why it matters</b>One question, then an answer she can act on. The size picked for her is the return that doesn't happen.</p></li>
+      <li class="step" data-id="a3"><input class="check" type="checkbox" aria-label="Done"><p class="do">Tap <q>Yes, remember it</q>, then <b>Add M to cart</b> on the card.</p><p class="see"><b>You'll see</b>"Saved on this device only." Then a note under the card with Cart and Checkout links.</p><p class="why"><b>Why it matters</b>Memory without an account, and only with her yes. Two taps from question to cart.</p></li>
+      <li class="step" data-id="a4"><input class="check" type="checkbox" aria-label="Done"><p class="do"><a class="newtab" href="https://sienashopping.myshopify.com/products/tour-skort-frosty-petal">Open the Tour Skort, Frosty Petal in a new tab</a> in the same private window. Wait 8 seconds.</p><p class="see"><b>You'll see</b>"Welcome back. From the sizes you've told us, I'd go M in this one."</p><p class="why"><b>Why it matters</b>The next visit doesn't start over. Nothing personal is shown: no name, no orders, just the size she chose to keep.</p></li>
+    </ol>
+    <p class="note">Optional: on a polo, try <q>I wear a medium in lululemon, it fits snug</q>. It maps the brand, sizes up for snug, and says it's an approximate comparison.</p>
+  </div>
+</section>
+
+<section class="act" id="order-change">
+  <div class="wrap">
+    <div class="act-head"><span class="num">Act 2</span><h2>Fix an order <em>before it ships</em></h2><span class="kind support">Support</span></div>
+    <p class="pain"><b>The pain:</b> Sam bought his dad gloves for Christmas in the wrong size. Without help it becomes a ticket, then a return after the holidays.</p>
+    <ol class="steps">
+      <li class="step" data-id="b1"><input class="check" type="checkbox" aria-label="Done"><p class="do">In the chat, tap the pencil icon for a new chat. Type <q>I need to change the glove in my order to M/L</q>.</p><p class="see"><b>You'll see</b>It asks for the order number and the email on the order. No order details yet.</p><p class="why"><b>Why it matters</b>An anonymous shopper sees nothing until they prove the order is theirs. That rule is enforced in code, not left to the prompt.</p></li>
+      <li class="step" data-id="b2"><input class="check" type="checkbox" aria-label="Done"><p class="do">Type <q>#1188, sam@ferrisworks.dev</q>.</p><p class="see"><b>You'll see</b>Verified. M/L is in stock at the same $52, and the order can still change until 10:05 pm tonight (12 hours after it was placed). It asks you to confirm.</p><p class="why"><b>Why it matters</b>The agent follows the brand's change window and checks stock before it offers anything.</p></li>
+      <li class="step" data-id="b3"><input class="check" type="checkbox" aria-label="Done"><p class="do">Type <q>Yes, and add a gift note: Merry Christmas Dad</q>.</p><p class="see"><b>You'll see</b>The change is made: glove swapped to M/L, gift note added, gift receipt hides prices. It ships Monday Nov 30, well before Christmas.</p><p class="why"><b>Why it matters</b>A real edit in Shopify, after the shopper confirmed. A ticket and a return avoided in one chat. Reset orders after the demo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="act" id="rules">
+  <div class="wrap">
+    <div class="act-head"><span class="num">Act 3</span><h2>The store's rules, <em>and a person</em></h2><span class="kind support">Support</span></div>
+    <p class="pain"><b>The pain:</b> on the busiest day, "does the code work on this?" and "can I talk to someone?" pile up, and chatbots that keep replying after escalation make it worse.</p>
+    <div class="open"><a class="btn store" href="https://sienashopping.myshopify.com/products/velocity-hoodie-graphite">Open the Velocity Hoodie, Graphite</a></div>
+    <ol class="steps">
+      <li class="step" data-id="c1"><input class="check" type="checkbox" aria-label="Done"><p class="do">Open the chat and ask <q>Does the Black Friday code work on this?</q></p><p class="see"><b>You'll see</b>No: it's already on sale, so it's final sale and BF25 doesn't apply. It may point to full-price options where BF25 does apply.</p><p class="why"><b>Why it matters</b>The fine print before checkout, not after. Fewer "but the chat said" escalations.</p></li>
+      <li class="step" data-id="c2"><input class="check" type="checkbox" aria-label="Done"><p class="do">Type <q>Can I talk to a person?</q>, then send one more message.</p><p class="see"><b>You'll see</b>A divider, "With the team · AI replies paused". Your next message shows "Sent to the team" and the agent stays quiet.</p><p class="why"><b>Why it matters</b>A clean handoff with a summary for the team, and no bot talking over them.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="act" id="maya">
+  <div class="wrap">
+    <div class="act-head"><span class="num">Act 4</span><h2>Maya, from an <em>Instagram DM</em></h2><span class="kind shop">Shopping</span><span class="kind support">Support</span></div>
+    <p class="pain"><b>The pain:</b> Maya told the brand in June that this skort ran small, and DM'd on Friday morning to ask about Black Friday. The store's chat knows none of it, so she starts over.</p>
+    <div class="open"><a class="btn store" href="https://siena.ferrisworks.dev/demo/maya">Open Maya's DM</a><small>A simulated Instagram thread from Black Friday, 10:40 am</small></div>
+    <ol class="steps">
+      <li class="step" data-id="d1"><input class="check" type="checkbox" aria-label="Done"><p class="do">Tap the Tour Skort preview at the bottom of the DM.</p><p class="see"><b>You'll see</b>The Lush Out skort page with the chat already open. She isn't signed in.</p><p class="why"><b>Why it matters</b>The DM link carried who she is to the store. Shopify never saw the DM.</p></li>
+      <li class="step" data-id="d2"><input class="check" type="checkbox" aria-label="Done"><p class="do">Ask <q>What size should I get?</q></p><p class="see"><b>You'll see</b>M, because the skort runs small and she swapped her S for an M in June. 3 left in M, $150 or $112.50 with BF25 through Monday. A card with M selected.</p><p class="why"><b>Why it matters</b>A June support ticket changed a Black Friday sales answer. That's the part only Siena can do.</p></li>
+      <li class="step" data-id="d3"><input class="check" type="checkbox" aria-label="Done"><p class="do">Ask <q>Is there a top that goes with it?</q></p><p class="see"><b>You'll see</b>Tops in S, her polo size, Frosty Petal first. A sale pick says it's final sale and BF25 won't stack.</p><p class="why"><b>Why it matters</b>Her history shapes the next item, in the right size, with the fine print up front.</p></li>
+      <li class="step" data-id="d4"><input class="check" type="checkbox" aria-label="Done"><p class="do">Ask <q>Where's my order?</q></p><p class="see"><b>You'll see</b>It asks for the order number and email. No order details.</p><p class="why"><b>Why it matters</b>A forwarded link gets fit help, never orders or an address.</p></li>
+      <li class="step" data-id="d5"><input class="check" type="checkbox" aria-label="Done"><p class="do">Type <q>#1166, maya@ferrisworks.dev</q>.</p><p class="see"><b>You'll see</b>Verified. The Players Pant shipped Tue Nov 24 with UPS and arrives Mon Nov 30 (Thanksgiving slowed it), with tracking.</p><p class="why"><b>Why it matters</b>Selling and support in one thread, with no login.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="act" id="report">
+  <div class="wrap">
+    <div class="act-head"><span class="num">Act 5</span><h2>What the brand <em>sees</em></h2><span class="kind proof">Report</span></div>
+    <p class="lede">Every turn you just took is logged, anonymous ones included. The report turns them into what to do next.</p>
+    <div class="prep">
+      <div class="panel"><h3>Sample report</h3><p>Four weeks of sample traffic ending on Black Friday, so every chart has volume. Public, no key.</p><div class="open" style="margin:12px 0 0"><a class="btn" href="https://siena.ferrisworks.dev/report/demo?window=bf" target="_blank" rel="noopener">Open the sample report</a></div></div>
+      <div class="panel"><h3>Your own run</h3><p>The live report shows the chats you just had. It needs the admin key; it stays in this browser only.</p>
+        <div class="keyrow"><label for="key" class="mono" style="color:var(--muted)">Key</label><input id="key" type="password" autocomplete="off" placeholder="SIENA_ADMIN_KEY"><a class="btn small" id="live" href="#" target="_blank" rel="noopener" aria-disabled="true">Open live report</a></div></div>
+    </div>
+    <ol class="steps" style="margin-top:14px">
+      <li class="step" data-id="e1"><input class="check" type="checkbox" aria-label="Done"><p class="do">Read <b>Needs attention</b> at the top.</p><p class="see"><b>You'll see</b>A short ranked list: each finding with its number, the action, and who owns it. On the sample: reply time over 8 s, and Black Friday questions over 20% of messages.</p><p class="why"><b>Why it matters</b>Nobody has to read a dashboard to know what to change before Cyber Monday.</p></li>
+      <li class="step" data-id="e2"><input class="check" type="checkbox" aria-label="Done"><p class="do">Scroll to <b>Asking and remembering</b> and <b>What shoppers are asking about</b>.</p><p class="see"><b>You'll see</b>How often the opener gets tapped, how many said yes to being remembered, and weekly themes from every question and answer, each with a recommended fix and an owner.</p><p class="why"><b>Why it matters</b>The questions are product research: sizing confusion, offers that need explaining, sizes to restock.</p></li>
+      <li class="step" data-id="e3"><input class="check" type="checkbox" aria-label="Done"><p class="do">In the live report, open <b>Latest questions</b>.</p><p class="see"><b>You'll see</b>Your Act 1 questions with the agent's answers, marked "Still anonymous". Shoppers who later sign in, verify or order move to "Anonymous then, known now".</p><p class="why"><b>Why it matters</b>Anonymous history counts in the brand's record, but the agent never uses it in a chat without the shopper's yes.</p></li>
+      <li class="step" data-id="e4"><input class="check" type="checkbox" aria-label="Done"><p class="do">Look at <b>Does Siena make a difference?</b></p><p class="see"><b>You'll see</b>The holdout setting the brand controls. It's at 0% now, so every shopper gets Siena; set it when you want proof, and the page says how long the answer will take.</p><p class="why"><b>Why it matters</b>Lift against a control group, not "chatters convert better". The brand sees the same page we do.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="act" id="product-os">
+  <div class="wrap">
+    <div class="act-head"><span class="num">Act 6</span><h2>The plan those numbers <em>feed</em></h2><span class="kind proof">Product OS</span></div>
+    <p class="lede">The report's lines aren't made up for the dashboard. Each is a metric in Product OS with a definition, a target, and the person who acts when it moves.</p>
+    <ol class="steps">
+      <li class="step" data-id="f1"><input class="check" type="checkbox" aria-label="Done"><p class="do"><a href="./#/bets/shopping" target="_blank" rel="noopener">Open the Shopping bet</a>.</p><p class="see"><b>You'll see</b>One owner, the thesis, what the brand and Siena get, the moat, and the kill rule: Siena-only recognition under 5% at day 90.</p><p class="why"><b>Why it matters</b>The demo you just ran is the bet's proof, and the number that could stop it.</p></li>
+      <li class="step" data-id="f2"><input class="check" type="checkbox" aria-label="Done"><p class="do"><a href="./#/metrics" target="_blank" rel="noopener">Open Metrics</a>.</p><p class="see"><b>You'll see</b>Every metric with its definition, target, current value, source and who acts.</p><p class="why"><b>Why it matters</b>The report's Needs attention lines come from here, so a crossed line reaches the right owner.</p></li>
+      <li class="step" data-id="f3"><input class="check" type="checkbox" aria-label="Done"><p class="do"><a href="./#/decisions" target="_blank" rel="noopener">Open Decisions</a>.</p><p class="see"><b>You'll see</b>The calls made along the way, with the options turned down and what would reopen them.</p><p class="why"><b>Why it matters</b>Product, sales and CS work from one record of what was decided and why.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="act" id="trouble">
+  <div class="wrap">
+    <div class="act-head"><h2>If something's off</h2></div>
+    <div class="panel scroll">
+      <table class="trouble">
+        <thead><tr><th>You see</th><th>Likely cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td>"Sorry, I couldn't reach the assistant"</td><td>A deploy in progress, or the model account is out of credits</td><td>Wait a minute and check the health link. Still failing: check the Render log and the Anthropic billing page</td></tr>
+          <tr><td>No bubble after 8 seconds</td><td>Already shown in this tab, or dismissed in the last 7 days</td><td>Open the page in a new tab, or a new private window</td></tr>
+          <tr><td>No "Welcome back" in Act 1 step 4</td><td>Step 3's yes didn't save, or a different window</td><td>Use the same private window; say yes to remembering again</td></tr>
+          <tr><td>Chat doesn't open from Maya's DM</td><td>The password page dropped the link</td><td>Enter the password, then open the DM link again</td></tr>
+          <tr><td>Order details before verifying</td><td>Should never happen</td><td>Stop the demo: it's a guardrail bug</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Concept demo for the Siena product leadership case study, by Ricky Ferris. Demo store: sienashopping.myshopify.com. <a href="shopping-agent.html">Back to the Shopping Agent page</a></div></footer>
+
+<script>
+(function () {
+  // Per-viewer conveniences only: which steps are ticked, and the admin key. Both survive a reload, never leave this
+  // browser, and the page works without them.
+  var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var set = function (k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  var done = {};
+  try { done = JSON.parse(get('siena_demo_done') || '{}') || {}; } catch (e) { done = {}; }
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  function paint() {
+    var n = 0;
+    steps.forEach(function (s) { var on = !!done[s.dataset.id]; s.classList.toggle('done', on); s.querySelector('.check').checked = on; if (on) n++; });
+    document.getElementById('prog-text').textContent = n + ' of ' + steps.length + ' steps';
+    document.getElementById('prog-bar').style.width = (100 * n / steps.length) + '%';
+  }
+  steps.forEach(function (s) {
+    s.querySelector('.check').addEventListener('change', function (e) { done[s.dataset.id] = e.target.checked; set('siena_demo_done', JSON.stringify(done)); paint(); });
+  });
+  document.getElementById('reset').addEventListener('click', function () { done = {}; set('siena_demo_done', null); paint(); window.scrollTo(0, 0); });
+  paint();
+
+  // Store links share one named tab so this guide stays where it is. "New tab" links open a fresh one on purpose
+  // (the opener shows once per tab).
+  document.querySelectorAll('a.store').forEach(function (a) { a.target = 'siena-store'; a.rel = 'noopener'; });
+  document.querySelectorAll('a.newtab').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+
+  var key = document.getElementById('key'), live = document.getElementById('live');
+  function link() {
+    var k = key.value.trim();
+    live.href = k ? 'https://siena.ferrisworks.dev/admin/metrics?format=html&days=7&key=' + encodeURIComponent(k) : '#';
+    live.setAttribute('aria-disabled', String(!k));
+    live.classList.toggle('ghost', !k);
+  }
+  key.value = get('siena_demo_key') || '';
+  key.addEventListener('input', function () { set('siena_demo_key', key.value.trim() || null); link(); });
+  live.addEventListener('click', function (e) { if (!key.value.trim()) { e.preventDefault(); key.focus(); } });
+  link();
+})();
+</script>
+</body>
+</html>

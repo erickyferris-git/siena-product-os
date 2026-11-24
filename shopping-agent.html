@@ -317,6 +317,12 @@ h3.sub { font-family: var(--sans); font-weight: 600; font-size: 15px; margin: 0 
 .outcome .measure .mono { display: block; color: var(--muted); font-size: 11px; margin-bottom: 4px; }
 .outcome .measure p { font-size: 14px; color: var(--ink-2); }
 @media (max-width: 860px) { .outcomes { grid-template-columns: 1fr; } .outcome { padding: 22px; } }
+#support .measure { padding: 16px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+#support .measure p { margin: 6px 0 0; }
+.see-live { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 24px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 26px; margin: 28px 0; }
+.see-live h3 { font-family: var(--serif-display); font-weight: 400; font-size: 28px; margin: 6px 0 6px; }
+.see-live p { margin: 0; color: var(--muted); }
+@media (max-width: 760px) { .see-live { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -329,6 +335,7 @@ h3.sub { font-family: var(--sans); font-weight: 600; font-size: 15px; margin: 0 
     <div class="nav-links">
       <a href="#problem">The problem</a>
       <a href="#experience">Experience</a>
+      <a href="#support">Support</a>
       <a href="#compare">Compare</a>
       <a href="#results">Results</a>
       <a class="btn small" href="#install">Install on Shopify</a>
@@ -340,9 +347,9 @@ h3.sub { font-family: var(--sans); font-weight: 600; font-size: 15px; margin: 0 
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="kicker mono">Shopping Agent for Shopify</span>
-        <h1>Fewer returns and more sales from the shoppers you <em>already know</em></h1>
-        <p class="dek">The Shopping Agent remembers what each shopper has told your brand, in support emails, Instagram DMs and past orders. It uses that to pick her size, flag the fine print before checkout, and handle support and sales in one chat on your store.</p>
+        <span class="kicker mono">Shopping and support agent for Shopify</span>
+        <h1>More sales, fewer returns and fewer tickets from the shoppers you <em>already know</em></h1>
+        <p class="dek">The Shopping Agent remembers what each shopper has told your brand, in support emails, Instagram DMs and past orders. It uses that to pick her size and flag the fine print before checkout, then answers "where's my order", changes an order before it ships, and hands the rest to your team. One chat on your store for selling and support.</p>
         <div class="cta-row">
           <a class="btn" href="https://siena.ferrisworks.dev/demo/maya">Try Maya's chat</a>
           <a class="btn ghost" href="#problem">See what it fixes</a>
@@ -483,6 +490,43 @@ h3.sub { font-family: var(--sans); font-weight: 600; font-size: 15px; margin: 0 
           <div class="measure"><span class="mono">How we measure it</span><p>Add to cart when her history changed the answer, against known shoppers where it didn't, with a small group that doesn't see suggestions. Target: 20% higher.</p></div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="support">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono" style="color:var(--coral)">Support, in the same chat</span>
+        <h2>The questions that become tickets, <em>answered</em> on your store</h2>
+        <p>Shoppers don't separate "what size" from "where's my order". The same agent does both, under your policies, and knows when to hand off to your team. What it learns in support makes the next sale better, and the other way round.</p>
+      </div>
+      <div class="pains">
+        <article class="pain">
+          <span class="mono">Order status</span>
+          <h3>"Where's my order?" without a login</h3>
+          <p>Signed-in shoppers get their orders straight away. Anyone else gives an order number and the email on it, and the agent checks both before it shows a thing. A forwarded DM link never reveals an order or an address.</p>
+          <p class="fix">The real ship date and tracking, including what a holiday cutoff does to it.</p>
+        </article>
+        <article class="pain">
+          <span class="mono">Order changes</span>
+          <h3>Fixed before it ships, not returned after</h3>
+          <p>Wrong size on a gift, a gift note, splitting a backordered item so the rest ships now: the agent proposes the change, the shopper confirms, and it edits the order in Shopify within your change window.</p>
+          <p class="fix">Every fit problem caught before shipping is a return you never pay for.</p>
+        </article>
+        <article class="pain">
+          <span class="mono">Policies</span>
+          <h3>Your rules, said the same way every time</h3>
+          <p>Final sale, holiday returns, which codes stack, what ships when. Answers come from your written policies, so the agent says no politely and offers what it can.</p>
+          <p class="fix">Fewer "but the chat said" escalations.</p>
+        </article>
+        <article class="pain">
+          <span class="mono">Handoff</span>
+          <h3>Exceptions go to a person, with the context</h3>
+          <p>When a shopper asks for a person or needs an exception, the agent hands off with a summary and stops replying, so your team doesn't fight the bot. Everything the shopper said stays on her record.</p>
+          <p class="fix">Your team spends its time on the cases that need judgment.</p>
+        </article>
+      </div>
+      <div class="measure" style="margin-top:20px"><span class="mono">How we measure it</span><p>Chats resolved without a person, handoffs per 100 chats, and order changes made before shipping, on the same dashboard as sales. Every question and answer is logged, anonymous shoppers included, and grouped into weekly themes with a recommended fix.</p></div>
     </div>
   </section>
 
@@ -682,7 +726,19 @@ h3.sub { font-family: var(--sans); font-weight: 600; font-size: 15px; margin: 0 
         </div>
       </div>
 
-      <div class="deeplink">
+      <div class="see-live">
+  <div>
+    <span class="mono" style="color:var(--coral)">See it live</span>
+    <h3>Try it on our demo store</h3>
+    <p>A real Shopify store with the agent switched on. Ten minutes, step by step: a new shopper, Maya from Instagram, order support, then the report and the plan behind it.</p>
+  </div>
+  <div class="cta-row">
+    <a class="btn" id="open-store" href="shopping-agent-demo.html" data-store="https://sienashopping.myshopify.com/products/tour-skort-lush-out">Open the demo store</a>
+    <a class="btn ghost" href="shopping-agent-demo.html">Read the steps first</a>
+  </div>
+</div>
+
+<div class="deeplink">
         <span class="mono" style="color:var(--muted)">Or skip straight to the switch: replace &lt;your-store&gt; and open</span>
         <div class="row">
           <code id="deeplink">https://admin.shopify.com/store/&lt;your-store&gt;/themes/current/editor?context=apps&amp;activateAppId=0a91e60cb99179bfb24f5e42d8f49ca5/siena-chat</code>
@@ -718,6 +774,7 @@ h3.sub { font-family: var(--sans); font-weight: 600; font-size: 15px; margin: 0 
     <p class="final-dek">Three brands join the first 90-day pilot, January to March 2027. You see the same dashboard we do.</p>
     <div class="cta-row">
       <a class="btn" href="https://siena.ferrisworks.dev/demo/maya">Try Maya's chat</a>
+      <a class="btn ghost" href="shopping-agent-demo.html">Walk through the demo</a>
       <a class="btn ghost" href="shopping-agent-readme.html">Read the technical README</a>
     </div>
   </div>
@@ -771,6 +828,8 @@ h3.sub { font-family: var(--sans); font-weight: 600; font-size: 15px; margin: 0 
     var fallback = function () { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Press ⌘C'; };
     try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (e) { fallback(); }
   });
+  var store = document.getElementById('open-store');
+  if (store) store.addEventListener('click', function () { window.open(store.dataset.store, 'siena-store'); });
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function calc() {
     var num = function (id, max) { var v = parseFloat(document.getElementById(id).value); v = isFinite(v) && v > 0 ? v : 0; return max ? Math.min(v, max) : v; };
