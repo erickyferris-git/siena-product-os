@@ -14,5 +14,144 @@
   "refuseIntro": "",
   "modelsIntro": "What a new AI model would need to do to hurt each bet. We retest within 48 hours of each release.",
   "runIntro": "Owners update this site after every meeting.",
-  "assumedIntro": "Numbers to confirm first."
+  "assumedIntro": "Numbers to confirm first.",
+  "keepOne": {
+    "bet": "record",
+    "text": "The shared customer record. Without it, the Shopping Agent is the free Shopify chat with a nicer face, and support is a price war on tickets. With it, we can rebuild shopping on top of it within a quarter. The reverse isn't true: a shopping agent with no history can't make its own."
+  },
+  "questionsIntro": "The brief's deep-dive questions, and where each one is answered. None skipped. We went deepest on the Shopping Agent and the customer record, and lightest on what sales needs for the voice agent, because it is gated until Gate 2.",
+  "questions": [
+    {
+      "topic": "Bets and allocation",
+      "q": "Which bets did you choose and cut, and what does each side get?",
+      "href": "#/bets",
+      "where": "Bets"
+    },
+    {
+      "topic": "Bets and allocation",
+      "q": "Where does each person go, and what gets less attention?",
+      "href": "#/bets",
+      "where": "Bets, product lines"
+    },
+    {
+      "topic": "Bets and allocation",
+      "q": "Which product line would you stop investing in?",
+      "href": "#/bets",
+      "where": "Bets, product lines"
+    },
+    {
+      "topic": "Bets and allocation",
+      "q": "How does the roadmap handle dated and open-ended work?",
+      "href": "#/roadmap",
+      "where": "Roadmap"
+    },
+    {
+      "topic": "Moat and the next model",
+      "q": "What is still worth something when a competitor ships it in a month?",
+      "href": "#/bets/shopping",
+      "where": "Each bet page"
+    },
+    {
+      "topic": "Moat and the next model",
+      "q": "What would the next model release have to do to make a bet worthless?",
+      "href": "#/bets/shopping",
+      "where": "Each bet page, New AI models"
+    },
+    {
+      "topic": "Moat and the next model",
+      "q": "If you could only keep one bet, which one?",
+      "href": "#/",
+      "where": "This page, The bets"
+    },
+    {
+      "topic": "Getting to $25M",
+      "q": "How does each bet turn into ARR, and by when?",
+      "href": "#/",
+      "where": "This page, Revenue"
+    },
+    {
+      "topic": "Getting to $25M",
+      "q": "What do sales and deployment need from product?",
+      "href": "#/team",
+      "where": "Team"
+    },
+    {
+      "topic": "Getting to $25M",
+      "q": "Which numbers did you assume, and which would you ask for first?",
+      "href": "#/",
+      "where": "This page, Assumptions"
+    },
+    {
+      "topic": "Product OS",
+      "q": "Which few numbers per bet, how defined, who acts?",
+      "href": "#/metrics",
+      "where": "Metrics"
+    },
+    {
+      "topic": "Product OS",
+      "q": "Which number would tell you to kill a bet?",
+      "href": "#/bets",
+      "where": "Bets, main metric"
+    },
+    {
+      "topic": "Product OS",
+      "q": "What is the smallest set of meetings?",
+      "href": "#/team",
+      "where": "Team"
+    },
+    {
+      "topic": "Product OS",
+      "q": "How does a seller find out what shipped, what's coming and what got cut?",
+      "href": "#/updates",
+      "where": "Updates"
+    },
+    {
+      "topic": "Running the team",
+      "q": "How do you review a PM's work with no PRD?",
+      "href": "#/team",
+      "where": "Team"
+    },
+    {
+      "topic": "Running the team",
+      "q": "How would you notice someone is off track before the quarter ends?",
+      "href": "#/team",
+      "where": "Team, flags"
+    },
+    {
+      "topic": "Running the team",
+      "q": "Deployment sits under product. What changes?",
+      "href": "#/team",
+      "where": "Team"
+    },
+    {
+      "topic": "The Shopping Agent",
+      "q": "Who is it for, and who is it not for?",
+      "href": "#/bets/shopping",
+      "where": "Shopping bet"
+    },
+    {
+      "topic": "The Shopping Agent",
+      "q": "Which features did you build and cut?",
+      "href": "#/decisions",
+      "where": "Decisions"
+    },
+    {
+      "topic": "The Shopping Agent",
+      "q": "Why pick it over what Shopify gives you in an afternoon?",
+      "href": "shopping-agent.html#compare",
+      "where": "Sales page, Compare"
+    },
+    {
+      "topic": "The Shopping Agent",
+      "q": "What does install look like, and what breaks first on a real theme?",
+      "href": "#/bets/shopping",
+      "where": "Shopping bet, Install"
+    },
+    {
+      "topic": "The Shopping Agent",
+      "q": "What would you hand a PM to build next, and how would you brief them?",
+      "href": "#/bets/shopping",
+      "where": "Shopping bet, Next brief"
+    }
+  ]
 }

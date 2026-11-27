@@ -195,3 +195,8 @@ details.row-more div { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
 
 .ed-cols { gap: 0 24px; }
 .ed-cols ul { margin-bottom: 8px; }
+
+/* Brief questions on the overview: full-size toggles, not the table row style */
+.ed details.row-more { margin: 6px 0; }
+.ed details.row-more summary { font-size: 1rem; }
+.ed details.row-more ul { margin-top: 6px; }

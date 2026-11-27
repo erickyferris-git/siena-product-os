@@ -74,6 +74,7 @@ function overview() {
         <div class="meta">${esc(personName(org, b.owner))} · ${esc(b.status)}</div>
         <p>${esc(b.thesis)} <span class="note">Change course if: ${esc(b.killRule)}</span></p>
       </div></div>`).join('')}
+    ${O.keepOne ? `<p><b>If we could keep only one:</b> ${esc(O.keepOne.text)} <a href="#/bets/${O.keepOne.bet}">See the bet</a>.</p>` : ''}
 
     <h2><span class="n">02</span>Revenue</h2>
     <p>${esc(O.moneyIntro)}</p>
@@ -93,6 +94,9 @@ function overview() {
 
     <h2><span class="n">06</span>Assumptions</h2>
     <ul>${org.assumptions.filter((a) => a.askFirst).map((a) => `<li>${esc(a.item)}: ${esc(a.value)}</li>`).join('')}</ul>
+    ${O.questions ? `<h2><span class="n">07</span>The brief's questions</h2>
+    <p>${esc(O.questionsIntro)}</p>
+    ${[...new Set(O.questions.map((q) => q.topic))].map((t) => `<details class="row-more"><summary><b>${esc(t)}</b></summary><ul>${O.questions.filter((q) => q.topic === t).map((q) => `<li>${esc(q.q)} <a href="${esc(q.href)}">${esc(q.where)}</a></li>`).join('')}</ul></details>`).join('')}` : ''}
   </article>`;
 }
 
@@ -193,6 +197,20 @@ function betDetail(id) {
     <dt>Early sign</dt><dd>${esc(mw.signal)}</dd>
     <dt>Our response</dt><dd>${esc(mw.response)}</dd>
     <dt>How models help</dt><dd>${esc(mw.helps)}</dd>
+  </dl></div></div>` : ''}
+  ${b.install ? `<h2 class="sec">Install</h2>
+  <div class="panel"><div class="panel-b"><dl class="kv">
+    <dt>How</dt><dd>${esc(b.install.how)}</dd>
+    <dt>What breaks first on a real theme</dt><dd><ul>${b.install.breaks.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></dd>
+  </dl></div></div>` : ''}
+  ${b.nextBrief ? `<h2 class="sec">Next brief for the PM</h2>
+  <div class="panel"><div class="panel-b"><dl class="kv">
+    <dt>Build</dt><dd><b>${esc(b.nextBrief.title)}</b></dd>
+    <dt>Why this</dt><dd>${esc(b.nextBrief.why)}</dd>
+    <dt>Done means</dt><dd>${esc(b.nextBrief.done)}</dd>
+    <dt>Limits</dt><dd>${esc(b.nextBrief.limits)}</dd>
+    <dt>How it's reviewed</dt><dd>${esc(b.nextBrief.review)}</dd>
+    <dt>First demo</dt><dd>${esc(b.nextBrief.first)}</dd>
   </dl></div></div>` : ''}
   <h2 class="sec">Decisions</h2>${ds.length ? decisionTable(ds) : '<p class="empty">None yet.</p>'}`;
 }

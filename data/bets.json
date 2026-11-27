@@ -33,7 +33,24 @@
       "Bundle launch with support (Jun 2027)"
     ],
     "color": "coral",
-    "short": "Shopping"
+    "short": "Shopping",
+    "install": {
+      "how": "The merchant turns on the Siena app embed in the theme editor. No code in the theme. The embed is an 807-byte loader; the chat itself is served from our server, so we can ship fixes without a theme change. Shopify's app proxy signs every request, so a signed-in shopper is known without a login of ours.",
+      "breaks": [
+        "Another chat bubble in the same corner (Shopify Inbox, Gorgias, Klaviyo forms). We need a position setting and a check for known bubbles at install.",
+        "The cart count after Add to cart. We send cart:refresh, but many themes listen for their own event, so the drawer doesn't update until reload.",
+        "The early fit nudge. It watches the theme's size picker and size chart link, and theme markup varies. The 8-second timer is the fallback, so it fires later, never not at all.",
+        "Headless stores (Hydrogen and others) have no theme editor, so they need a script tag instead of the app embed."
+      ]
+    },
+    "nextBrief": {
+      "title": "Raise Siena-only recognition from DM links and Klaviyo",
+      "why": "It's the number that decides this bet (15% or more at day 90, under 5% means we change course), and today the only live path is a DM link.",
+      "done": "On the 3 pilot brands, every product link the Social Agent sends in a DM carries a token, and the storefront reads Klaviyo's cookie with consent. Recognition is reported weekly on the bet page.",
+      "limits": "Tokens only in DMs, never public comments. No order data shown before verification. No new consent prompts beyond the ones already built.",
+      "review": "Demo in the weekly 1:1 on a pilot store, with the recognition number first. The eval and privacy checks must hold.",
+      "first": "First demo 2 weeks after pilot brands are picked."
+    }
   },
   {
     "id": "record",
