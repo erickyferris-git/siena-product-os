@@ -40,7 +40,7 @@ a { color: inherit; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--ink); cursor: pointer; font-family: inherit; }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
 .btn.small { min-height: 32px; padding: 4px 12px; font-size: 13px; }
-.btn:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
 header.hero { padding: 48px 0 24px; }
 h1 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 6vw, 56px); line-height: 1.04; margin: 10px 0 14px; text-wrap: balance; }
 h1 em, h2 em { font-style: italic; color: var(--coral); }
@@ -79,6 +79,7 @@ code { font-family: var(--mono); font-size: 13px; background: var(--paper); bord
 .prep h3 { font-size: 15px; margin: 0 0 4px; }
 .prep p { font-size: 14px; color: var(--ink-2); margin: 0; }
 .keyrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 0; }
+.keyrow select { flex: 1 1 180px; min-width: 0; font-size: 14px; font-family: inherit; padding: 7px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper); color: var(--ink); }
 .keyrow input { flex: 1 1 220px; min-width: 0; font: 14px var(--mono); padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper); color: var(--ink); }
 .points { margin: 10px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
 .points li { margin: 4px 0; }
@@ -125,7 +126,14 @@ footer { color: var(--muted); font-size: 12px; padding: 32px 0 48px; margin-top:
       <div class="panel"><h3>Use a private window</h3><p>Act 1 has to start as a stranger. Open the store in a private (incognito) window, and keep using that window for every act.</p></div>
       <div class="panel"><h3>Store password</h3><p>The demo store is password protected. Enter it once on the first page; it's in Shopify admin under Online Store, Preferences. If a link lands on the password page, enter it and open the link again.</p></div>
       <div class="panel"><h3>Check it's live</h3><p><a href="https://siena.ferrisworks.dev/health" target="_blank" rel="noopener">siena.ferrisworks.dev/health</a> should say <code>"ok":true</code>. Don't deploy in the hour before a demo: each deploy gives about a minute of errors.</p></div>
-      <div class="panel"><h3>Afterwards</h3><p>Act 2 really edits an order in Shopify. Reset with <code>node --env-file=.env agent/reset-orders.mjs</code> in the siena_shopper repo.</p></div>
+      <div class="panel"><h3>Reset for testing</h3><p>Makes the store tab a stranger again: a new device, no saved size, no bubble snooze, no chat history, an empty cart. Then it opens where the act starts.</p>
+        <div class="keyrow"><label for="reset-act" class="mono" style="color:var(--muted)">Act</label><select id="reset-act">
+          <option value="/products/tour-skort-lush-out?siena_reset=1">1 · New shopper</option>
+          <option value="/?siena_reset=1" data-orders="1">2 · Fix an order</option>
+          <option value="/products/velocity-hoodie-graphite?siena_reset=1">3 · Rules and a person</option>
+          <option value="/products/tour-skort-lush-out?siena_reset=1&amp;siena=dmt_Lx9kmaya1127">4 · Maya, chat open</option>
+        </select><a class="btn small" id="reset-go" href="https://sienashopping.myshopify.com/products/tour-skort-lush-out?siena_reset=1" target="siena-store">Reset and open</a></div>
+        <p class="note" id="reset-note">Act 4 skips the DM thread and lands as if you tapped its skort preview. Act 2 also edits order #1188 for real: reset it with <code>node --env-file=.env agent/reset-orders.mjs</code> in the siena_shopper repo.</p></div>
     </div>
   </div>
 </section>
@@ -222,7 +230,7 @@ footer { color: var(--muted); font-size: 12px; padding: 32px 0 48px; margin-top:
         <thead><tr><th>You see</th><th>Likely cause</th><th>Fix</th></tr></thead>
         <tbody>
           <tr><td>"Sorry, I couldn't reach the assistant"</td><td>A deploy in progress, or the model account is out of credits</td><td>Wait a minute and check the health link. Still failing: check the Render log and the Anthropic billing page</td></tr>
-          <tr><td>No bubble after 8 seconds</td><td>Already shown in this tab, or dismissed in the last 7 days</td><td>Open the page in a new tab, or a new private window</td></tr>
+          <tr><td>No bubble after 8 seconds</td><td>Already shown in this tab, chatted in it, or dismissed in the last 7 days</td><td>Use <a href="#prep">Reset for testing</a> with Act 1, or add <code>?siena_reset=1</code> to any store link</td></tr>
           <tr><td>No "Welcome back" in Act 1 step 4</td><td>Step 3's yes didn't save, or a different window</td><td>Use the same private window; say yes to remembering again</td></tr>
           <tr><td>Chat doesn't open from Maya's DM</td><td>The password page dropped the link</td><td>Enter the password, then open the DM link again</td></tr>
           <tr><td>Order details before verifying</td><td>Should never happen</td><td>Stop the demo: it's a guardrail bug</td></tr>
@@ -260,6 +268,14 @@ footer { color: var(--muted); font-size: 12px; padding: 32px 0 48px; margin-top:
   // (the opener shows once per tab).
   document.querySelectorAll('a.store').forEach(function (a) { a.target = 'siena-store'; a.rel = 'noopener'; });
   document.querySelectorAll('a.newtab').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+
+  // Reset for testing: the widget clears Siena's storage and the cart on ?siena_reset=1 (siena_shopper widget/siena-chat.js).
+  var act = document.getElementById('reset-act'), go = document.getElementById('reset-go');
+  act.value = get('siena_demo_reset_act') || act.value;
+  if (act.selectedIndex < 0) act.selectedIndex = 0;
+  function resetLink() { go.href = 'https://sienashopping.myshopify.com' + act.value; }
+  act.addEventListener('change', function () { set('siena_demo_reset_act', act.value); resetLink(); });
+  resetLink();
 
   var key = document.getElementById('key'), live = document.getElementById('live');
   function link() {
