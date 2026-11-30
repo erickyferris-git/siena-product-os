@@ -1,26 +1,26 @@
 {
-  "kicker": "Product plan · FY27 and FY28",
+  "kicker": "Product plan · 2027 and 2028",
   "title": "Product plan for *2027 and 2028*",
   "dek": "From $8M today to $25M by end of 2027 and $50M by end of 2028.",
   "author": "Ricky Ferris, Head of Product",
   "readTime": "3 min read",
   "argument": [
-    "Support revenue is under price pressure from free tools. Siena's advantage is customer history: tickets, DMs and sizes. Each bet uses that history to sell more, or adds to it."
+    "Free tools are pushing support prices down. What we have that they don't is each shopper's history with the brand: support tickets, DMs and sizes. Every bet uses that history or adds to it."
   ],
-  "framing": "Two bets, one thing to protect, one thing that makes it all possible, and one option we're holding.",
+  "framing": "We're working on five things.",
   "pull": "",
   "betsIntro": "One owner and one main metric per bet.",
   "moneyIntro": "Most growth comes from new brands buying support and shopping together.",
-  "moneyRisk": "Biggest risk: new brands pay $90K instead of $130K. Then FY27 needs 160 new brands, not 110.",
+  "moneyRisk": "Biggest risk: new brands pay $90K, not $130K. Then 2027 needs 160 new brands, not 110.",
   "refuseIntro": "",
-  "modelsIntro": "What a new AI model would need to do to hurt each bet. We retest within 48 hours of each release.",
+  "modelsIntro": "What a new AI model would have to do to hurt each bet. We retest within 48 hours of every release.",
   "runIntro": "Owners update this site after every meeting.",
   "assumedIntro": "Numbers to confirm first.",
   "keepOne": {
     "bet": "record",
-    "text": "The shared customer record. Without it, the Shopping Agent is the free Shopify chat with a nicer face, and support is a price war on tickets. With it, we can rebuild shopping on top of it within a quarter. The reverse isn't true: a shopping agent with no history can't make its own."
+    "text": "The shared customer record. Without it, our Shopping Agent is the free Shopify chat with a nicer look, and support is a price war. With it, we could rebuild shopping in a quarter. It doesn't work the other way: a shopping agent with no history can't create one."
   },
-  "questionsIntro": "The brief's deep-dive questions, and where each one is answered. None skipped. We went deepest on the Shopping Agent and the customer record, and lightest on what sales needs for the voice agent, because it is gated until Gate 2.",
+  "questionsIntro": "The questions from the brief, and where each is answered. None skipped. We went deepest on the Shopping Agent and the customer record, and lightest on the voice agent, since it waits on Gate 2.",
   "questions": [
     {
       "topic": "Bets and allocation",
