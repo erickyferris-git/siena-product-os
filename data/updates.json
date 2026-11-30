@@ -1,4 +1,6 @@
 [
+  { "date": "2026-11-30", "type": "Shipped", "line": "shopping", "title": "Order help with just an email: a code to the inbox",
+    "sell": "Pilot only", "forYou": "No order number, no login. The shopper types the code we email them. Needs the brand's sending domain set up." },
   { "date": "2026-11-22", "type": "Cut", "line": "revenue-bets", "title": "Revenue bets with no customers stopped",
     "sell": "Not happening", "forYou": "Don't pitch them. Shopping is the revenue agent." },
   { "date": "2026-11-22", "type": "Cut", "line": "intelligence", "title": "No separate Reviews or QA agent",

@@ -1,5 +1,23 @@
 [
   {
+    "id": "d-021",
+    "date": "2026-11-30",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "Order lookup with just an email, by emailed code",
+    "decision": "A shopper without the order number types their email and gets a 6-digit code there (10 minutes, 5 tries). The reply is the same whether or not the email has orders, and the AI never sees the code. Demos fake the inbox for demo addresses; live stores send through Resend.",
+    "why": "Most shoppers asking \"where's my order?\" don't have the number to hand. Inbox access is the same proof Shopify's own customer accounts use.",
+    "rejected": "Show orders on a typed email alone. Anyone can type anyone's email.",
+    "revisit": "When a pilot brand connects its own sender domain.",
+    "tell": [
+      "sales",
+      "deployment",
+      "cs"
+    ],
+    "forYou": "A shopper never needs an order number or a login to get order help. Brands need a verified sending domain before launch."
+  },
+  {
     "id": "d-020",
     "date": "2026-11-22",
     "status": "Decided",
@@ -87,7 +105,7 @@
     "bet": "shopping",
     "owner": "head-product",
     "title": "A DM link gives fit help, never orders",
-    "decision": "A DM token, Klaviyo email or caller ID gives product-tier identity only. Orders and personal details need sign-in or order number plus email. Enforced in code before the model runs.",
+    "decision": "A DM token, Klaviyo email or caller ID gives product-tier identity only. Orders and personal details need sign-in, order number plus email, or a code emailed to the address on the order. Enforced in code before the model runs.",
     "why": "A forwarded DM link would leak an address. The eval checks it on every run.",
     "rejected": "Show order status on a DM token. Faster for the shopper.",
     "revisit": "Not planned.",
