@@ -234,10 +234,10 @@
     },
     {
       "period": "FY28",
-      "source": "Voice",
+      "source": "Data add-on",
       "added": 3,
       "running": 28.02,
-      "assumption": "75 of 210 customers at $40K, mostly subscription and health brands"
+      "assumption": "60 brands at $50K: warehouse export and Klaviyo sync"
     },
     {
       "period": "FY28",
@@ -311,6 +311,11 @@
     {
       "item": "Days to go live today",
       "value": "About 42 (six weeks)",
+      "askFirst": false
+    },
+    {
+      "item": "Data add-on uptake FY28",
+      "value": "60 brands at $50K",
       "askFirst": false
     }
   ]
