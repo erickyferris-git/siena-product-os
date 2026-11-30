@@ -1,26 +1,98 @@
 [
-  { "date": "2026-11-30", "type": "Shipped", "line": "shopping", "title": "Order help with just an email: a code to the inbox",
-    "sell": "Pilot only", "forYou": "No order number, no login. The shopper types the code we email them. Needs the brand's sending domain set up." },
-  { "date": "2026-11-22", "type": "Cut", "line": "revenue-bets", "title": "Revenue bets with no customers stopped",
-    "sell": "Not happening", "forYou": "Don't pitch them. Shopping is the revenue agent." },
-  { "date": "2026-11-22", "type": "Cut", "line": "intelligence", "title": "No separate Reviews or QA agent",
-    "sell": "Not happening", "forYou": "Both are listed as coming soon on siena.cx. Reviews feed the record instead; QA lives in the support agent." },
-  { "date": "2028-01-15", "type": "Coming", "line": "voice", "title": "Voice agent, 2028 if Gate 2 passes",
-    "sell": "Don't sell yet", "forYou": "Say 2028, not a month. It depends on a September 2027 gate." },
-  { "date": "2026-11-21", "type": "Shipped", "line": "shopping", "title": "Shopping Agent v1 on a real Shopify store",
-    "sell": "Pilot only", "forYou": "Demo it on the Bad Birdie store. Three fashion pilots start in January. Flag fit brands to the Shopping PM." },
-  { "date": "2026-11-21", "type": "Shipped", "line": "shopping", "title": "Size from the brand a shopper already wears",
-    "sell": "Pilot only", "forYou": "\"I wear L in Peter Millar\" gets a size and saves it. Say the size table is illustrative." },
-  { "date": "2026-11-21", "type": "Shipped", "line": "shopping", "title": "Order changes in chat: swap, split, gift note",
-    "sell": "Pilot only", "forYou": "Real order edits after the shopper confirms. Pricier swaps go to a person on purpose." },
-  { "date": "2026-11-21", "type": "Shipped", "line": "social", "title": "DM links that make a shopper known without a login",
-    "sell": "Pilot only", "forYou": "Requires the Social Agent. A DM link gives fit help, never order details." },
-  { "date": "2026-11-21", "type": "Cut", "line": "shopping", "title": "Checkout and payment inside chat",
-    "sell": "Not happening", "forYou": "Shopify does checkout for free. We hand off to the store's own cart." },
-  { "date": "2027-01-11", "type": "Coming", "line": "shopping", "title": "Three 90-day fashion pilots",
-    "sell": "Pilot only", "forYou": "Free for 90 days. Pricing decided by February 15." },
-  { "date": "2027-03-01", "type": "Coming", "line": "social", "title": "Social Agent captures size and fit facts from DMs",
-    "sell": "Don't sell yet", "forYou": "Feeds the Shopping Agent. Only asks about size when the shopper asks about fit." },
-  { "date": "2027-06-15", "type": "Coming", "line": "shopping", "title": "Support plus Shopping bundle",
-    "sell": "Don't sell yet", "forYou": "Launch depends on Gate 1 in April. Don't promise June until then." }
+  {
+    "date": "2026-11-30",
+    "type": "Shipped",
+    "line": "shopping",
+    "title": "Order help with just an email: a code to the inbox",
+    "sell": "Pilot only",
+    "forYou": "No order number, no login. The shopper types the code we email them. Needs the brand's sending domain set up."
+  },
+  {
+    "date": "2026-11-22",
+    "type": "Cut",
+    "line": "revenue-bets",
+    "title": "Revenue bets with no customers stopped",
+    "sell": "Not happening",
+    "forYou": "Don't pitch them. Shopping is the revenue agent."
+  },
+  {
+    "date": "2026-11-22",
+    "type": "Cut",
+    "line": "intelligence",
+    "title": "No separate Reviews or QA agent",
+    "sell": "Not happening",
+    "forYou": "Both are listed as coming soon on siena.cx. Reviews feed the record instead; QA lives in the support agent."
+  },
+  {
+    "date": "2028-01-15",
+    "type": "Coming",
+    "line": "voice",
+    "title": "Voice agent, 2028 if Gate 2 passes",
+    "sell": "Don't sell yet",
+    "forYou": "Say 2028, not a month. It depends on a September 2027 gate."
+  },
+  {
+    "date": "2026-11-21",
+    "type": "Shipped",
+    "line": "shopping",
+    "title": "Shopping Agent v1 on a real Shopify store",
+    "sell": "Pilot only",
+    "forYou": "Demo it on the Bad Birdie store. Three fashion pilots start in January. Flag fit brands to the Shopping PM."
+  },
+  {
+    "date": "2026-11-21",
+    "type": "Shipped",
+    "line": "shopping",
+    "title": "Size from the brand a shopper already wears",
+    "sell": "Pilot only",
+    "forYou": "\"I wear L in Peter Millar\" gets a size and saves it. Say the size table is illustrative."
+  },
+  {
+    "date": "2026-11-21",
+    "type": "Shipped",
+    "line": "shopping",
+    "title": "Order changes in chat: swap, split, gift note",
+    "sell": "Pilot only",
+    "forYou": "Real order edits after the shopper confirms. Pricier swaps go to a person on purpose."
+  },
+  {
+    "date": "2026-11-21",
+    "type": "Shipped",
+    "line": "social",
+    "title": "DM links that make a shopper known without a login",
+    "sell": "Pilot only",
+    "forYou": "Requires the Social Agent. A DM link gives fit help, never order details, and ties the order back to the campaign."
+  },
+  {
+    "date": "2026-11-21",
+    "type": "Cut",
+    "line": "shopping",
+    "title": "Checkout and payment inside chat",
+    "sell": "Not happening",
+    "forYou": "Shopify does checkout for free. We hand off to the store's own cart."
+  },
+  {
+    "date": "2027-01-11",
+    "type": "Coming",
+    "line": "shopping",
+    "title": "Three 90-day fashion pilots",
+    "sell": "Pilot only",
+    "forYou": "Free for 90 days. Pricing decided by February 15."
+  },
+  {
+    "date": "2027-03-01",
+    "type": "Coming",
+    "line": "social",
+    "title": "Social Agent captures size and fit facts from DMs",
+    "sell": "Don't sell yet",
+    "forYou": "Feeds the Shopping Agent. Only asks about size when the shopper asks about fit."
+  },
+  {
+    "date": "2027-06-15",
+    "type": "Coming",
+    "line": "shopping",
+    "title": "Support plus Shopping bundle",
+    "sell": "Don't sell yet",
+    "forYou": "Launch depends on Gate 1 in April. Don't promise June until then."
+  }
 ]

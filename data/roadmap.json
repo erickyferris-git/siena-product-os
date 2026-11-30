@@ -118,6 +118,17 @@
       "owner": "pm-shopping"
     },
     {
+      "id": "r-rec-campaigns",
+      "bet": "record",
+      "title": "Sales by social campaign, for each brand",
+      "kind": "open",
+      "start": "Q2 2027",
+      "end": "Q2 2027",
+      "gate": "gate-1",
+      "status": "Not started",
+      "owner": "pm-channels"
+    },
+    {
       "id": "r-rec-feeds",
       "bet": "record",
       "title": "Returns, subscriptions and reviews feed the record",

@@ -58,7 +58,8 @@ function overviewSlides() {
   const O = D.overview, org = D.org;
   const fy = (y) => org.plan.filter((p) => p.added && p.period === y).map((p) => `<li><b>+$${p.added.toFixed(1)}M</b> ${esc(p.source.toLowerCase())}</li>`).join('');
   const kicker = (n, t) => `<div class="slide-kicker"><span class="n">${String(n).padStart(2, '0')}</span>${esc(t)}</div>`;
-  const betSlideAt = (b) => D.bets.indexOf(b) + 3;
+  const betSlideAt = (b) => D.bets.indexOf(b) + (O.problem ? 4 : 3);
+  let n = 0; // section number on each slide's kicker
   const slides = [];
 
   slides.push({ label: 'Plan', html: `
@@ -72,8 +73,14 @@ function overviewSlides() {
     </div>
     <div class="ed-byline"><span>${esc(O.author)}</span><span>${fmt(org.asOf)}</span></div>` });
 
+  if (O.problem) slides.push({ label: 'The problem', html: `
+    ${kicker(++n, 'The problem')}
+    <h2 class="slide-h">${esc(O.problem.title)}</h2>
+    <ul class="slide-list">${O.problem.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+    <p class="pull">${esc(O.problem.goal)}</p>` });
+
   slides.push({ label: 'The bets', html: `
-    ${kicker(1, 'The bets')}
+    ${kicker(++n, 'The bets')}
     <p class="slide-dek">${esc(O.argument[0])}</p>
     <p class="pull">${esc(O.framing)}</p>
     ${O.disagree ? `<p class="risk">${esc(O.disagree)}</p>` : ''}
@@ -101,12 +108,12 @@ function overviewSlides() {
   }
 
   if (O.keepOne) slides.push({ label: 'Keep one', html: `
-    ${kicker(2, 'If we could keep only one')}
+    ${kicker(++n, 'If we could keep only one')}
     <p class="pull">${esc(O.keepOne.text)}</p>
     <p><a href="#/bets/${O.keepOne.bet}">See the bet</a></p>` });
 
   slides.push({ label: 'Revenue', html: `
-    ${kicker(3, 'Revenue')}
+    ${kicker(++n, 'Revenue')}
     <p class="slide-dek">${esc(O.moneyIntro)}</p>
     <div class="cols-2 ed-cols"><div><p><b>FY27</b></p><ul>${fy('FY27')}</ul></div><div><p><b>FY28</b></p><ul>${fy('FY28')}</ul></div></div>
     <p class="risk">${esc(O.moneyRisk)}</p>
@@ -115,26 +122,26 @@ function overviewSlides() {
     <p class="sub">${esc(O.pricingExample)}</p>` : ''}` });
 
   slides.push({ label: 'Not building', html: `
-    ${kicker(4, 'Not building')}
+    ${kicker(++n, 'Not building')}
     <ul class="slide-list">${D.roadmap.refused.map((r) => `<li><b>${esc(r.what)}.</b> ${esc(r.why)}</li>`).join('')}</ul>` });
 
   slides.push({ label: 'New AI models', html: `
-    ${kicker(5, 'New AI models')}
+    ${kicker(++n, 'New AI models')}
     <p class="slide-dek">${esc(O.modelsIntro)}</p>
     <ul class="slide-list">${D.models.watch.map((w) => `<li><b>${esc(bet(w.bet).short)}:</b> ${esc(w.risk)}</li>`).join('')}</ul>` });
 
   slides.push({ label: 'How we work', html: `
-    ${kicker(6, 'How we work')}
+    ${kicker(++n, 'How we work')}
     <p class="slide-dek">${esc(O.runIntro)} Details on <a href="#/team">Team</a>.</p>
     <ul class="slide-list">${D.cadence.meetings.filter((m) => !m.name.includes('PM quarter')).map((m) => `<li><b>${esc(m.name.replace(' (no meeting)', ''))}</b> · ${esc(m.when.split(',')[0])}</li>`).join('')}</ul>` });
 
   slides.push({ label: 'Assumptions', html: `
-    ${kicker(7, 'Assumptions')}
+    ${kicker(++n, 'Assumptions')}
     <p class="slide-dek">${esc(O.assumedIntro)}</p>
     <ul class="slide-list">${org.assumptions.filter((a) => a.askFirst).map((a) => `<li>${esc(a.item)}: ${esc(a.value)}</li>`).join('')}</ul>` });
 
   if (O.questions) slides.push({ label: "Brief's questions", html: `
-    ${kicker(8, "The brief's questions")}
+    ${kicker(++n, "The brief's questions")}
     <p>${esc(O.questionsIntro)}</p>
     ${[...new Set(O.questions.map((q) => q.topic))].map((t) => `<details class="row-more"><summary><b>${esc(t)}</b></summary><ul>${O.questions.filter((q) => q.topic === t).map((q) => `<li>${esc(q.q)} <a href="${esc(q.href)}">${esc(q.where)}</a></li>`).join('')}</ul></details>`).join('')}` });
 

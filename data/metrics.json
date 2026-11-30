@@ -93,7 +93,7 @@
     "name": "Stitch rate",
     "level": "bet",
     "scope": "record",
-    "definition": "Share of DM link clicks tied to a Shopify customer within 30 days.",
+    "definition": "Share of DM link clicks tied to a Shopify customer within 30 days. It sets how many social sales we can credit to a campaign with confidence.",
     "target": "30% or more",
     "current": null,
     "status": "No baseline",
