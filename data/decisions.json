@@ -1,5 +1,56 @@
 [
   {
+    "id": "d-024",
+    "date": "2026-11-30",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "Shopping Agent serves first-time shoppers, AI referrals included",
+    "decision": "New shoppers get the agent from their first visit. We keep an anonymous ID in the browser's local storage and link it to their customer record on their first order, so what they asked before buying joins their record.",
+    "why": "Every shopper starts with no history. Linking at the first sale starts the record at the first chat instead of the first order. Replaces d-017.",
+    "rejected": "Leave first-time AI traffic to Shopify Inbox (d-017). That hands away the shoppers whose history we want.",
+    "revisit": "When shopper agents can bring a consented identity, link that instead of the browser ID.",
+    "tell": [
+      "sales"
+    ],
+    "forYou": "Don't turn brands away because most of their traffic is new. A new shopper's chats join their record when they first buy."
+  },
+  {
+    "id": "d-023",
+    "date": "2026-11-30",
+    "status": "Decided",
+    "bet": "record",
+    "owner": "head-product",
+    "title": "The record holds product history; Reviews and QA move into support",
+    "decision": "Social shows what the brand promotes, shopping shows what sells, support and reviews show where products fail. The record joins all three for each product. Siena pulls reviews and answers them in support at $1.50 per review. QA scoring is part of support. Comments on the brand's own posts and post results are collected; publishing is cut.",
+    "why": "No other tool sees promotion, sales and failure for the same product. One support product with reviews and QA is easier to sell than three agents, and it raises what each brand pays for support.",
+    "rejected": "Separate Reviews and QA agents. Dropping social data collection (Nov 17).",
+    "revisit": "10% of new deals ask for a Reviews or QA agent by name, or review replies cost more to run than $1.50 brings in.",
+    "tell": [
+      "sales",
+      "cs",
+      "deployment"
+    ],
+    "forYou": "Sell review replies as part of support at $1.50 per review. QA comes with support. Don't sell publishing or scheduling. Existing customers keep what they have."
+  },
+  {
+    "id": "d-022",
+    "date": "2026-11-30",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "Voice starts in the Shopping Agent, not on the phone",
+    "decision": "Shoppers can talk to the Shopping Agent on their phone from Q3 2027. Voice is no longer its own bet. A phone agent still waits for the call study and Gate 2.",
+    "why": "People already talk to ChatGPT and Claude. On a phone, asking out loud beats searching and filtering. Apparel and health brands get few calls, and the answer is only better than a competitor's because it uses the customer record.",
+    "rejected": "Voice as its own bet, phone first.",
+    "revisit": "The call study finds 500 or more calls a month per brand, or voice starts under 5% of phone conversations.",
+    "tell": [
+      "sales",
+      "deployment"
+    ],
+    "forYou": "Voice shopping on the brand's site is on the 2027 roadmap; say later in 2027, not a month. Phone voice is 2028 at the earliest."
+  },
+  {
     "id": "d-021",
     "date": "2026-11-30",
     "status": "Decided",
@@ -56,9 +107,9 @@
     "id": "d-018",
     "date": "2026-11-22",
     "status": "Decided",
-    "bet": "voice",
+    "line": "voice",
     "owner": "head-product",
-    "title": "Voice waits for Gate 2",
+    "title": "Phone voice waits for Gate 2",
     "decision": "Voice gets discovery only (call volume study) until Gate 2 in September 2027. Two engineers from January 2028 if it passes.",
     "why": "Without the customer record, our voice agent would be the same as what Sierra and Decagon already sell. We build it once the record is proven.",
     "rejected": "Ship voice within 12 months (earlier draft).",
@@ -67,22 +118,6 @@
       "sales"
     ],
     "forYou": "Voice is not on the 2027 price list. Say 2028 if asked, not a month."
-  },
-  {
-    "id": "d-017",
-    "date": "2026-11-21",
-    "status": "Decided",
-    "bet": "shopping",
-    "owner": "head-product",
-    "title": "Shopping Agent is not for first-time AI traffic",
-    "decision": "Build for returning shoppers, DM arrivals and anyone who names a size they wear in another brand. Not for first visits from AI apps.",
-    "why": "Our advantage is history the shopper already has with the brand.",
-    "rejected": "Compete with Shopify Inbox on anonymous traffic.",
-    "revisit": "When shopper agents can bring a consented identity to the brand.",
-    "tell": [
-      "sales"
-    ],
-    "forYou": "Sell to brands with DM and support volume. Brands with neither are better off with Inbox, and we should say so."
   },
   {
     "id": "d-016",
@@ -165,25 +200,26 @@
   },
   {
     "id": "d-011",
-    "date": null,
-    "due": "2026-11-30",
-    "status": "Open",
+    "date": "2026-11-30",
+    "status": "Decided",
     "bet": "shopping",
     "owner": "head-product",
     "title": "Name the Shopping PM",
-    "decision": null,
-    "why": "Ricky is acting owner. A bet needs one owner who isn't also running the review.",
-    "options": [
-      "Move one of the four platform PMs (the Support PM is the obvious donor, since support headcount drops in H2)",
-      "Hire"
+    "decision": "The PM who owned the revenue bets we're stopping takes Shopping. Ricky stays acting owner until the pilots start on Jan 11.",
+    "why": "Stopping those bets frees a PM who already works on revenue. A bet needs one owner who isn't also running the review.",
+    "rejected": "Move the Support PM. It leaves the $8M support line without an owner while free tools push its price down. Hiring takes too long for January pilots.",
+    "revisit": "If the pilots slip past Gate 1 without a demo every two weeks.",
+    "tell": [
+      "sales",
+      "deployment",
+      "cs"
     ],
-    "tell": [],
-    "forYou": null
+    "forYou": "From Jan 11, Shopping Agent questions and pilot leads go to the Shopping PM."
   },
   {
     "id": "d-010",
     "date": null,
-    "due": "2026-12-05",
+    "due": "2026-12-15",
     "status": "Open",
     "bet": "shopping",
     "owner": "pm-shopping",
@@ -221,20 +257,20 @@
   },
   {
     "id": "d-008",
-    "date": null,
-    "due": "2027-01-15",
-    "status": "Open",
+    "date": "2026-11-30",
+    "status": "Decided",
     "bet": "record",
     "owner": "pm-record",
     "title": "Add Instagram comment history to identity",
-    "decision": null,
-    "why": "Comments share the DM's Instagram ID, so it's cheap. It reverses the no-social-data call, so it needs its own decision.",
-    "options": [
-      "Add with the same rules as DMs",
-      "Wait for Gate 1"
+    "decision": "Yes, with the same rules as DMs. Only comments on the brand's own posts and ads, and never a token in a public reply. Pilot brands first.",
+    "why": "Comments use the same Instagram ID as DMs, so it costs almost nothing. It turns commenters into known shoppers and raises Siena-only recognition.",
+    "rejected": "Wait for Gate 1. It would leave recognition short during the pilots that decide the gate.",
+    "revisit": "If Meta changes what comment data brands can use.",
+    "tell": [
+      "sales",
+      "deployment"
     ],
-    "tell": [],
-    "forYou": null
+    "forYou": "A shopper who comments on a brand's post can be recognized when they DM or shop. Pilot brands need the Social Agent connected to their posts and ads."
   },
   {
     "id": "d-007",
@@ -260,7 +296,7 @@
     "date": null,
     "due": "2027-03-01",
     "status": "Open",
-    "bet": "support",
+    "line": "support",
     "owner": "pm-support",
     "title": "Offer per-resolution pricing for support",
     "decision": null,

@@ -1,4 +1,4 @@
-import { FILES, computeFlags, personName, statusTone, iso } from './lib.js';
+import { FILES, computeFlags, personName, statusTone, iso, betLabel, isMeasured } from './lib.js';
 
 const $app = document.getElementById('app');
 let D = null;
@@ -9,13 +9,19 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const chip = (s) => `<span class="chip ${statusTone(s)}">${esc(s)}</span>`;
 const fmt = (d, year = true) => (d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', year ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }) : '');
 const bet = (id) => D.bets.find((b) => b.id === id);
-const line = (id) => D.org.lines.find((l) => l.id === id);
+// A product line, or a work area that isn't a product line (deployment tooling).
+const line = (id) => D.org.lines.find((l) => l.id === id) ?? D.org.areas.find((a) => a.id === id);
 const betTag = (id) => { const b = bet(id); return b ? `<a class="tag c-${b.color}" href="#/bets/${b.id}">${esc(b.short)}</a>` : ''; };
 const initials = (name) => { const w = name.replace(/\(.*\)/, '').trim().split(/\s+/); return (/^(PM|lead|of|Engineering)$/.test(w[1] || '') || w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[1][0]).toUpperCase(); };
 const who = (id) => { const n = personName(D.org, id); return `<span class="who"><span class="avatar">${esc(initials(n))}</span>${esc(n)}</span>`; };
 const scopeLabel = (s) => (s === 'company' ? 'Company' : bet(s)?.short ?? line(s)?.name.split(' (')[0] ?? s);
 const scopeTag = (s) => (bet(s) ? betTag(s) : `<span class="tag c-${s === 'company' ? 'violet' : 'peach'}" style="opacity:.85">${esc(scopeLabel(s))}</span>`);
+// Roadmap items, decisions and model risks belong to a bet, or to a product line that isn't a bet (support).
+const itemTag = (o) => (o.bet ? betTag(o.bet) : o.line ? scopeTag(o.line) : '');
 const italic = (s) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
+// Roadmap timing at quarter level. Dated work shows its quarter; open-ended work shows the gate it waits on.
+const whenQ = (i) => (i.kind === 'dated' ? (i.start === i.end ? i.start : `${i.start} to ${i.end}`) : i.gate ? `After Gate ${i.gate.slice(-1)}` : 'Open-ended');
+const mainMetric = (b) => { const m = D.metrics.find((x) => x.id === b.killMetric); return m ? `${m.name}. Target ${m.target}` : ''; };
 
 const ROUTES = [
   ['', 'Overview', overview],
@@ -50,55 +56,226 @@ function route() {
 const pageHead = (title, sub, right = '') => `<div class="page-head"><div><h1>${esc(title)}</h1><p>${sub}</p></div>${right}</div>`;
 const toolbar = (opts, current, base, key) => `<div class="toolbar">${opts.map(([k, label]) => k === '|' ? '<span class="sep"></span>' : `<button data-href="${base}${k === 'all' ? '' : `?${key}=${k}`}" class="${k === current ? 'on' : ''}">${esc(label)}</button>`).join('')}</div>`;
 
-/* ---------- Overview (editorial) ---------- */
-function overview() {
+/* ---------- Overview: a slide deck, one point per slide ---------- */
+// Bet slide built from the short `slide` copy in bets.json: problem, a picture, edge, who gets what, metric bar.
+function betVisualSlide(b) {
+  const s = b.slide, c = b.color;
+  const visual = s.chat
+    ? `<div class="bs-chat">${s.chat.map(([who, t]) => `<p class="bub ${who === 'agent' ? `agent c-${c}-fill` : 'shopper'}">${esc(t)}</p>`).join('')}
+        ${s.chatNote ? `<span class="bs-note">${esc(s.chatNote)}</span>` : ''}</div>`
+    : s.hub
+      ? `<div class="bs-hub">
+          <div class="hub-col">${s.hub.in.map(([k, v]) => `<div class="hub-node"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+          <div class="hub-arrow" aria-hidden="true"></div>
+          <div class="hub-core c-${c}-fill"><b>${esc(s.headline)}</b></div>
+          <div class="hub-arrow" aria-hidden="true"></div>
+          <div class="hub-col">${s.hub.out.map(([k, v]) => `<div class="hub-node out"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+        </div>`
+      : '';
+  const m = D.metrics.find((x) => x.id === b.killMetric);
+  let bar = '';
+  if (m) {
+    const target = parseFloat(m.target);
+    const km = m.target.match(/Under ([\d.]+)%(.*?)(?:\s+is the kill line)?\./);
+    const kill = km ? parseFloat(km[1]) : null;
+    const max = target * 1.5, pct = (v) => `${(v / max) * 100}%`;
+    bar = `<div class="bs-metric">
+      <div class="bs-metric-h"><span class="lbl">Main metric</span><b>${esc(m.name)}</b></div>
+      <div class="bs-bar">
+        ${kill != null ? `<div class="kill-zone" style="width:${pct(kill)}"></div><span class="mark kill" style="left:${pct(kill)}">Kill line ${kill}%${esc(km[2])}</span>` : ''}
+        <span class="mark target c-${c}-line" style="left:${pct(target)}">Target ${esc(m.target.split('.')[0])}</span>
+      </div>
+      <p class="bs-fails"><b>If it fails:</b> ${esc(s.fails)}</p>
+    </div>`;
+  }
+  const g = s.gets;
+  return `
+    <div class="slide-kicker"><span class="tag c-${c}">${esc(betLabel(D.bets, b))}</span><span>${esc(personName(D.org, b.owner))}</span>${chip(b.status)}</div>
+    <h2 class="slide-h"><a href="#/bets/${b.id}">${esc(s.headline)}</a></h2>
+    <p class="slide-dek">${esc(s.dek)}</p>
+    <div class="bs-problem"><span class="lbl">Problem</span>${s.stat ? `<b class="bs-stat c-${c}-line">${esc(s.stat)}</b>` : ''}<p>${esc(s.problem)}</p></div>
+    <div class="bs-row">
+      <div class="bs-visual">${visual}</div>
+      <div class="edge">
+        <div class="edge-common"><span class="lbl">Everyone has this</span><p>${esc(s.common)}</p></div>
+        <div class="edge-only c-${c}-line"><span class="lbl">Only Siena</span><p>${esc(s.only)}</p></div>
+      </div>
+    </div>
+    <div class="bs-gets">${[['Shopper', g.shopper], ['Brand', g.brand], ['Siena', g.siena]].map(([k, v]) => `<div><span class="lbl">${k} gets</span><b>${esc(v)}</b></div>`).join('')}</div>
+    ${bar}`;
+}
+
+// ARR by year as stacked bars: carried over, today's customers buying more, new brands. Built from org.plan.
+function revenueBars(plan) {
+  const money = (v) => `$${Math.round(v * 10) / 10}M`;
+  const rows = [{ label: 'Today', total: plan[0].running, segs: [['base', plan[0].running]] }];
+  for (const y of [...new Set(plan.filter((p) => p.added != null).map((p) => p.period))]) {
+    const ps = plan.filter((p) => p.period === y);
+    const total = ps[ps.length - 1].running, prev = rows[rows.length - 1].total;
+    const isNew = (p) => /^new brands/i.test(p.source);
+    const newB = ps.filter(isNew).reduce((a, p) => a + p.added, 0);
+    rows.push({ label: y, total, segs: [['base', prev], ['more', total - prev - newB], ['new', newB]] });
+  }
+  const max = Math.max(...rows.map((r) => r.total));
+  return `<div class="rev-bars">
+    ${rows.map((r) => `<div class="rev-row"><span class="rev-y">${esc(r.label)}</span>
+      <div class="rev-track">${r.segs.map(([k, v]) => `<i class="seg ${k}" style="width:${(v / max) * 100}%">${k !== 'base' && v / max > 0.07 ? `+${money(v)}` : ''}</i>`).join('')}
+      <b class="rev-total">${money(r.total)}</b></div></div>`).join('')}
+    <div class="rev-legend"><span><i class="seg base"></i>Carried over</span><span><i class="seg more"></i>Today's customers buy more</span><span><i class="seg new"></i>New brands</span></div>
+  </div>`;
+}
+
+function overviewSlides() {
   const O = D.overview, org = D.org;
-  const fy = (y) => org.plan.filter((p) => p.added && p.period === y).map((p) => `<li><b>+$${p.added.toFixed(1)}M</b> ${esc(p.source.toLowerCase())}</li>`).join('');
-  return `<article class="ed">
+  const kicker = (n, t) => `<div class="slide-kicker"><span class="n">${String(n).padStart(2, '0')}</span>${esc(t)}</div>`;
+  const betSlideAt = (b) => D.bets.indexOf(b) + (O.problem ? 4 : 3);
+  let n = 0; // section number on each slide's kicker
+  const slides = [];
+
+  slides.push({ label: 'Plan', html: `
     <div class="ed-kicker">${esc(O.kicker)}</div>
-    <h1>${italic(O.title)}</h1>
-    <p class="ed-dek">${esc(O.dek)}</p>
-    <div class="ed-byline"><span>${esc(O.author)}</span><span>${fmt(org.asOf)}</span><span>${esc(O.readTime)}</span></div>
-    <p class="first">${esc(O.argument[0])}</p>
+    <h1 class="slide-title">${italic(O.title)}</h1>
+    <p class="slide-dek">${esc(O.dek)}</p>
     <div class="figures">
       <div><b>$${org.company.arrNow}M</b><span>Today, est.</span></div>
       <div><b>$25M</b><span>Dec 2027</span></div>
       <div><b>$50M</b><span>Dec 2028</span></div>
     </div>
+    <div class="ed-byline"><span>${esc(O.author)}</span><span>${fmt(org.asOf)}</span></div>` });
 
-    <h2><span class="n">01</span>The bets</h2>
-    ${D.bets.map((b, i) => `<div class="bet-essay">
-      <div class="idx">${i + 1}</div>
-      <div>
-        <h3><a href="#/bets/${b.id}">${esc(b.name)}</a></h3>
-        <div class="meta">${esc(personName(org, b.owner))} · ${esc(b.status)}</div>
-        <p>${esc(b.thesis)} <span class="note">Change course if: ${esc(b.killRule)}</span></p>
-      </div></div>`).join('')}
-    ${O.keepOne ? `<p><b>If we could keep only one:</b> ${esc(O.keepOne.text)} <a href="#/bets/${O.keepOne.bet}">See the bet</a>.</p>` : ''}
+  if (O.problem) slides.push({ label: 'The problem', html: `
+    ${kicker(++n, 'The problem')}
+    <h2 class="slide-h">${esc(O.problem.title)}</h2>
+    <ul class="slide-list">${O.problem.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+    <p class="pull">${esc(O.problem.goal)}</p>` });
 
-    <h2><span class="n">02</span>Revenue</h2>
-    <p>${esc(O.moneyIntro)}</p>
-    <div class="cols-2 ed-cols"><div><p><b>FY27</b></p><ul>${fy('FY27')}</ul></div><div><p><b>FY28</b></p><ul>${fy('FY28')}</ul></div></div>
-    <p>${esc(O.moneyRisk)}</p>
+  slides.push({ label: 'The bets', html: `
+    ${kicker(++n, 'The bets')}
+    <p class="slide-dek">${esc(O.argument[0])}</p>
+    <p class="pull">${esc(O.framing)}</p>
+    ${O.disagree ? `<p class="risk">${esc(O.disagree)}</p>` : ''}
+    <ol class="bet-index">${D.bets.map((b) => `<li><a href="#/?s=${betSlideAt(b)}">
+      <span class="tag c-${b.color}">${esc(betLabel(D.bets, b))}</span>
+      <b>${esc(b.name)}</b><span>${esc(b.thesis)}</span></a></li>`).join('')}</ol>` });
 
-    <h2><span class="n">03</span>Not building</h2>
-    <ul>${D.roadmap.refused.map((r) => `<li><b>${esc(r.what)}.</b> ${esc(r.why)}</li>`).join('')}</ul>
+  for (const b of D.bets) {
+    if (b.slide) { slides.push({ label: betLabel(D.bets, b), html: betVisualSlide(b) }); continue; }
+    const gets = b.shopperGets ? ['Shopper gets', b.shopperGets] : ['Customer gets', b.customerGets];
+    const fields = [
+      ['Problem', b.why], gets, ['Brand gets', b.brandGets], ['Siena gets', b.sienaGets],
+      ['Main metric', mainMetric(b)], ['If it fails', b.killRule]
+    ].filter(([, v]) => v);
+    slides.push({ label: betLabel(D.bets, b), html: `
+      <div class="slide-kicker"><span class="tag c-${b.color}">${esc(betLabel(D.bets, b))}</span><span>${esc(personName(org, b.owner))}</span>${chip(b.status)}</div>
+      <h2 class="slide-h"><a href="#/bets/${b.id}">${esc(b.name)}</a></h2>
+      <p class="slide-dek">${esc(b.thesis)}</p>
+      <div class="bet-slide">
+        <div class="edge">
+          <div class="edge-common"><span class="lbl">Everyone has this</span><p>${esc(b.edge.common)}</p></div>
+          <div class="edge-only c-${b.color}-line"><span class="lbl">Only Siena</span><p>${esc(b.edge.only)}</p></div>
+        </div>
+        <dl class="kv card-kv">${fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      </div>` });
+  }
 
-    <h2><span class="n">04</span>New AI models</h2>
-    <p>${esc(O.modelsIntro)}</p>
-    <ul>${D.models.watch.map((w) => `<li><b>${esc(bet(w.bet).short)}:</b> ${esc(w.risk)}</li>`).join('')}</ul>
+  if (O.keepOne) slides.push({ label: 'Keep one', html: `
+    ${kicker(++n, 'If we could keep only one')}
+    <p class="pull">${esc(O.keepOne.text)}</p>
+    <p><a href="#/bets/${O.keepOne.bet}">See the bet</a></p>` });
 
-    <h2><span class="n">05</span>How we work</h2>
-    <p>${esc(O.runIntro)} Details on <a href="#/team">Team</a>.</p>
-    <ul>${D.cadence.meetings.filter((m) => !m.name.includes('PM quarter')).map((m) => `<li><b>${esc(m.name.replace(' (no meeting)', ''))}</b> · ${esc(m.when.split(',')[0])}</li>`).join('')}</ul>
+  slides.push({ label: 'Revenue', html: `
+    ${kicker(++n, 'Revenue')}
+    <p class="slide-dek">${esc(O.moneyIntro)}</p>
+    ${revenueBars(org.plan)}
+    <div class="rev-notes">
+      ${O.setup ? `<div class="setup-note">
+        <span class="lbl">Crucial to the plan</span>
+        <b>${esc(O.setup.title)}</b>
+        <div class="weeks">
+          <div><span>Today</span><i style="width:100%">${O.setup.fromWeeks} weeks</i></div>
+          <div><span>${esc(O.setup.by)}</span><i class="goal" style="width:${(O.setup.toWeeks / O.setup.fromWeeks) * 100}%">${O.setup.toWeeks} weeks</i></div>
+        </div>
+        <p>${esc(O.setup.text)} ${esc(O.setup.how)}</p>
+      </div>` : ''}
+      <div class="risk-note"><span class="lbl">Biggest risk</span><p>${esc(O.moneyRisk.replace(/^Biggest risk:\s*(.)/, (_, c) => c.toUpperCase()))}</p></div>
+    </div>
+    ${O.pricing ? `<details class="row-more rev-pricing"><summary>Pricing</summary>
+      <p>${esc(O.pricingIntro)}</p>
+      <dl class="kv card-kv">${O.pricing.map((p) => `<dt>${esc(p.line)}</dt><dd>${esc(p.price)}</dd>`).join('')}</dl>
+      <p class="sub">${esc(O.pricingExample)}</p></details>` : ''}` });
 
-    <h2><span class="n">06</span>Assumptions</h2>
-    <ul>${org.assumptions.filter((a) => a.askFirst).map((a) => `<li>${esc(a.item)}: ${esc(a.value)}</li>`).join('')}</ul>
-    ${O.questions ? `<h2><span class="n">07</span>The brief's questions</h2>
+  slides.push({ label: 'Not building', html: `
+    ${kicker(++n, 'Not building')}
+    <ul class="slide-list">${D.roadmap.refused.map((r) => `<li><b>${esc(r.what)}.</b> ${esc(r.why)}</li>`).join('')}</ul>` });
+
+  slides.push({ label: 'New AI models', html: `
+    ${kicker(++n, 'New AI models')}
+    <p class="slide-dek">${esc(O.modelsIntro)}</p>
+    <ul class="slide-list">${D.models.watch.map((w) => `<li><b>${esc(scopeLabel(w.bet ?? w.line))}:</b> ${esc(w.risk)}</li>`).join('')}</ul>` });
+
+  slides.push({ label: 'How we work', html: `
+    ${kicker(++n, 'How we work')}
+    <p class="slide-dek">${esc(O.runIntro)} Details on <a href="#/team">Team</a>.</p>
+    <ul class="slide-list">${D.cadence.meetings.filter((m) => !m.name.includes('PM quarter')).map((m) => `<li><b>${esc(m.name.replace(' (no meeting)', ''))}</b> · ${esc(m.when.split(',')[0])}</li>`).join('')}</ul>` });
+
+  slides.push({ label: 'Assumptions', html: `
+    ${kicker(++n, 'Assumptions')}
+    <p class="slide-dek">${esc(O.assumedIntro)}</p>
+    <ul class="slide-list">${org.assumptions.filter((a) => a.askFirst).map((a) => `<li>${esc(a.item)}: ${esc(a.value)}</li>`).join('')}</ul>` });
+
+  if (O.questions) slides.push({ label: "Brief's questions", html: `
+    ${kicker(++n, "The brief's questions")}
     <p>${esc(O.questionsIntro)}</p>
-    ${[...new Set(O.questions.map((q) => q.topic))].map((t) => `<details class="row-more"><summary><b>${esc(t)}</b></summary><ul>${O.questions.filter((q) => q.topic === t).map((q) => `<li>${esc(q.q)} <a href="${esc(q.href)}">${esc(q.where)}</a></li>`).join('')}</ul></details>`).join('')}` : ''}
-  </article>`;
+    ${[...new Set(O.questions.map((q) => q.topic))].map((t) => `<details class="row-more"><summary><b>${esc(t)}</b></summary><ul>${O.questions.filter((q) => q.topic === t).map((q) => `<li>${esc(q.q)} <a href="${esc(q.href)}">${esc(q.where)}</a></li>`).join('')}</ul></details>`).join('')}` });
+
+  return slides;
 }
+
+function overview(_, params) {
+  const slides = overviewSlides();
+  if (params.get('view') === 'all') {
+    return `<div class="deck all">
+      <div class="deck-top"><span class="mono">All ${slides.length} slides</span><a class="deck-mode" href="#/">Slides</a></div>
+      ${slides.map((s, n) => `<section class="slide" id="slide-${n + 1}">${s.html}</section>`).join('')}
+    </div>`;
+  }
+  const i = Math.min(Math.max(parseInt(params.get('s'), 10) || 1, 1), slides.length);
+  const go = (n) => `#/?s=${n}`;
+  return `<div class="deck" data-slide="${i}" data-count="${slides.length}">
+    <div class="deck-top">
+      <span class="mono">${esc(slides[i - 1].label)}</span>
+      <span class="deck-right"><span class="mono">${i} / ${slides.length}</span><a class="deck-mode" href="#/?view=all">One page</a></span>
+    </div>
+    <section class="slide in" aria-live="polite">${slides[i - 1].html}</section>
+    <nav class="deck-nav" aria-label="Slides">
+      <button data-href="${go(i - 1)}" ${i === 1 ? 'disabled' : ''} aria-label="Previous slide">← Prev</button>
+      <div class="dots">${slides.map((s, n) => `<a href="${go(n + 1)}" class="${n + 1 === i ? 'on' : ''}" title="${esc(s.label)}" aria-label="Slide ${n + 1}: ${esc(s.label)}"></a>`).join('')}</div>
+      <button data-href="${go(i + 1)}" ${i === slides.length ? 'disabled' : ''} aria-label="Next slide">Next →</button>
+    </nav>
+    <p class="deck-hint">Arrow keys or swipe to move</p>
+  </div>`;
+}
+
+// Keyboard and swipe for the deck. Only active while a single-slide deck is on screen.
+function deckStep(d) {
+  const el = document.querySelector('.deck[data-slide]');
+  if (!el) return false;
+  const n = Math.min(Math.max(+el.dataset.slide + d, 1), +el.dataset.count);
+  if (n !== +el.dataset.slide) location.hash = `#/?s=${n}`;
+  return true;
+}
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key] ?? (e.key === ' ' ? (e.shiftKey ? -1 : 1) : 0);
+  if (d && deckStep(d)) e.preventDefault();
+});
+let touchX = null;
+document.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (touchX == null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 60) deckStep(dx < 0 ? 1 : -1);
+});
 
 /* ---------- Roadmap: Now / Next / Later ---------- */
 function roadmap(_, params) {
@@ -115,10 +292,10 @@ function roadmap(_, params) {
     </section>`;
   };
   const card = (i) => `<div class="card ${i.status === 'Shipped' ? 'done' : ''}">
-    <div class="card-top">${betTag(i.bet)}${chip(i.status)}</div>
+    <div class="card-top">${itemTag(i)}${chip(i.status)}</div>
     <div class="card-t">${esc(i.title)}</div>
     ${i.statusNote ? `<div class="card-note">${esc(i.statusNote)}</div>` : ''}
-    <div class="card-f">${who(i.owner)}<span class="when ${i.kind === 'open' ? 'open' : ''}">${i.kind === 'dated' ? fmt(i.date) : i.gate ? `Gate ${i.gate.slice(-1)}` : 'Open-ended'}</span></div>
+    <div class="card-f">${who(i.owner)}<span class="when ${i.kind === 'open' ? 'open' : ''}">${esc(whenQ(i))}</span></div>
   </div>`;
   return `${pageHead('Roadmap', esc(R.rule))}
     ${toolbar([['all', 'All bets'], ...D.bets.map((b) => [b.id, b.short])], f, '#/roadmap', 'bet')}
@@ -142,10 +319,10 @@ function bets(id) {
   <div class="panel tbl"><table>
     <thead><tr><th>Bet</th><th>Owner</th><th>Status</th><th>Main metric</th><th>Target</th><th>Now</th><th>Next up</th><th class="num">Eng</th></tr></thead>
     <tbody>${D.bets.map((b) => { const k = D.metrics.find((m) => m.id === b.killMetric); const n = next(b); return `<tr>
-      <td class="title-cell">${betTag(b.id)} <a href="#/bets/${b.id}">${esc(b.name)}</a><div class="sub">${esc(b.kind)}</div></td>
+      <td class="title-cell">${betTag(b.id)} <a href="#/bets/${b.id}">${esc(b.name)}</a><div class="sub">${esc(betLabel(D.bets, b))} · ${esc(b.kind)}</div></td>
       <td>${who(b.owner)}</td><td>${chip(b.status)}</td>
       <td>${esc(k?.name)}</td><td class="sub" style="color:var(--ink-2)">${esc(k?.target)}</td>
-      <td>${k?.current ? esc(k.current) : '<span class="faint">No baseline</span>'}</td>
+      <td>${isMeasured(k) ? esc(k.current) : '<span class="faint">No data yet</span>'}${k?.currentNote ? `<div class="sub">${esc(k.currentNote)}</div>` : ''}</td>
       <td class="sub" style="color:var(--ink-2)">${n ? `${esc(n.title)}<div class="sub">${n.date ? fmt(n.date) : 'Open-ended'}</div>` : ''}</td>
       <td class="num">${esc(String(b.engineers).split(' ')[0])}</td></tr>`; }).join('')}</tbody></table></div>
 
@@ -176,20 +353,27 @@ function betDetail(id) {
       <dt>ARR</dt><dd>${esc(b.arr)}</dd>
       <dt>Last demo</dt><dd>${b.lastDemo ? fmt(b.lastDemo) : '<span class="faint">None logged</span>'}</dd>
       <dt>Status</dt><dd>${esc(b.statusNote)}</dd>
-      <dt>Change course if</dt><dd><b>${esc(b.killRule)}</b></dd>
+      <dt>Main metric</dt><dd>${esc(mainMetric(b))}</dd>
+      <dt>If it fails</dt><dd><b>${esc(b.killRule)}</b></dd>
     </dl></div></div>
     <div class="panel"><div class="panel-b"><dl class="kv">
-      <dt>Customer gets</dt><dd>${esc(b.customerGets)}</dd>
+      <dt>Problem</dt><dd>${esc(b.why)}</dd>
+      ${b.shopperGets ? `<dt>Shopper gets</dt><dd>${esc(b.shopperGets)}</dd>` : b.customerGets ? `<dt>Customer gets</dt><dd>${esc(b.customerGets)}</dd>` : ''}
+      ${b.brandGets ? `<dt>Brand gets</dt><dd>${esc(b.brandGets)}</dd>` : ''}
       <dt>Siena gets</dt><dd>${esc(b.sienaGets)}</dd>
       <dt>For whom</dt><dd>${esc(b.forWhom)}</dd>
-      <dt>Why others can't copy it</dt><dd>${esc(b.moat)}</dd>
+      ${b.passedOn ? `<dt>What we passed on</dt><dd>${esc(b.passedOn)}</dd>` : ''}
     </dl></div></div>
+  </div>
+  <div class="edge" style="margin-top:14px">
+    <div class="edge-common"><span class="lbl">Everyone has this</span><p>${esc(b.edge.common)}</p></div>
+    <div class="edge-only c-${b.color}-line"><span class="lbl">Only Siena</span><p>${esc(b.edge.only)}</p></div>
   </div>
   ${flags.length ? `<h2 class="sec">Flags</h2><div class="panel"><div class="panel-b">${flags.map((f) => `<div class="item"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div>${esc(f.text)}</div></div>`).join('')}</div></div>` : ''}
   <h2 class="sec">Metrics</h2>${metricTable(ms)}
   <h2 class="sec">Roadmap</h2>
   <div class="panel tbl"><table><thead><tr><th>Item</th><th>Horizon</th><th>When</th><th>Owner</th><th>Status</th></tr></thead><tbody>
-  ${items.map((i) => `<tr><td class="title-cell">${esc(i.title)}${i.statusNote ? `<div class="sub">${esc(i.statusNote)}</div>` : ''}</td><td>${esc(D.roadmap.horizons.find((h) => h.quarters.includes(i.start))?.label)}</td><td class="when">${i.kind === 'dated' ? fmt(i.date) : i.gate ? `Gate ${i.gate.slice(-1)}` : 'Open-ended'}</td><td>${who(i.owner)}</td><td>${chip(i.status)}</td></tr>`).join('')}
+  ${items.map((i) => `<tr><td class="title-cell">${esc(i.title)}${i.statusNote ? `<div class="sub">${esc(i.statusNote)}</div>` : ''}</td><td>${esc(D.roadmap.horizons.find((h) => h.quarters.includes(i.start))?.label)}</td><td class="when">${esc(whenQ(i))}</td><td>${who(i.owner)}</td><td>${chip(i.status)}</td></tr>`).join('')}
   </tbody></table></div>
   ${mw ? `<h2 class="sec">New AI models <span class="mono">risk: ${esc({High:'low',Medium:'medium',Low:'high'}[mw.confidence])}</span></h2>
   <div class="panel"><div class="panel-b"><dl class="kv">
@@ -224,7 +408,7 @@ function metricTable(ms) {
       <td class="title-cell">${scopeTag(m.scope)} ${esc(m.name)}${m.kill ? ' <span class="chip plain">main</span>' : ''}
         <details class="row-more"><summary>Definition and action</summary><div>${esc(m.definition)}<br><b>When it moves:</b> ${esc(m.whenMoves)}<br><span class="sub">Source: ${esc(m.source)}</span></div></details></td>
       <td style="max-width:260px">${esc(m.target)}</td>
-      <td style="max-width:220px">${m.current ? esc(m.current) : '<span class="faint">None yet</span>'}${m.currentNote ? `<div class="sub">${esc(m.currentNote)}</div>` : ''}</td>
+      <td style="max-width:220px">${m.current ? esc(m.current) : '<span class="faint">No data yet</span>'}${m.currentNote ? `<div class="sub">${esc(m.currentNote)}</div>` : ''}</td>
       <td>${chip(m.status)}</td><td>${who(m.actor)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
@@ -248,7 +432,7 @@ function decisionTable(ds) {
           ${d.rejected ? `<b>Rejected:</b> ${esc(d.rejected)}<br>` : ''}${d.options ? `<b>Options:</b> ${d.options.map(esc).join(' · ')}<br>` : ''}
           ${d.revisit ? `<b>Revisit if:</b> ${esc(d.revisit)}<br>` : ''}${d.forYou ? `<b>For ${esc(d.tell.join(', '))}:</b> ${esc(d.forYou)}` : ''}
         </div></details></td>
-      <td>${d.bet ? betTag(d.bet) : '<span class="faint">All</span>'}</td>
+      <td>${d.bet || d.line ? itemTag(d) : '<span class="faint">All</span>'}</td>
       <td>${who(d.owner)}</td>
       <td class="when">${d.date ? fmt(d.date) : `<span style="color:${d.due < today ? 'var(--bad)' : 'inherit'}">Due ${fmt(d.due)}</span>`}</td>
       <td>${chip(d.status)}</td></tr>`).join('')}</tbody></table></div>`;
@@ -284,6 +468,7 @@ function team() {
   <h2 class="sec">Meetings <span class="mono">owners update this site after each one</span></h2>
   <div class="rhythm">${groups.map(([label, rhythms]) => `<div class="panel"><div class="panel-h"><h2>${label}</h2></div><div class="panel-b">
     ${C.meetings.filter((m) => rhythms.includes(m.rhythm)).map((m) => `<div class="meet"><b>${esc(m.name)}</b><span class="mono">${esc(m.when)}</span>
+      <p class="sub"><b>Who:</b> ${m.who.map((w) => esc(personName(D.org, w))).join(', ')}</p>
       <p><b>Decides:</b> ${esc(m.decides)}</p><p class="sub"><b>Writes back:</b> ${esc(m.writesBack)}</p></div>`).join('')}
   </div></div>`).join('')}</div>
 

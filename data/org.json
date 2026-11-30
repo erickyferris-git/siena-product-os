@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-11-22",
+  "asOf": "2026-11-30",
   "company": {
     "name": "Siena",
-    "arrNow": 8.0,
-    "arrNowNote": "Estimate. Brief gives about 100 customers at about $75K ACV.",
+    "arrNow": 8,
+    "arrNowNote": "Estimate. Brief gives about 100 customers at about $75K a year each.",
     "targets": [
       {
         "label": "End FY27 (Dec 2027)",
@@ -57,7 +57,7 @@
       "id": "pm-channels",
       "name": "Channels PM",
       "role": "Platform PM, Social and Voice",
-      "owns": "Social inbox, DM links, voice."
+      "owns": "Social inbox, DM links, phone voice."
     },
     {
       "id": "dep-lead",
@@ -79,11 +79,11 @@
       "stance": "Defend",
       "owner": "pm-support",
       "engineers": {
+        "2028": 4,
         "h1-2027": 5,
-        "h2-2027": 4,
-        "2028": 4
+        "h2-2027": 4
       },
-      "why": "Every customer is on it. It pays for everything else and it produces the tickets the record learns from. Shopify's free agent will take simple order-status tickets within 12 to 24 months, so we fund it to hold retention, not to grow headcount.",
+      "why": "Every customer is on it, it pays for everything else, and its tickets feed the record. Siena also pulls reviews from the review app: the agent answers them and writes fit and quality facts to the record. Reviews cost $1.50 each, more than a ticket, because Siena starts the work, not the customer. QA scoring is part of support. Shopify's free agent will take simple tickets within 12 to 24 months, so we fund it to hold retention, not to grow.",
       "lessAttention": "No new channels on support alone. New ticket types only when they write useful facts to the record.",
       "changeMind": "Gross retention on support drops below 90%. Then it gets an engineer back from Shopping."
     },
@@ -93,12 +93,12 @@
       "stance": "Fold in",
       "owner": "pm-record",
       "engineers": {
+        "2028": 0,
         "h1-2027": 0,
-        "h2-2027": 0,
-        "2028": 0
+        "h2-2027": 0
       },
-      "why": "Insights are worth more as views on the customer record than as a separate product. QA scoring moves under the Support PM. No dedicated engineers.",
-      "lessAttention": "No standalone Intelligence roadmap, no separate Reviews or QA agent (both are marked coming soon on siena.cx today).",
+      "why": "Insights are worth more as views on the record than as a separate product: for each product, what the brand promotes, what sells and where it fails. QA scoring moves to the Support PM.",
+      "lessAttention": "No standalone Intelligence roadmap. Reviews and QA are part of support, not separate agents (both are marked coming soon on siena.cx today).",
       "changeMind": "10% or more of new deals cite Intelligence as a reason to buy, or 30% of customers use it weekly outside the CX team."
     },
     {
@@ -107,12 +107,12 @@
       "stance": "Hold",
       "owner": "pm-channels",
       "engineers": {
+        "2028": 1,
         "h1-2027": 1,
-        "h2-2027": 1,
-        "2028": 1
+        "h2-2027": 1
       },
-      "why": "DMs are an identity and sales source for the record. One engineer on DM fact capture and DM links. Publishing is frozen.",
-      "lessAttention": "Publishing, scheduling and moderation features. Existing customers keep what they have.",
+      "why": "DMs, comments on the brand's own posts and post results show what the brand is promoting, and DM links tie an order back to the post that started it. One engineer on DM facts, DM links and comment and post data. Publishing is cut.",
+      "lessAttention": "Publishing and scheduling are cut, and no new moderation features. Existing customers keep what they have.",
       "changeMind": "Social sells as a standalone deal at $40K or more in 5 or more new logos in a quarter."
     },
     {
@@ -121,12 +121,12 @@
       "stance": "Invest",
       "owner": "pm-shopping",
       "engineers": {
+        "2028": 3,
         "h1-2027": 3,
-        "h2-2027": 4,
-        "2028": 3
+        "h2-2027": 4
       },
-      "why": "The bet. Priced on revenue the brand can see, sold on top of support, and built on data only Siena holds.",
-      "lessAttention": "Checkout inside chat or AI apps (Shopify does it free), payment in chat, first-time AI traffic.",
+      "why": "The bet. Priced on sales the brand can see, sold on top of support, built on data only Siena holds.",
+      "lessAttention": "Checkout inside chat or AI apps (Shopify does it free), payment in chat.",
       "changeMind": "Gate 1 fails: Siena-only recognition under 5% in pilots. Then it ships as a basic add-on and we revisit the plan."
     },
     {
@@ -135,12 +135,12 @@
       "stance": "Gated",
       "owner": "pm-channels",
       "engineers": {
+        "2028": 2,
         "h1-2027": 0,
-        "h2-2027": 0,
-        "2028": 2
+        "h2-2027": 0
       },
-      "why": "Reads and writes the same record, so it raises contract size. Sierra, Decagon and Ada already sell voice, so we only build it once the record is proven.",
-      "lessAttention": "No contact center product. No voice before Gate 2.",
+      "why": "Voice starts inside the Shopping Agent in 2027: shoppers on their phone ask out loud instead of searching, using Siena's voice tech and the Shopping engineers. A phone agent waits for the call study, because apparel and health brands get few calls and Sierra, Decagon and Ada already sell one.",
+      "lessAttention": "No contact center product. No phone agent before Gate 2.",
       "changeMind": "Two or more upmarket deals in a quarter are lost because we have no voice. Then discovery turns into a build early."
     },
     {
@@ -149,9 +149,9 @@
       "stance": "Stop",
       "owner": "pm-shopping",
       "engineers": {
+        "2028": 0,
         "h1-2027": 0,
-        "h2-2027": 0,
-        "2028": 0
+        "h2-2027": 0
       },
       "why": "Shopping is the revenue agent. Bets with no customers split thirteen engineers too thin. The Shopping PM closes them out and keeps anything reusable.",
       "lessAttention": "All of them.",
@@ -160,46 +160,46 @@
   ],
   "areas": [
     {
+      "2028": 4,
       "id": "support",
       "name": "Support agent",
       "h1-2027": 5,
-      "h2-2027": 4,
-      "2028": 4
+      "h2-2027": 4
     },
     {
+      "2028": 3,
       "id": "shopping",
       "name": "Shopping Agent",
       "h1-2027": 3,
-      "h2-2027": 4,
-      "2028": 3
+      "h2-2027": 4
     },
     {
+      "2028": 3,
       "id": "record",
       "name": "Customer record and identity",
       "h1-2027": 3,
-      "h2-2027": 3,
-      "2028": 3
+      "h2-2027": 3
     },
     {
+      "2028": 1,
       "id": "social",
       "name": "Social Agent (DM capture)",
       "h1-2027": 1,
-      "h2-2027": 1,
-      "2028": 1
+      "h2-2027": 1
     },
     {
+      "2028": 0,
       "id": "deploy",
       "name": "Deployment tooling",
       "h1-2027": 1,
-      "h2-2027": 1,
-      "2028": 0
+      "h2-2027": 1
     },
     {
+      "2028": 2,
       "id": "voice",
-      "name": "Voice",
+      "name": "Voice (phone)",
       "h1-2027": 0,
-      "h2-2027": 0,
-      "2028": 2
+      "h2-2027": 0
     }
   ],
   "areaNote": "Held at today's 13 engineers. A plan that grows ARR six times needs more; FY28 hires go to voice and the record first.",
@@ -208,15 +208,15 @@
       "period": "Today (Nov 2026)",
       "source": "Support and Social, about 100 customers",
       "added": null,
-      "running": 8.0,
+      "running": 8,
       "assumption": "Current ARR, estimated"
     },
     {
       "period": "FY27",
       "source": "Existing support base",
       "added": 0,
-      "running": 8.0,
-      "assumption": "100% retention on support: more tickets offset falling per-ticket prices"
+      "running": 8,
+      "assumption": "92% gross retention on support. Ticket growth covers the loss, so support stays at about $8M."
     },
     {
       "period": "FY27",
@@ -227,41 +227,48 @@
     },
     {
       "period": "FY27",
+      "source": "Review replies in support",
+      "added": 0.95,
+      "running": 11.45,
+      "assumption": "40 of today's customers and half of new brands (106) turn it on, at 500 reviews a month and $1.50 each: about $9K a brand"
+    },
+    {
+      "period": "FY27",
       "source": "New brands",
-      "added": 14.3,
-      "running": 24.8,
-      "assumption": "110 brands at $130K: about $75K support plus $55K shopping"
+      "added": 14.52,
+      "running": 25.97,
+      "assumption": "132 brands at $110K: $36K platform, $30K support, $44K shopping"
     },
     {
       "period": "FY28",
-      "source": "Voice",
-      "added": 3.0,
-      "running": 27.8,
-      "assumption": "75 of 210 customers at $40K, mostly subscription and health brands"
+      "source": "Data add-on",
+      "added": 3,
+      "running": 28.97,
+      "assumption": "60 brands at $50K: warehouse export and Klaviyo sync"
     },
     {
       "period": "FY28",
       "source": "Shopping grows with brand sales",
-      "added": 2.0,
-      "running": 29.8,
+      "added": 2,
+      "running": 30.97,
       "assumption": "Priced on orders the agent helped sell"
     },
     {
       "period": "FY28",
       "source": "Other surfaces, minus churn",
       "added": 1.25,
-      "running": 31.05,
+      "running": 32.22,
       "assumption": "Subscriptions and social feeds"
     },
     {
       "period": "FY28",
       "source": "New brands",
       "added": 18.72,
-      "running": 49.8,
-      "assumption": "About 117 brands at $160K, three agents at signing"
+      "running": 50.94,
+      "assumption": "About 144 brands at $130K, as shopping reaches about $60K a brand"
     }
   ],
-  "planNote": "New brands bring 85% of FY27 growth and 75% of FY28. The weakest number is year-one price for a new brand: at $90K instead of $130K, FY27 needs about 160 new brands. Deployment, not sales, caps the plan: 110 go-lives a year at six weeks each is about 13 running at once.",
+  "planNote": "New brands bring 81% of FY27 growth and 75% of FY28. The weakest number is year-one price for a new brand: at $90K instead of $110K, FY27 needs about 160 new brands. Deployment, not sales, caps the plan: 132 go-lives a year at six weeks each is about 15 running at once. Review replies add about $1M in FY27, which covers part of the gap if new-brand price slips.",
   "assumptions": [
     {
       "item": "ARR today",
@@ -274,8 +281,8 @@
       "askFirst": true
     },
     {
-      "item": "Support retention FY27",
-      "value": "100% (gross churn offset by ticket growth)",
+      "item": "Support gross retention FY27",
+      "value": "92%. Ticket growth covers the loss, so support stays at about $8M.",
       "askFirst": true
     },
     {
@@ -294,13 +301,18 @@
       "askFirst": true
     },
     {
+      "item": "Reviews handled per brand",
+      "value": "Unknown. Planned at 500 a month",
+      "askFirst": true
+    },
+    {
       "item": "Fit return rate at pilot brands",
       "value": "20 to 40% of orders returned, about half for size or fit, about $30 each (industry)",
       "askFirst": false
     },
     {
       "item": "New brand year-one price",
-      "value": "$130K FY27, $160K FY28",
+      "value": "$110K FY27 ($36K platform, $30K support, $44K shopping), $130K FY28",
       "askFirst": false
     },
     {
@@ -311,6 +323,11 @@
     {
       "item": "Days to go live today",
       "value": "About 42 (six weeks)",
+      "askFirst": false
+    },
+    {
+      "item": "Data add-on uptake FY28",
+      "value": "60 brands at $50K",
       "askFirst": false
     }
   ]

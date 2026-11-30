@@ -17,8 +17,7 @@
       "owner": "head-product",
       "criteria": [
         "Siena-only recognition 15% or more across 3 pilots",
-        "Context used 40% or more (judged)",
-        "Add-to-cart lift 20% or more",
+        "Fit returns below the store's rate at 2 of 3 pilots",
         "Zero privacy failures"
       ],
       "pass": "Fund the support plus shopping bundle launch in June. Shopping goes to 4 engineers in H2.",
@@ -33,7 +32,7 @@
         "25 or more brands paying for Shopping",
         "Fit returns down 25% at pilot brands",
         "Median go-live 28 days or less",
-        "Median call volume 500 a month or more at subscription brands"
+        "Median call volume 500 a month or more at candidate brands"
       ],
       "pass": "Two engineers to voice from January 2028. Plan FY28 hires for voice and the record.",
       "fail": "No voice build. The two engineers stay on Shopping and deployment, and FY28 is replanned around attach."
@@ -54,7 +53,7 @@
     {
       "id": "r-sa-pilots",
       "bet": "shopping",
-      "title": "Three 90-day fashion pilots",
+      "title": "Pilots with three fashion brands",
       "kind": "dated",
       "start": "Q1 2027",
       "end": "Q1 2027",
@@ -63,31 +62,31 @@
       "owner": "pm-shopping"
     },
     {
-      "id": "r-sa-judge",
-      "bet": "shopping",
-      "title": "Judge-based context-used metric on live traffic",
+      "id": "r-rec-social",
+      "bet": "record",
+      "title": "DMs and Instagram comments feed the record",
       "kind": "dated",
       "start": "Q1 2027",
       "end": "Q1 2027",
-      "date": "2027-01-31",
+      "date": "2027-03-01",
       "status": "Planned",
-      "owner": "pm-shopping"
+      "owner": "pm-record"
     },
     {
-      "id": "r-sa-pricing",
-      "bet": "shopping",
-      "title": "Pricing on assisted orders, with holdout tests",
+      "id": "r-sup-resolution",
+      "line": "support",
+      "title": "Per-resolution pricing for new deals",
       "kind": "open",
-      "start": "Q1 2027",
+      "start": "Q2 2027",
       "end": "Q2 2027",
       "gate": "gate-1",
       "status": "Exploring",
-      "owner": "pm-shopping"
+      "owner": "pm-support"
     },
     {
       "id": "r-sa-bundle",
       "bet": "shopping",
-      "title": "Support plus shopping bundle launch",
+      "title": "Support plus Shopping bundle, priced on sales",
       "kind": "dated",
       "start": "Q2 2027",
       "end": "Q2 2027",
@@ -97,9 +96,9 @@
       "owner": "pm-shopping"
     },
     {
-      "id": "r-sa-fitlearn",
+      "id": "r-sa-fit",
       "bet": "shopping",
-      "title": "Size map learned from kept and returned sizes",
+      "title": "Size advice learned from returns",
       "kind": "open",
       "start": "Q2 2027",
       "end": "Q3 2027",
@@ -108,161 +107,42 @@
       "owner": "pm-shopping"
     },
     {
-      "id": "r-sa-attach",
+      "id": "r-sa-health",
       "bet": "shopping",
-      "title": "Shopping rollouts to 50 existing customers",
-      "kind": "dated",
+      "title": "Shopping Agent for health and nutrition brands",
+      "kind": "open",
       "start": "Q3 2027",
-      "end": "Q4 2027",
-      "date": "2027-12-15",
-      "status": "Planned",
-      "owner": "dep-lead"
+      "end": "Q3 2027",
+      "gate": "gate-1",
+      "status": "Not started",
+      "owner": "pm-shopping"
     },
     {
-      "id": "r-rec-dm",
+      "id": "r-rec-campaigns",
       "bet": "record",
-      "title": "DM fact capture in the Social Agent",
-      "kind": "dated",
-      "start": "Q1 2027",
-      "end": "Q1 2027",
-      "date": "2027-03-01",
-      "status": "Planned",
+      "title": "Sales by social campaign, for each brand",
+      "kind": "open",
+      "start": "Q2 2027",
+      "end": "Q2 2027",
+      "gate": "gate-1",
+      "status": "Not started",
       "owner": "pm-channels"
     },
     {
-      "id": "r-rec-loop",
+      "id": "r-rec-feeds",
       "bet": "record",
-      "title": "Loop returns into the record",
-      "kind": "dated",
-      "start": "Q1 2027",
-      "end": "Q2 2027",
-      "date": "2027-04-30",
-      "status": "Planned",
-      "owner": "pm-record"
-    },
-    {
-      "id": "r-rec-subs",
-      "bet": "record",
-      "title": "Recharge and Skio subscriptions into the record",
+      "title": "Returns, subscriptions and reviews feed the record",
       "kind": "dated",
       "start": "Q2 2027",
-      "end": "Q2 2027",
-      "date": "2027-06-30",
-      "status": "Planned",
-      "owner": "pm-record"
-    },
-    {
-      "id": "r-rec-yotpo",
-      "bet": "record",
-      "title": "Yotpo review fit comments into the record",
-      "kind": "dated",
-      "start": "Q3 2027",
       "end": "Q3 2027",
       "date": "2027-09-30",
       "status": "Planned",
       "owner": "pm-record"
     },
     {
-      "id": "r-rec-insights",
-      "bet": "record",
-      "title": "Product-question and voice-of-customer views read from the record",
-      "kind": "open",
-      "start": "Q3 2027",
-      "end": "Q4 2027",
-      "status": "Exploring",
-      "owner": "pm-record"
-    },
-    {
-      "id": "r-rec-network",
-      "bet": "record",
-      "title": "Cross-brand size offsets",
-      "kind": "open",
-      "start": "H1 2028",
-      "end": "H2 2028",
-      "gate": "gate-2",
-      "status": "Blocked",
-      "statusNote": "Needs a legal read on brand contracts first",
-      "owner": "pm-record"
-    },
-    {
-      "id": "r-sup-baseline",
-      "bet": "support",
-      "title": "Retention and resolution baseline in Product OS",
-      "kind": "dated",
-      "start": "Q4 2026",
-      "end": "Q4 2026",
-      "date": "2026-12-18",
-      "status": "In progress",
-      "owner": "pm-support"
-    },
-    {
-      "id": "r-sup-qa",
-      "bet": "support",
-      "title": "QA scoring moves into the support agent",
-      "kind": "dated",
-      "start": "Q1 2027",
-      "end": "Q1 2027",
-      "date": "2027-03-31",
-      "status": "Planned",
-      "owner": "pm-support"
-    },
-    {
-      "id": "r-sup-resolution",
-      "bet": "support",
-      "title": "Per-resolution pricing option",
-      "kind": "open",
-      "start": "Q1 2027",
-      "end": "Q2 2027",
-      "status": "Exploring",
-      "owner": "pm-support"
-    },
-    {
-      "id": "r-sup-peak",
-      "bet": "support",
-      "title": "Holiday 2027 peak readiness",
-      "kind": "dated",
-      "start": "Q3 2027",
-      "end": "Q4 2027",
-      "date": "2027-10-31",
-      "status": "Planned",
-      "owner": "pm-support"
-    },
-    {
-      "id": "r-dep-baseline",
-      "bet": "deploy",
-      "title": "Days-to-live baseline from the last 20 go-lives",
-      "kind": "dated",
-      "start": "Q4 2026",
-      "end": "Q4 2026",
-      "date": "2026-12-11",
-      "status": "In progress",
-      "owner": "dep-lead"
-    },
-    {
-      "id": "r-dep-templates",
-      "bet": "deploy",
-      "title": "Apparel and subscription deployment templates",
-      "kind": "dated",
-      "start": "Q1 2027",
-      "end": "Q1 2027",
-      "date": "2027-03-15",
-      "status": "Planned",
-      "owner": "dep-lead"
-    },
-    {
-      "id": "r-dep-auto",
-      "bet": "deploy",
-      "title": "Agent setup drafted from store and helpdesk history",
-      "kind": "open",
-      "start": "Q2 2027",
-      "end": "Q2 2027",
-      "status": "Exploring",
-      "owner": "dep-lead"
-    },
-    {
       "id": "r-dep-21",
-      "bet": "deploy",
-      "title": "Median go-live at 21 days",
+      "line": "deploy",
+      "title": "New customers live in three weeks",
       "kind": "dated",
       "start": "Q2 2027",
       "end": "Q2 2027",
@@ -272,8 +152,8 @@
     },
     {
       "id": "r-voice-study",
-      "bet": "voice",
-      "title": "Call volume study by category",
+      "line": "voice",
+      "title": "Phone call volume study",
       "kind": "dated",
       "start": "Q2 2027",
       "end": "Q2 2027",
@@ -282,32 +162,67 @@
       "owner": "pm-channels"
     },
     {
-      "id": "r-voice-beta",
-      "bet": "voice",
-      "title": "Voice beta with 5 subscription brands",
+      "id": "r-sa-voice",
+      "bet": "shopping",
+      "title": "Shoppers can talk to the Shopping Agent on their phone",
+      "kind": "dated",
+      "start": "Q3 2027",
+      "end": "Q3 2027",
+      "date": "2027-09-30",
+      "status": "Planned",
+      "statusNote": "Uses Siena's existing voice tech, no phone lines. Ask instead of searching and filtering on a small screen.",
+      "owner": "pm-shopping"
+    },
+    {
+      "id": "r-sa-attach",
+      "bet": "shopping",
+      "title": "Shopping for half of existing customers",
+      "kind": "dated",
+      "start": "Q4 2027",
+      "end": "Q4 2027",
+      "date": "2027-12-15",
+      "status": "Planned",
+      "owner": "dep-lead"
+    },
+    {
+      "id": "r-rec-tiktok-shop",
+      "bet": "record",
+      "title": "Social commerce, starting with TikTok Shop: social to sales to support",
       "kind": "open",
-      "start": "H1 2028",
-      "end": "H1 2028",
+      "start": "Q4 2027",
+      "end": "Q4 2027",
       "gate": "gate-2",
-      "status": "Not started",
+      "status": "Exploring",
+      "statusNote": "The post, the sale and the support question happen in one app, so all three feed the record.",
       "owner": "pm-channels"
     },
     {
-      "id": "r-voice-ga",
-      "bet": "voice",
-      "title": "Voice GA",
+      "id": "r-voice",
+      "line": "voice",
+      "title": "Phone voice agent, if Gate 2 passes",
       "kind": "open",
       "start": "H1 2028",
       "end": "H2 2028",
       "gate": "gate-2",
       "status": "Not started",
       "owner": "pm-channels"
+    },
+    {
+      "id": "r-rec-network",
+      "bet": "record",
+      "title": "Sizing shared across brands, if contracts allow",
+      "kind": "open",
+      "start": "H1 2028",
+      "end": "H2 2028",
+      "gate": "gate-2",
+      "status": "Not started",
+      "owner": "pm-record"
     }
   ],
   "refused": [
     {
       "what": "Separate Reviews Agent and QA Agent",
-      "why": "Reviews feed the record; QA lives in support.",
+      "why": "Merged into support: review replies are a paid support skill, QA scoring is in support. One product to sell, and a bigger support bill.",
       "revisit": "If 10% of new deals ask for them by name"
     },
     {
@@ -316,23 +231,18 @@
       "revisit": "If Shopify charges for it"
     },
     {
-      "what": "First-time AI shopping traffic",
-      "why": "No history to use.",
-      "revisit": "When shopper agents can bring a consented identity to the brand"
-    },
-    {
       "what": "Payment collection in chat",
       "why": "Too much security work for the gain.",
       "revisit": "After $25M"
     },
     {
       "what": "Social publishing and scheduling",
-      "why": "Doesn't feed the record.",
+      "why": "We want the data, not the workflow. Comments and post results are still collected.",
       "revisit": "At $50M"
     },
     {
-      "what": "Commerce platforms beyond Shopify and Fulfil",
-      "why": "Prove it on Shopify first.",
+      "what": "Commerce-only platforms beyond Shopify and Fulfil",
+      "why": "No social data to join. Social commerce platforms like TikTok Shop are in.",
       "revisit": "At $50M, or for an upmarket deal over $500K"
     },
     {

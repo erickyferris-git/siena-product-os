@@ -1,25 +1,34 @@
 {
-  "kicker": "Product plan · FY27 and FY28",
+  "kicker": "Product plan · 2027 and 2028",
   "title": "Product plan for *2027 and 2028*",
   "dek": "From $8M today to $25M by end of 2027 and $50M by end of 2028.",
   "author": "Ricky Ferris, Head of Product",
   "readTime": "3 min read",
   "argument": [
-    "Support revenue is under price pressure from free tools. Siena's advantage is customer history: tickets, DMs and sizes. Each bet uses that history to sell more, or adds to it."
+    "Each bet solves one problem. Together they raise shopper confidence, cut returns and grow sales, without raising support costs."
   ],
+  "framing": "We win by connecting support, shopping and DMs.",
   "pull": "",
   "betsIntro": "One owner and one main metric per bet.",
   "moneyIntro": "Most growth comes from new brands buying support and shopping together.",
-  "moneyRisk": "Biggest risk: new brands pay $90K instead of $130K. Then FY27 needs 160 new brands, not 110.",
+  "moneyRisk": "Biggest risk: new brands pay $90K, not $110K. Then 2027 needs about 160 new brands, not 132.",
+  "setup": {
+    "title": "Setup time caps the plan, not sales",
+    "text": "132 new brands a year at six weeks each is about 15 launches running at once. At three weeks, the same team launches twice as many.",
+    "fromWeeks": 6,
+    "toWeeks": 3,
+    "by": "June 2027",
+    "how": "Setup drafted from the store and helpdesk history."
+  },
   "refuseIntro": "",
-  "modelsIntro": "What a new AI model would need to do to hurt each bet. We retest within 48 hours of each release.",
+  "modelsIntro": "What a new AI model would have to do to hurt each bet. We retest within 48 hours of every release.",
   "runIntro": "Owners update this site after every meeting.",
   "assumedIntro": "Numbers to confirm first.",
   "keepOne": {
     "bet": "record",
-    "text": "The shared customer record. Without it, the Shopping Agent is the free Shopify chat with a nicer face, and support is a price war on tickets. With it, we can rebuild shopping on top of it within a quarter. The reverse isn't true: a shopping agent with no history can't make its own."
+    "text": "The shared record. Without it, our Shopping Agent is the free Shopify chat with a nicer look, and support is a price war. With it, we could rebuild shopping in a quarter. It doesn't work the other way: a shopping agent with no history can't create one."
   },
-  "questionsIntro": "The brief's deep-dive questions, and where each one is answered. None skipped. We went deepest on the Shopping Agent and the customer record, and lightest on what sales needs for the voice agent, because it is gated until Gate 2.",
+  "questionsIntro": "Every question in the brief, and where it's answered.",
   "questions": [
     {
       "topic": "Bets and allocation",
@@ -46,19 +55,19 @@
       "where": "Roadmap"
     },
     {
-      "topic": "Moat and the next model",
+      "topic": "What others can copy, and the next model",
       "q": "What is still worth something when a competitor ships it in a month?",
       "href": "#/bets/shopping",
       "where": "Each bet page"
     },
     {
-      "topic": "Moat and the next model",
+      "topic": "What others can copy, and the next model",
       "q": "What would the next model release have to do to make a bet worthless?",
       "href": "#/bets/shopping",
       "where": "Each bet page, New AI models"
     },
     {
-      "topic": "Moat and the next model",
+      "topic": "What others can copy, and the next model",
       "q": "If you could only keep one bet, which one?",
       "href": "#/",
       "where": "This page, The bets"
@@ -153,5 +162,30 @@
       "href": "#/bets/shopping",
       "where": "Shopping bet, Next brief"
     }
-  ]
+  ],
+  "disagree": "Unlike the brief, we don't build one agent for support and sales: Klaviyo and Gorgias already do. Separate agents share each shopper's history.",
+  "pricingIntro": "Charge for the record, charge support per resolution and per review, and charge shopping on sales the brand can see.",
+  "pricing": [
+    {
+      "line": "Platform and customer record",
+      "price": "$2K to $6K a month by brand size (today $750)"
+    },
+    {
+      "line": "Support agent",
+      "price": "About $0.90 per resolved conversation"
+    },
+    {
+      "line": "Review replies (in support)",
+      "price": "$1.50 per review handled. Siena pulls the review and answers in public, so it costs more than a ticket."
+    },
+    {
+      "line": "Shopping Agent",
+      "price": "1% to 1.5% of sales through the agent, with a monthly minimum"
+    },
+    {
+      "line": "Data add-on",
+      "price": "$25K to $75K a year: warehouse export, Klaviyo sync"
+    }
+  ],
+  "pricingExample": "A $80M brand in year one: $36K platform, $30K support, $44K shopping, about $110K. Shopping reaches about $60K by year two."
 }

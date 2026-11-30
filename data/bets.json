@@ -1,11 +1,12 @@
 [
   {
     "id": "shopping",
-    "name": "Shopping Agent that uses customer history",
+    "name": "Shopping Agent that uses connected customer data",
+    "type": "Bet",
     "owner": "pm-shopping",
     "actingOwner": "head-product",
     "kind": "Open-ended",
-    "status": "On track",
+    "status": "No data yet",
     "statusNote": "v1 built and live on a real Shopify store. Pilot brands not picked yet.",
     "statusHistory": [],
     "lastDemo": "2026-11-21",
@@ -13,52 +14,78 @@
       "shopping"
     ],
     "engineers": "3 now, 4 in H2 2027",
-    "arr": "+$2.5M FY27 from today's customers, about $55K of each new $130K deal, +$2.0M FY28 as brand sales grow",
-    "thesis": "Use tickets, DMs and sizes to sell more, so brands pay for shopping on top of support.",
-    "customerGets": "Fewer fit returns and more sales from shoppers who already talked to the brand. A size picked from a June ticket, not a size chart.",
-    "sienaGets": "A second product priced on revenue the brand can see, which grows with brand sales instead of shrinking with ticket prices.",
-    "forWhom": "Shopify DTC apparel brands with sizing questions, steady DM volume and a support history in Siena. Not first-time AI referrals, not single-SKU catalogs.",
-    "moat": "Shopify and Klaviyo know what a shopper bought. They don't have the shopper's support tickets or DMs. Others can copy the chat; they can't copy a brand's history.",
-    "killMetric": "siena-only-recognition",
-    "killRule": "Siena-only recognition under 5% at day 90. Then sell shopping as a basic add-on.",
+    "arr": "+$2.5M FY27 from today's customers, plus about $44K of each new $110K deal, rising to about $60K by year two. +$2.0M FY28.",
+    "thesis": "Answers shoppers' questions before they buy, using what Siena knows about the product and the shopper, so they pick the right size the first time.",
+    "why": "Shoppers have no one to ask before they buy, so they guess, buy three sizes or buy nothing. In apparel, 20 to 40% of orders come back, about half for size or fit.",
+    "shopperGets": "The right size, flavor or pack, from checked product facts and what other shoppers found (\"runs small\"), plus their own orders and returns when we know them.",
+    "brandGets": "Correct answers about every variant, more sales and fewer returns.",
+    "sienaGets": "New contracts go from $75K to $110K in 2027 and $130K in 2028. It's the main reason new brands buy.",
+    "passedOn": "Checkout inside the chat. Shopify gives it away free.",
+    "edge": {
+      "common": "A store chat that knows the catalog and a signed-in shopper's orders. Shopify Inbox, Gorgias and Klaviyo all do this.",
+      "only": "Answers come from the record: checked product facts, plus what shoppers said about each product in returns, reviews, tickets and DMs. That works for every shopper, signed in or not. When we know the shopper, it adds their own history."
+    },
+    "forWhom": "Consumer brands with many product variations, where the wrong pick means a return or a complaint. Apparel first (sizes and fits), then health and nutrition (flavors, pack sizes, ingredients). Both sell through chat and DMs more than the phone. Not single-product stores.",
+    "killMetric": "share-of-sales",
+    "killRule": "Under 1% of sales after six months: sell shopping as a cheaper add-on and plan new brands at $90K.",
     "nextModel": "model-shopping",
     "build": {
       "label": "Live agent on sienashopping.myshopify.com",
-      "repo": "siena-shopping-agent"
+      "repo": "https://github.com/erickyferris-git/siena-shopping-agent-public"
     },
-    "milestones": [
-      "Pick 3 pilot brands (Dec 2026)",
-      "90-day pilots (Jan to Mar 2027)",
-      "Gate 1 (Apr 2027)",
-      "Bundle launch with support (Jun 2027)"
-    ],
     "color": "coral",
     "short": "Shopping",
     "install": {
-      "how": "The merchant turns on the Siena app embed in the theme editor. No code in the theme. The embed is an 807-byte loader; the chat itself is served from our server, so we can ship fixes without a theme change. Shopify's app proxy signs every request, so a signed-in shopper is known without a login of ours.",
+      "how": "The merchant turns on the Siena app embed in the theme editor. No theme code. The embed is a tiny loader and the chat is served from our server, so fixes ship without a theme change. Shopify signs every request, so a signed-in shopper is known with no extra login.",
       "breaks": [
-        "Another chat bubble in the same corner (Shopify Inbox, Gorgias, Klaviyo forms). We need a position setting and a check for known bubbles at install.",
-        "The cart count after Add to cart. We send cart:refresh, but many themes listen for their own event, so the drawer doesn't update until reload.",
-        "The early fit nudge. It watches the theme's size picker and size chart link, and theme markup varies. The 8-second timer is the fallback, so it fires later, never not at all.",
-        "Headless stores (Hydrogen and others) have no theme editor, so they need a script tag instead of the app embed."
+        "Another chat bubble in the same corner (Inbox, Gorgias, Klaviyo). Needs a position setting.",
+        "The cart count after Add to cart. Many themes ignore cart:refresh, so the drawer updates only on reload.",
+        "The early fit nudge watches the theme's size picker, which varies. An 8-second timer is the fallback.",
+        "Headless stores have no theme editor and need a script tag."
       ]
     },
     "nextBrief": {
-      "title": "Raise Siena-only recognition from DM links and Klaviyo",
-      "why": "It's the number that decides this bet (15% or more at day 90, under 5% means we change course), and today the only live path is a DM link.",
-      "done": "On the 3 pilot brands, every product link the Social Agent sends in a DM carries a token, and the storefront reads Klaviyo's cookie with consent. Recognition is reported weekly on the bet page.",
-      "limits": "Tokens only in DMs, never public comments. No order data shown before verification. No new consent prompts beyond the ones already built.",
-      "review": "Demo in the weekly 1:1 on a pilot store, with the recognition number first. The eval and privacy checks must hold.",
-      "first": "First demo 2 weeks after pilot brands are picked."
+      "title": "Answer fit from what support, reviews and returns already say",
+      "why": "Most shoppers aren't recognized, so what other shoppers learned about the product is what helps them. It moves fit returns.",
+      "done": "On the 3 pilot brands, every variant with enough return reasons, reviews or support tickets has a fit note the brand has approved, and the agent uses it with every shopper. Fit returns are compared with the holdout.",
+      "limits": "A note needs at least 3 sources. Nothing shows until the brand approves it. No one shopper's history in a pooled note. Starts from support tickets and the brand's review export until the record's review and returns feeds are live.",
+      "review": "Live demo on a pilot store in the weekly 1:1, fit returns number first. Eval and privacy checks must hold.",
+      "first": "2 weeks after pilot brands are picked."
+    },
+    "slide": {
+      "headline": "Shopping Agent",
+      "dek": "Answers shoppers' questions before they buy, so they pick the right size first time.",
+      "stat": "20–40%",
+      "problem": "of apparel orders come back, about half for size or fit. Shoppers have no one to ask.",
+      "chat": [
+        [
+          "shopper",
+          "I'm usually a medium. Will this fit?"
+        ],
+        [
+          "agent",
+          "Shoppers who sent it back say it runs small. Most mediums kept a large."
+        ]
+      ],
+      "chatNote": "Example. The fit note comes from returns and reviews.",
+      "common": "Catalog and a signed-in shopper's orders. Shopify Inbox, Gorgias and Klaviyo all do this.",
+      "only": "What shoppers said about each product in returns, reviews, tickets and DMs. Works signed in or not.",
+      "gets": {
+        "shopper": "The right size, first time",
+        "brand": "More sales, fewer returns",
+        "siena": "New deals go from $75K to $110K"
+      },
+      "fails": "Sell shopping as a cheaper add-on. Plan new brands at $90K."
     }
   },
   {
     "id": "record",
-    "name": "Shared customer record",
+    "name": "Shared record of shoppers and products",
+    "type": "Bet",
     "owner": "pm-record",
     "kind": "Mixed",
-    "status": "On track",
-    "statusNote": "Identity links and DM tokens built in the Shopping Agent. Loop, Recharge and Yotpo feeds not started.",
+    "status": "No data yet",
+    "statusNote": "Identity links and DM tokens built in the Shopping Agent. Product questions show on the Shopping Agent's metrics page. Loop, Recharge, review and comment feeds not started.",
     "statusHistory": [],
     "lastDemo": "2026-11-21",
     "lines": [
@@ -66,116 +93,69 @@
       "social"
     ],
     "engineers": "3",
-    "arr": "No direct ARR. Raises win rate and contract size for every agent, and is what lets new deals carry three agents at $160K in FY28.",
-    "thesis": "One record per customer that every Siena agent reads and writes.",
-    "customerGets": "One place that knows what each shopper bought, said, returned and wears. Every agent and every team reads it.",
-    "sienaGets": "Switching cost. Leaving Siena means losing the joined history, not just a chat widget.",
-    "forWhom": "Every Siena customer. First feeds: helpdesk tickets, Instagram DMs, Shopify orders, Klaviyo identity, then Loop returns, Recharge and Skio, Yotpo reviews.",
-    "moat": "History is kept per brand, with a source, date and expiry for each fact. Sharing size conversions across brands would help further, if contracts allow it.",
-    "killMetric": "context-used",
-    "killRule": "History changes under 20% of answers. Then stop adding data sources.",
+    "arr": "The platform fee charges for it, and the data add-on (export, Klaviyo sync) adds +$3.0M in FY28. Raises win rate for every agent.",
+    "thesis": "Joins what the brand promotes (social), what sells (shopping) and where products fail (support, reviews, returns), for every shopper and every product. Agents answer right, and the brand sees which products work and why.",
+    "why": "Every tool forgets the shopper, and product feedback is scattered: fit complaints in tickets, quality notes in reviews, questions in DMs, which post sold in Ads Manager. No one puts it together. A competitor can copy a chat in a month, but not a brand's history.",
+    "shopperGets": "No repeating themselves. Support, shopping and DMs all know them.",
+    "brandGets": "One view of each customer, and for each product how hard it's pushed, how well it sells and where it fails, side by side. They see spend behind a product that keeps coming back, or a product that sells with no promotion. Merchandising, marketing and product teams use it, not just CX.",
+    "sienaGets": "Brands stay, because leaving means losing the history. The product view reaches teams outside CX and leads into the data add-on.",
+    "passedOn": "Sharing shopper data between brands. Contracts and Meta's rules don't allow it.",
+    "edge": {
+      "common": "A customer profile with orders and email clicks (Shopify, Klaviyo). Review apps summarize reviews. Each one sees a single source.",
+      "only": "What shoppers said, joined to what they bought and sent back: fit, return reasons, review and comment text, DM questions, kept for each shopper and each product. No other tool sees promotion, sales and failure for the same product. A DM link follows the shopper from the post to checkout, so the order is credited to the right post."
+    },
+    "forWhom": "Every customer. Feeds: helpdesk tickets, reviews (answered in support), Instagram DMs, comments on the brand's own posts and post results, Shopify orders, Klaviyo, then Loop returns, Recharge and Skio.",
+    "killMetric": "siena-only-recognition",
+    "killRule": "Under 5% at day 90: stop adding data sources and compete on results and price.",
     "nextModel": "model-record",
-    "milestones": [
-      "DM fact capture (Q1 2027)",
-      "Loop returns feed (Q2 2027)",
-      "Subscriptions feed (Q2 2027)",
-      "Insights read from the record (Q3 2027)"
-    ],
     "color": "sky",
-    "short": "Record"
-  },
-  {
-    "id": "support",
-    "name": "Keep support customers",
-    "owner": "pm-support",
-    "kind": "Mixed",
-    "status": "At risk",
-    "statusNote": "No retention or automation data yet in Product OS. Status stays At risk until a baseline is in.",
-    "statusHistory": [],
-    "lastDemo": null,
-    "lines": [
-      "support",
-      "intelligence"
-    ],
-    "engineers": "5 now, 4 from H2 2027",
-    "arr": "Holds $8M. The plan assumes 100% retention on support in FY27.",
-    "thesis": "Keep support customers as simple tickets get cheaper.",
-    "customerGets": "Resolved tickets in the brand's voice, across every helpdesk, with order actions that follow the brand's rules.",
-    "sienaGets": "The base that funds the bets, and the tickets the record learns from.",
-    "forWhom": "All customers. Mid-market brands with $50M to $500M online sales.",
-    "moat": "Works across helpdesks, tuned per brand, and can make order changes. Simple order-status tickets are the easiest for others to offer for free.",
-    "killMetric": "support-grr",
-    "killRule": "Retention under 90%. Then move a Shopping engineer to support.",
-    "nextModel": "model-support",
-    "milestones": [
-      "Baseline retention and automation in Product OS (Dec 2026)",
-      "QA scoring moves under support (Q1 2027)",
-      "Resolution pricing decision (Q1 2027)"
-    ],
-    "color": "butter",
-    "short": "Support"
-  },
-  {
-    "id": "deploy",
-    "name": "Deploy in three weeks",
-    "owner": "dep-lead",
-    "kind": "Dated",
-    "status": "On track",
-    "statusNote": "Templates not started. Needs a baseline of days to go live from the last 20 deployments.",
-    "statusHistory": [],
-    "lastDemo": null,
-    "lines": [
-      "support",
-      "shopping"
-    ],
-    "engineers": "1 in 2027",
-    "arr": "Unblocks the plan. 110 new brands plus 50 shopping rollouts in FY27 can't run at six weeks each.",
-    "thesis": "Cut go-live from six weeks to three so deployment keeps up with sales.",
-    "customerGets": "Live in three weeks instead of six, with settings that start from their store and helpdesk history.",
-    "sienaGets": "Revenue starts three weeks sooner on every deal, and the deployment team can carry the FY27 plan.",
-    "forWhom": "Every new brand and every shopping rollout.",
-    "moat": "Templates built from real deployments in each vertical. Yuma advertises three days, so speed is expected, not a differentiator.",
-    "killMetric": "days-to-live",
-    "killRule": "Still over four weeks in September 2027. Then hire instead of building tools.",
-    "nextModel": "model-deploy",
-    "milestones": [
-      "Baseline from last 20 go-lives (Dec 2026)",
-      "Apparel and subscription templates (Q1 2027)",
-      "Setup drafted from store and helpdesk (Q2 2027)",
-      "Median 21 days (Jun 2027)"
-    ],
-    "color": "peach",
-    "short": "Deploy"
-  },
-  {
-    "id": "voice",
-    "name": "Voice agent",
-    "owner": "pm-channels",
-    "kind": "Gated",
-    "status": "Not started",
-    "statusNote": "Discovery only until Gate 2 (Sep 2027). First job: call volume per brand by category.",
-    "statusHistory": [],
-    "lastDemo": null,
-    "lines": [
-      "voice"
-    ],
-    "engineers": "0 until 2028, then 2",
-    "arr": "+$3.0M FY28: 75 of 210 customers at $40K, mostly subscription and health brands",
-    "thesis": "A voice agent that knows the caller from the shared record.",
-    "customerGets": "Phone coverage with the same history and rules as chat. Caller ID gives product help only; orders need verification.",
-    "sienaGets": "A third agent per brand and a reason for upmarket brands to consolidate vendors.",
-    "forWhom": "Subscription and health brands, high order value brands, older shoppers who call. Fashion calls less.",
-    "moat": "Only the shared customer record. Voice agents on their own are widely available from Sierra, Decagon and Ada.",
-    "killMetric": "call-volume",
-    "killRule": "Under 500 calls a month per brand. Then partner instead of build.",
-    "nextModel": "model-voice",
-    "milestones": [
-      "Call volume study (Q2 2027)",
-      "Gate 2 (Sep 2027)",
-      "Beta with 5 subscription brands (Q1 2028)",
-      "GA (Q2 2028)"
-    ],
-    "color": "violet",
-    "short": "Voice"
+    "short": "Record",
+    "nextBrief": {
+      "title": "Raise Siena-only recognition from DM links and Klaviyo",
+      "why": "It decides this bet (15% at day 90, under 5% changes course). Today the only live path is a DM link.",
+      "done": "On the 3 pilot brands, every product link sent in a DM carries a token, and the store reads Klaviyo's cookie with consent. Recognition shows weekly on the bet page.",
+      "limits": "Tokens only in DMs. No order data before verification. No new consent prompts.",
+      "review": "Live demo on a pilot store in the weekly 1:1, recognition number first. Eval and privacy checks must hold.",
+      "first": "2 weeks after pilot brands are picked."
+    },
+    "slide": {
+      "headline": "Shared record",
+      "dek": "One history for every shopper and every product, across social, shopping and support.",
+      "problem": "Every tool forgets the shopper. Product feedback is split across tickets, reviews, DMs and ad dashboards.",
+      "hub": {
+        "in": [
+          [
+            "Social",
+            "what's promoted"
+          ],
+          [
+            "Shopping",
+            "what sells"
+          ],
+          [
+            "Support, reviews, returns",
+            "where it fails"
+          ]
+        ],
+        "out": [
+          [
+            "Agents",
+            "answer right"
+          ],
+          [
+            "Brands",
+            "see which products work"
+          ]
+        ]
+      },
+      "common": "Shopify and Klaviyo profiles, review summaries. Each sees one source.",
+      "only": "Promotion, sales and returns for the same product, plus what each shopper said. DM links credit orders to the right post.",
+      "gets": {
+        "shopper": "Never repeats themselves",
+        "brand": "Sees which products work, and why",
+        "siena": "Brands stay: leaving loses the history"
+      },
+      "fails": "Stop adding data sources. Compete on results and price."
+    }
   }
 ]

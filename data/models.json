@@ -23,7 +23,7 @@
     },
     {
       "id": "model-support",
-      "bet": "support",
+      "line": "support",
       "kills": "Simple order-status and returns tickets become free in Shopify Inbox. This started with the September 2026 commerce blueprint.",
       "signal": "Deals lost to Inbox or Gorgias on price. Falling price per ticket. More of our automated tickets are order status.",
       "response": "Focus on tickets that need order changes across helpdesks, offer per-resolution pricing, and use customer history. Don't compete on price for order-status tickets.",
@@ -33,7 +33,7 @@
     },
     {
       "id": "model-deploy",
-      "bet": "deploy",
+      "line": "deploy",
       "kills": "Better coding tools make deployment fast for competitors too. Yuma already advertises three days.",
       "signal": "Competitors' advertised setup times. Deals decided by time to go live.",
       "response": "Use the same tools ourselves to draft the setup from the store and helpdesk history. Treat speed as expected.",
@@ -43,10 +43,10 @@
     },
     {
       "id": "model-voice",
-      "bet": "voice",
+      "line": "voice",
       "kills": "Real-time voice models make good voice agents easy for anyone to offer.",
       "signal": "Cost per minute below $0.05. Helpdesks including voice agents for free.",
-      "response": "Only offer voice that uses the customer record. Without it, use a partner integration instead of building.",
+      "response": "Voice in the shopping chat is a feature anyone can add; ours is worth picking only because the answer uses the customer record. For a phone agent without enough calls, partner instead of building.",
       "helps": "Cheaper voice models make a 2028 build cheaper, so waiting costs little.",
       "confidence": "Medium",
       "risk": "Good voice agents become easy for anyone to offer."
