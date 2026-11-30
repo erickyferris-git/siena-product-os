@@ -91,7 +91,7 @@ function overviewSlides() {
   for (const b of D.bets) {
     const gets = b.shopperGets ? ['Shopper gets', b.shopperGets] : ['Customer gets', b.customerGets];
     const fields = [
-      ['Why', b.why], gets, ['Brand gets', b.brandGets], ['Siena gets', b.sienaGets],
+      ['Problem', b.why], gets, ['Brand gets', b.brandGets], ['Siena gets', b.sienaGets],
       ['Main metric', mainMetric(b)], ['If it fails', b.killRule]
     ].filter(([, v]) => v);
     slides.push({ label: betLabel(D.bets, b), html: `
@@ -274,7 +274,7 @@ function betDetail(id) {
       <dt>If it fails</dt><dd><b>${esc(b.killRule)}</b></dd>
     </dl></div></div>
     <div class="panel"><div class="panel-b"><dl class="kv">
-      <dt>Why</dt><dd>${esc(b.why)}</dd>
+      <dt>Problem</dt><dd>${esc(b.why)}</dd>
       ${b.shopperGets ? `<dt>Shopper gets</dt><dd>${esc(b.shopperGets)}</dd>` : b.customerGets ? `<dt>Customer gets</dt><dd>${esc(b.customerGets)}</dd>` : ''}
       ${b.brandGets ? `<dt>Brand gets</dt><dd>${esc(b.brandGets)}</dd>` : ''}
       <dt>Siena gets</dt><dd>${esc(b.sienaGets)}</dd>
