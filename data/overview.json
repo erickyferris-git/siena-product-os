@@ -7,6 +7,7 @@
   "argument": [
     "Support revenue is under price pressure from free tools. Siena's advantage is customer history: tickets, DMs and sizes. Each bet uses that history to sell more, or adds to it."
   ],
+  "framing": "Two bets, one thing to protect, one thing that makes it all possible, and one option we're holding.",
   "pull": "",
   "betsIntro": "One owner and one main metric per bet.",
   "moneyIntro": "Most growth comes from new brands buying support and shopping together.",
@@ -46,19 +47,19 @@
       "where": "Roadmap"
     },
     {
-      "topic": "Moat and the next model",
+      "topic": "What others can copy, and the next model",
       "q": "What is still worth something when a competitor ships it in a month?",
       "href": "#/bets/shopping",
       "where": "Each bet page"
     },
     {
-      "topic": "Moat and the next model",
+      "topic": "What others can copy, and the next model",
       "q": "What would the next model release have to do to make a bet worthless?",
       "href": "#/bets/shopping",
       "where": "Each bet page, New AI models"
     },
     {
-      "topic": "Moat and the next model",
+      "topic": "What others can copy, and the next model",
       "q": "If you could only keep one bet, which one?",
       "href": "#/",
       "where": "This page, The bets"

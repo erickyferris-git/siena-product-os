@@ -1,4 +1,4 @@
-import { FILES, computeFlags, personName, statusTone, iso } from './lib.js';
+import { FILES, computeFlags, personName, statusTone, iso, betLabel, isMeasured } from './lib.js';
 
 const $app = document.getElementById('app');
 let D = null;
@@ -50,55 +50,135 @@ function route() {
 const pageHead = (title, sub, right = '') => `<div class="page-head"><div><h1>${esc(title)}</h1><p>${sub}</p></div>${right}</div>`;
 const toolbar = (opts, current, base, key) => `<div class="toolbar">${opts.map(([k, label]) => k === '|' ? '<span class="sep"></span>' : `<button data-href="${base}${k === 'all' ? '' : `?${key}=${k}`}" class="${k === current ? 'on' : ''}">${esc(label)}</button>`).join('')}</div>`;
 
-/* ---------- Overview (editorial) ---------- */
-function overview() {
+/* ---------- Overview: a slide deck, one point per slide ---------- */
+function overviewSlides() {
   const O = D.overview, org = D.org;
   const fy = (y) => org.plan.filter((p) => p.added && p.period === y).map((p) => `<li><b>+$${p.added.toFixed(1)}M</b> ${esc(p.source.toLowerCase())}</li>`).join('');
-  return `<article class="ed">
+  const kicker = (n, t) => `<div class="slide-kicker"><span class="n">${String(n).padStart(2, '0')}</span>${esc(t)}</div>`;
+  const betSlideAt = (b) => D.bets.indexOf(b) + 3;
+  const slides = [];
+
+  slides.push({ label: 'Plan', html: `
     <div class="ed-kicker">${esc(O.kicker)}</div>
-    <h1>${italic(O.title)}</h1>
-    <p class="ed-dek">${esc(O.dek)}</p>
-    <div class="ed-byline"><span>${esc(O.author)}</span><span>${fmt(org.asOf)}</span><span>${esc(O.readTime)}</span></div>
-    <p class="first">${esc(O.argument[0])}</p>
+    <h1 class="slide-title">${italic(O.title)}</h1>
+    <p class="slide-dek">${esc(O.dek)}</p>
     <div class="figures">
       <div><b>$${org.company.arrNow}M</b><span>Today, est.</span></div>
       <div><b>$25M</b><span>Dec 2027</span></div>
       <div><b>$50M</b><span>Dec 2028</span></div>
     </div>
+    <div class="ed-byline"><span>${esc(O.author)}</span><span>${fmt(org.asOf)}</span></div>` });
 
-    <h2><span class="n">01</span>The bets</h2>
-    ${D.bets.map((b, i) => `<div class="bet-essay">
-      <div class="idx">${i + 1}</div>
-      <div>
-        <h3><a href="#/bets/${b.id}">${esc(b.name)}</a></h3>
-        <div class="meta">${esc(personName(org, b.owner))} · ${esc(b.status)}</div>
-        <p>${esc(b.thesis)} <span class="note">Change course if: ${esc(b.killRule)}</span></p>
-      </div></div>`).join('')}
-    ${O.keepOne ? `<p><b>If we could keep only one:</b> ${esc(O.keepOne.text)} <a href="#/bets/${O.keepOne.bet}">See the bet</a>.</p>` : ''}
+  slides.push({ label: 'The bets', html: `
+    ${kicker(1, 'The bets')}
+    <p class="slide-dek">${esc(O.argument[0])}</p>
+    <p class="pull">${esc(O.framing)}</p>
+    <ol class="bet-index">${D.bets.map((b) => `<li><a href="#/?s=${betSlideAt(b)}">
+      <span class="tag c-${b.color}">${esc(betLabel(D.bets, b))}</span>
+      <b>${esc(b.name)}</b><span>${esc(b.thesis)}</span></a></li>`).join('')}</ol>` });
 
-    <h2><span class="n">02</span>Revenue</h2>
-    <p>${esc(O.moneyIntro)}</p>
+  for (const b of D.bets) {
+    const gets = b.shopperGets ? ['Shopper gets', b.shopperGets] : ['Customer gets', b.customerGets];
+    const fields = [
+      ['Why', b.why], gets, ['Brand gets', b.brandGets], ['Siena gets', b.sienaGets], ['People', b.people],
+      [b.howWeKnowLabel || 'How we know', b.howWeKnow], ['If it fails', b.ifFails], ['What we passed on', b.passedOn]
+    ].filter(([, v]) => v);
+    slides.push({ label: betLabel(D.bets, b), html: `
+      <div class="slide-kicker"><span class="tag c-${b.color}">${esc(betLabel(D.bets, b))}</span><span>${esc(personName(org, b.owner))}</span>${chip(b.status)}</div>
+      <h2 class="slide-h"><a href="#/bets/${b.id}">${esc(b.name)}</a></h2>
+      <p class="slide-dek">${esc(b.thesis)}</p>
+      <div class="bet-slide">
+        <div class="edge">
+          <div class="edge-common"><span class="lbl">Everyone has this</span><p>${esc(b.edge.common)}</p></div>
+          <div class="edge-only c-${b.color}-line"><span class="lbl">Only Siena</span><p>${esc(b.edge.only)}</p></div>
+        </div>
+        <dl class="kv card-kv">${fields.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      </div>` });
+  }
+
+  if (O.keepOne) slides.push({ label: 'Keep one', html: `
+    ${kicker(2, 'If we could keep only one')}
+    <p class="pull">${esc(O.keepOne.text)}</p>
+    <p><a href="#/bets/${O.keepOne.bet}">See the bet</a></p>` });
+
+  slides.push({ label: 'Revenue', html: `
+    ${kicker(3, 'Revenue')}
+    <p class="slide-dek">${esc(O.moneyIntro)}</p>
     <div class="cols-2 ed-cols"><div><p><b>FY27</b></p><ul>${fy('FY27')}</ul></div><div><p><b>FY28</b></p><ul>${fy('FY28')}</ul></div></div>
-    <p>${esc(O.moneyRisk)}</p>
+    <p class="risk">${esc(O.moneyRisk)}</p>` });
 
-    <h2><span class="n">03</span>Not building</h2>
-    <ul>${D.roadmap.refused.map((r) => `<li><b>${esc(r.what)}.</b> ${esc(r.why)}</li>`).join('')}</ul>
+  slides.push({ label: 'Not building', html: `
+    ${kicker(4, 'Not building')}
+    <ul class="slide-list">${D.roadmap.refused.map((r) => `<li><b>${esc(r.what)}.</b> ${esc(r.why)}</li>`).join('')}</ul>` });
 
-    <h2><span class="n">04</span>New AI models</h2>
-    <p>${esc(O.modelsIntro)}</p>
-    <ul>${D.models.watch.map((w) => `<li><b>${esc(bet(w.bet).short)}:</b> ${esc(w.risk)}</li>`).join('')}</ul>
+  slides.push({ label: 'New AI models', html: `
+    ${kicker(5, 'New AI models')}
+    <p class="slide-dek">${esc(O.modelsIntro)}</p>
+    <ul class="slide-list">${D.models.watch.map((w) => `<li><b>${esc(bet(w.bet).short)}:</b> ${esc(w.risk)}</li>`).join('')}</ul>` });
 
-    <h2><span class="n">05</span>How we work</h2>
-    <p>${esc(O.runIntro)} Details on <a href="#/team">Team</a>.</p>
-    <ul>${D.cadence.meetings.filter((m) => !m.name.includes('PM quarter')).map((m) => `<li><b>${esc(m.name.replace(' (no meeting)', ''))}</b> · ${esc(m.when.split(',')[0])}</li>`).join('')}</ul>
+  slides.push({ label: 'How we work', html: `
+    ${kicker(6, 'How we work')}
+    <p class="slide-dek">${esc(O.runIntro)} Details on <a href="#/team">Team</a>.</p>
+    <ul class="slide-list">${D.cadence.meetings.filter((m) => !m.name.includes('PM quarter')).map((m) => `<li><b>${esc(m.name.replace(' (no meeting)', ''))}</b> · ${esc(m.when.split(',')[0])}</li>`).join('')}</ul>` });
 
-    <h2><span class="n">06</span>Assumptions</h2>
-    <ul>${org.assumptions.filter((a) => a.askFirst).map((a) => `<li>${esc(a.item)}: ${esc(a.value)}</li>`).join('')}</ul>
-    ${O.questions ? `<h2><span class="n">07</span>The brief's questions</h2>
+  slides.push({ label: 'Assumptions', html: `
+    ${kicker(7, 'Assumptions')}
+    <p class="slide-dek">${esc(O.assumedIntro)}</p>
+    <ul class="slide-list">${org.assumptions.filter((a) => a.askFirst).map((a) => `<li>${esc(a.item)}: ${esc(a.value)}</li>`).join('')}</ul>` });
+
+  if (O.questions) slides.push({ label: "Brief's questions", html: `
+    ${kicker(8, "The brief's questions")}
     <p>${esc(O.questionsIntro)}</p>
-    ${[...new Set(O.questions.map((q) => q.topic))].map((t) => `<details class="row-more"><summary><b>${esc(t)}</b></summary><ul>${O.questions.filter((q) => q.topic === t).map((q) => `<li>${esc(q.q)} <a href="${esc(q.href)}">${esc(q.where)}</a></li>`).join('')}</ul></details>`).join('')}` : ''}
-  </article>`;
+    ${[...new Set(O.questions.map((q) => q.topic))].map((t) => `<details class="row-more"><summary><b>${esc(t)}</b></summary><ul>${O.questions.filter((q) => q.topic === t).map((q) => `<li>${esc(q.q)} <a href="${esc(q.href)}">${esc(q.where)}</a></li>`).join('')}</ul></details>`).join('')}` });
+
+  return slides;
 }
+
+function overview(_, params) {
+  const slides = overviewSlides();
+  if (params.get('view') === 'all') {
+    return `<div class="deck all">
+      <div class="deck-top"><span class="mono">All ${slides.length} slides</span><a class="deck-mode" href="#/">Slides</a></div>
+      ${slides.map((s, n) => `<section class="slide" id="slide-${n + 1}">${s.html}</section>`).join('')}
+    </div>`;
+  }
+  const i = Math.min(Math.max(parseInt(params.get('s'), 10) || 1, 1), slides.length);
+  const go = (n) => `#/?s=${n}`;
+  return `<div class="deck" data-slide="${i}" data-count="${slides.length}">
+    <div class="deck-top">
+      <span class="mono">${esc(slides[i - 1].label)}</span>
+      <span class="deck-right"><span class="mono">${i} / ${slides.length}</span><a class="deck-mode" href="#/?view=all">One page</a></span>
+    </div>
+    <section class="slide in" aria-live="polite">${slides[i - 1].html}</section>
+    <nav class="deck-nav" aria-label="Slides">
+      <button data-href="${go(i - 1)}" ${i === 1 ? 'disabled' : ''} aria-label="Previous slide">← Prev</button>
+      <div class="dots">${slides.map((s, n) => `<a href="${go(n + 1)}" class="${n + 1 === i ? 'on' : ''}" title="${esc(s.label)}" aria-label="Slide ${n + 1}: ${esc(s.label)}"></a>`).join('')}</div>
+      <button data-href="${go(i + 1)}" ${i === slides.length ? 'disabled' : ''} aria-label="Next slide">Next →</button>
+    </nav>
+    <p class="deck-hint">Arrow keys or swipe to move</p>
+  </div>`;
+}
+
+// Keyboard and swipe for the deck. Only active while a single-slide deck is on screen.
+function deckStep(d) {
+  const el = document.querySelector('.deck[data-slide]');
+  if (!el) return false;
+  const n = Math.min(Math.max(+el.dataset.slide + d, 1), +el.dataset.count);
+  if (n !== +el.dataset.slide) location.hash = `#/?s=${n}`;
+  return true;
+}
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key] ?? (e.key === ' ' ? (e.shiftKey ? -1 : 1) : 0);
+  if (d && deckStep(d)) e.preventDefault();
+});
+let touchX = null;
+document.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (touchX == null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 60) deckStep(dx < 0 ? 1 : -1);
+});
 
 /* ---------- Roadmap: Now / Next / Later ---------- */
 function roadmap(_, params) {
@@ -142,10 +222,10 @@ function bets(id) {
   <div class="panel tbl"><table>
     <thead><tr><th>Bet</th><th>Owner</th><th>Status</th><th>Main metric</th><th>Target</th><th>Now</th><th>Next up</th><th class="num">Eng</th></tr></thead>
     <tbody>${D.bets.map((b) => { const k = D.metrics.find((m) => m.id === b.killMetric); const n = next(b); return `<tr>
-      <td class="title-cell">${betTag(b.id)} <a href="#/bets/${b.id}">${esc(b.name)}</a><div class="sub">${esc(b.kind)}</div></td>
+      <td class="title-cell">${betTag(b.id)} <a href="#/bets/${b.id}">${esc(b.name)}</a><div class="sub">${esc(betLabel(D.bets, b))} · ${esc(b.kind)}</div></td>
       <td>${who(b.owner)}</td><td>${chip(b.status)}</td>
       <td>${esc(k?.name)}</td><td class="sub" style="color:var(--ink-2)">${esc(k?.target)}</td>
-      <td>${k?.current ? esc(k.current) : '<span class="faint">No baseline</span>'}</td>
+      <td>${isMeasured(k) ? esc(k.current) : '<span class="faint">No data yet</span>'}${k?.currentNote ? `<div class="sub">${esc(k.currentNote)}</div>` : ''}</td>
       <td class="sub" style="color:var(--ink-2)">${n ? `${esc(n.title)}<div class="sub">${n.date ? fmt(n.date) : 'Open-ended'}</div>` : ''}</td>
       <td class="num">${esc(String(b.engineers).split(' ')[0])}</td></tr>`; }).join('')}</tbody></table></div>
 
@@ -171,19 +251,28 @@ function betDetail(id) {
   ${pageHead(b.name, esc(b.thesis), `<div>${chip(b.status)}</div>`)}
   <div class="cols-2">
     <div class="panel"><div class="panel-b"><dl class="kv">
+      <dt>Type</dt><dd>${esc(betLabel(D.bets, b))}</dd>
       <dt>Owner</dt><dd>${who(b.owner)}${b.actingOwner ? ` <span class="sub">acting: ${esc(personName(D.org, b.actingOwner))}</span>` : ''}</dd>
-      <dt>Engineers</dt><dd>${esc(b.engineers)}</dd>
+      <dt>People</dt><dd>${esc(b.people)}</dd>
       <dt>ARR</dt><dd>${esc(b.arr)}</dd>
       <dt>Last demo</dt><dd>${b.lastDemo ? fmt(b.lastDemo) : '<span class="faint">None logged</span>'}</dd>
       <dt>Status</dt><dd>${esc(b.statusNote)}</dd>
-      <dt>Change course if</dt><dd><b>${esc(b.killRule)}</b></dd>
+      <dt>${esc(b.howWeKnowLabel || 'How we know')}</dt><dd>${esc(b.howWeKnow)}</dd>
+      <dt>If it fails</dt><dd><b>${esc(b.killRule)}</b></dd>
     </dl></div></div>
     <div class="panel"><div class="panel-b"><dl class="kv">
-      <dt>Customer gets</dt><dd>${esc(b.customerGets)}</dd>
+      <dt>Why</dt><dd>${esc(b.why)}</dd>
+      ${b.shopperGets ? `<dt>Shopper gets</dt><dd>${esc(b.shopperGets)}</dd>` : b.customerGets ? `<dt>Customer gets</dt><dd>${esc(b.customerGets)}</dd>` : ''}
+      ${b.brandGets ? `<dt>Brand gets</dt><dd>${esc(b.brandGets)}</dd>` : ''}
       <dt>Siena gets</dt><dd>${esc(b.sienaGets)}</dd>
       <dt>For whom</dt><dd>${esc(b.forWhom)}</dd>
+      ${b.passedOn ? `<dt>What we passed on</dt><dd>${esc(b.passedOn)}</dd>` : ''}
       <dt>Why others can't copy it</dt><dd>${esc(b.moat)}</dd>
     </dl></div></div>
+  </div>
+  <div class="edge" style="margin-top:14px">
+    <div class="edge-common"><span class="lbl">Everyone has this</span><p>${esc(b.edge.common)}</p></div>
+    <div class="edge-only c-${b.color}-line"><span class="lbl">Only Siena</span><p>${esc(b.edge.only)}</p></div>
   </div>
   ${flags.length ? `<h2 class="sec">Flags</h2><div class="panel"><div class="panel-b">${flags.map((f) => `<div class="item"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div>${esc(f.text)}</div></div>`).join('')}</div></div>` : ''}
   <h2 class="sec">Metrics</h2>${metricTable(ms)}
@@ -224,7 +313,7 @@ function metricTable(ms) {
       <td class="title-cell">${scopeTag(m.scope)} ${esc(m.name)}${m.kill ? ' <span class="chip plain">main</span>' : ''}
         <details class="row-more"><summary>Definition and action</summary><div>${esc(m.definition)}<br><b>When it moves:</b> ${esc(m.whenMoves)}<br><span class="sub">Source: ${esc(m.source)}</span></div></details></td>
       <td style="max-width:260px">${esc(m.target)}</td>
-      <td style="max-width:220px">${m.current ? esc(m.current) : '<span class="faint">None yet</span>'}${m.currentNote ? `<div class="sub">${esc(m.currentNote)}</div>` : ''}</td>
+      <td style="max-width:220px">${m.current ? esc(m.current) : '<span class="faint">No data yet</span>'}${m.currentNote ? `<div class="sub">${esc(m.currentNote)}</div>` : ''}</td>
       <td>${chip(m.status)}</td><td>${who(m.actor)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 

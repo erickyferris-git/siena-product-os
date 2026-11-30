@@ -1,14 +1,15 @@
 // Enforces the operating rules on data/. Runs in CI on every pull request.
 // node scripts/check.mjs
 import { readFileSync } from 'node:fs';
-import { FILES, computeFlags } from '../lib.js';
+import { FILES, computeFlags, BET_TYPES, BET_STATUSES, isMeasured } from '../lib.js';
 
 const D = Object.fromEntries(FILES.map((f) => [f, JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)))]));
 const people = new Set(D.org.people.map((p) => p.id));
 const errors = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
 const need = (obj, keys, where) => keys.forEach((k) => (obj[k] == null || obj[k] === '') && err(where, `missing ${k}`));
-const isPerson = (id, where, field) => !people.has(id) && err(where, `${field} "${id}" is not in org.people`);
+const bet = (id) => D.bets.find((b) => b.id === id);
+const isPerson =(id, where, field) => !people.has(id) && err(where, `${field} "${id}" is not in org.people`);
 
 // Bets: one named owner, a kill metric that exists, a model watch entry.
 for (const b of D.bets) {
@@ -20,7 +21,36 @@ for (const b of D.bets) {
   if (!D.metrics.some((m) => m.id === b.killMetric)) err(w, `killMetric "${b.killMetric}" not in metrics`);
   if (!D.models.watch.some((m) => m.id === b.nextModel)) err(w, `nextModel "${b.nextModel}" not in models.watch`);
   if (!D.metrics.some((m) => m.scope === b.id) && !D.metrics.some((m) => m.id === b.killMetric)) err(w, 'no metrics');
+
+  // Card copy: every bet has a type and says why, who works on it, how we know and what happens if it fails.
+  if (!BET_TYPES.includes(b.type)) err(w, `type must be one of ${BET_TYPES.join(', ')}`);
+  need(b, ['why', 'sienaGets', 'people', 'howWeKnow', 'ifFails'], w);
+  if (b.shopperGets && b.customerGets) err(w, 'use shopperGets or customerGets, not both');
+  // What makes it more than table stakes: what everyone already has, and what only Siena has.
+  if (!b.edge?.common || !b.edge?.only) err(w, 'edge needs common (what everyone has) and only (what only Siena has)');
+
+  // Status: On track or At risk only with a measured main metric. Estimates don't count.
+  if (!BET_STATUSES.includes(b.status)) err(w, `status must be one of ${BET_STATUSES.join(', ')}`);
+  const main = D.metrics.find((m) => m.id === b.killMetric);
+  if (main && main.kill !== true) err(w, `main metric "${main.id}" must be marked kill: true`);
+  if (main && main.scope !== b.id) err(w, `main metric "${main.id}" is scoped to ${main.scope}, not this bet`);
+  const measured = isMeasured(main);
+  if (!measured && !['No data yet', 'Not started'].includes(b.status)) err(w, `status ${b.status} needs a measured main metric; use No data yet`);
+  if (measured && b.status === 'No data yet') err(w, 'main metric has a measured number, so status cannot be No data yet');
 }
+
+// One main metric per bet.
+for (const m of D.metrics.filter((x) => x.kill && D.bets.some((b) => b.id === x.scope)))
+  if (bet(m.scope).killMetric !== m.id) err(`metric ${m.id}`, `marked main but ${m.scope}'s main metric is ${bet(m.scope).killMetric}`);
+
+// Plain language on the page: no em dashes, GMV, ACV or moat in any shown text.
+const banned = [[/—/, 'em dash'], [/\bGMV\b/, 'GMV'], [/\bACV\b/, 'ACV'], [/\bmoats?\b/i, 'moat']];
+const walk = (v, where) => {
+  if (typeof v === 'string') banned.forEach(([re, label]) => re.test(v) && err(where, `uses ${label}: "${v.slice(0, 60)}"`));
+  else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${where}[${i}]`));
+  else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => walk(x, `${where}.${k}`));
+};
+FILES.forEach((f) => walk(D[f], f));
 
 // Metrics: definition, target, and one person who acts.
 const scopes = new Set(['company', ...D.bets.map((b) => b.id), ...D.org.lines.map((l) => l.id)]);

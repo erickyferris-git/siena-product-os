@@ -44,11 +44,19 @@ export function computeFlags(data, today = iso(Date.now())) {
   return flags;
 }
 
+// Bet types, in the order the overview shows them. Only 'Bet' is numbered (Bet 1, Bet 2).
+export const BET_TYPES = ['Bet', 'Protect', 'Makes it possible', 'Option'];
+export const BET_STATUSES = ['No data yet', 'Not started', 'On track', 'At risk', 'Off track'];
+export const betLabel = (bets, b) => (b.type === 'Bet' ? `Bet ${bets.filter((x) => x.type === 'Bet').indexOf(b) + 1}` : b.type);
+
+// A metric has a measured number only if it has a value, a baseline, and isn't an estimate.
+export const isMeasured = (m) => !!m && m.current != null && m.current !== '' && m.status !== 'No baseline' && !m.estimate;
+
 export function statusTone(s) {
   return {
     'On track': 'good', 'Shipped': 'good', 'Decided': 'good', 'Sell it': 'good', 'Invest': 'good',
     'At risk': 'warn', 'Below target': 'warn', 'Open': 'warn', 'Pilot only': 'accent', 'Exploring': 'accent', 'In progress': 'accent', 'Defend': 'accent', 'Gated': 'accent', 'Hold': 'warn', 'Fold in': 'warn',
     'Off track': 'bad', 'Blocked': 'bad', 'Not happening': 'bad', 'Stop': 'bad', 'Cut': 'bad',
-    "Don't sell yet": '', 'Not started': '', 'No baseline': '', 'Planned': '', 'Coming': 'accent'
+    "Don't sell yet": '', 'Not started': '', 'No data yet': '', 'No baseline': '', 'Planned': '', 'Coming': 'accent'
   }[s] ?? '';
 }
