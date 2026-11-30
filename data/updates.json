@@ -27,7 +27,7 @@
     "date": "2028-01-15",
     "type": "Coming",
     "line": "voice",
-    "title": "Voice agent, 2028 if Gate 2 passes",
+    "title": "Phone voice agent, 2028 if Gate 2 passes",
     "sell": "Don't sell yet",
     "forYou": "Say 2028, not a month. It depends on a September 2027 gate."
   },
@@ -94,5 +94,13 @@
     "title": "Support plus Shopping bundle",
     "sell": "Don't sell yet",
     "forYou": "Launch depends on Gate 1 in April. Don't promise June until then."
+  },
+  {
+    "date": "2027-09-30",
+    "type": "Coming",
+    "line": "shopping",
+    "title": "Talk to the Shopping Agent on your phone",
+    "sell": "Don't sell yet",
+    "forYou": "Say later in 2027 if asked. Pilots come first. It's the same agent and the same answers, spoken."
   }
 ]

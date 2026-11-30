@@ -74,7 +74,7 @@
     },
     {
       "id": "r-sup-resolution",
-      "bet": "support",
+      "line": "support",
       "title": "Per-resolution pricing for new deals",
       "kind": "open",
       "start": "Q2 2027",
@@ -141,7 +141,7 @@
     },
     {
       "id": "r-dep-21",
-      "bet": "deploy",
+      "line": "deploy",
       "title": "New customers live in three weeks",
       "kind": "dated",
       "start": "Q2 2027",
@@ -152,14 +152,26 @@
     },
     {
       "id": "r-voice-study",
-      "bet": "voice",
-      "title": "Call volume study",
+      "line": "voice",
+      "title": "Phone call volume study",
       "kind": "dated",
       "start": "Q2 2027",
       "end": "Q2 2027",
       "date": "2027-06-30",
       "status": "Planned",
       "owner": "pm-channels"
+    },
+    {
+      "id": "r-sa-voice",
+      "bet": "shopping",
+      "title": "Shoppers can talk to the Shopping Agent on their phone",
+      "kind": "dated",
+      "start": "Q3 2027",
+      "end": "Q3 2027",
+      "date": "2027-09-30",
+      "status": "Planned",
+      "statusNote": "Uses Siena's existing voice tech, no phone lines. Ask instead of searching and filtering on a small screen.",
+      "owner": "pm-shopping"
     },
     {
       "id": "r-sa-attach",
@@ -174,8 +186,8 @@
     },
     {
       "id": "r-voice",
-      "bet": "voice",
-      "title": "Voice agent, if Gate 2 passes",
+      "line": "voice",
+      "title": "Phone voice agent, if Gate 2 passes",
       "kind": "open",
       "start": "H1 2028",
       "end": "H2 2028",

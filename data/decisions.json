@@ -1,5 +1,22 @@
 [
   {
+    "id": "d-022",
+    "date": "2026-11-30",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "Voice starts in the Shopping Agent, not on the phone",
+    "decision": "Shoppers can talk to the Shopping Agent on their phone from Q3 2027. Voice is no longer its own bet. A phone agent still waits for the call study and Gate 2.",
+    "why": "People already talk to ChatGPT and Claude. On a phone, asking out loud beats searching and filtering. Apparel and health brands get few calls, and the answer is only better than a competitor's because it uses the customer record.",
+    "rejected": "Voice as its own bet, phone first.",
+    "revisit": "The call study finds 500 or more calls a month per brand, or voice starts under 5% of phone conversations.",
+    "tell": [
+      "sales",
+      "deployment"
+    ],
+    "forYou": "Voice shopping on the brand's site is on the 2027 roadmap; say later in 2027, not a month. Phone voice is 2028 at the earliest."
+  },
+  {
     "id": "d-021",
     "date": "2026-11-30",
     "status": "Decided",
@@ -56,9 +73,9 @@
     "id": "d-018",
     "date": "2026-11-22",
     "status": "Decided",
-    "bet": "voice",
+    "line": "voice",
     "owner": "head-product",
-    "title": "Voice waits for Gate 2",
+    "title": "Phone voice waits for Gate 2",
     "decision": "Voice gets discovery only (call volume study) until Gate 2 in September 2027. Two engineers from January 2028 if it passes.",
     "why": "Without the customer record, our voice agent would be the same as what Sierra and Decagon already sell. We build it once the record is proven.",
     "rejected": "Ship voice within 12 months (earlier draft).",
@@ -261,7 +278,7 @@
     "date": null,
     "due": "2027-03-01",
     "status": "Open",
-    "bet": "support",
+    "line": "support",
     "owner": "pm-support",
     "title": "Offer per-resolution pricing for support",
     "decision": null,

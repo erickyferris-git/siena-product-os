@@ -86,7 +86,7 @@ const qs = new Set(D.roadmap.quarters);
 for (const i of D.roadmap.items) {
   const w = `roadmap ${i.id}`;
   isPerson(i.owner, w, 'owner');
-  if (!D.bets.some((b) => b.id === i.bet)) err(w, `bet "${i.bet}" unknown`);
+  if (i.line ? ![...D.org.lines, ...D.org.areas].some((l) => l.id === i.line) : !D.bets.some((b) => b.id === i.bet)) err(w, `bet or line "${i.bet ?? i.line}" unknown`);
   if (i.kind === 'dated' && !i.date) err(w, 'dated item needs a date');
   if (!qs.has(i.start) || !qs.has(i.end)) err(w, 'start and end must be roadmap quarters');
   if (i.gate && !D.roadmap.gates.some((g) => g.id === i.gate)) err(w, `gate "${i.gate}" unknown`);
