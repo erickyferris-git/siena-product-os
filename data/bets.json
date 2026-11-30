@@ -72,12 +72,12 @@
     "thesis": "Makes each answer right for this shopper: what they bought, sent back and said, in one history.",
     "why": "A competitor can copy our chat in a month. They can't copy a brand's history, and it grows with every conversation.",
     "shopperGets": "No repeating themselves. Support, shopping and DMs all know them.",
-    "brandGets": "One view of each customer across support, social and sales.",
+    "brandGets": "One view of each customer across support, social and sales, and which social campaign led to each order.",
     "sienaGets": "Brands stay, because leaving means losing the history.",
     "passedOn": "Sharing shopper data between brands. Contracts and Meta's rules don't allow it.",
     "edge": {
       "common": "A customer profile with orders and email clicks. Shopify and Klaviyo both have one.",
-      "only": "What shoppers said in conversations: fit, gift dates, why they sent something back. Every Siena agent uses it."
+      "only": "What shoppers said in conversations: fit, gift dates, why they sent something back. A DM link follows the shopper from the campaign to checkout, so the order is credited to the right post."
     },
     "forWhom": "Every customer. Feeds: helpdesk tickets, Instagram DMs, Shopify orders, Klaviyo, then Loop returns, Recharge and Skio, Yotpo.",
     "killMetric": "siena-only-recognition",

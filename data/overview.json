@@ -5,7 +5,7 @@
   "author": "Ricky Ferris, Head of Product",
   "readTime": "3 min read",
   "argument": [
-    "Each bet takes on part of that problem. The Shopping Agent answers the question. The customer record makes the answer right for this shopper. Support keeps the cost flat, and faster setup lets us reach more brands."
+    "Each bet takes on part of that problem. The Shopping Agent answers the question. The customer record makes the answer right for this shopper and ties the sale back to the campaign that started it. Support keeps the cost flat, and faster setup lets us reach more brands."
   ],
   "framing": "We win when support, shopping and DMs are connected.",
   "pull": "",
@@ -182,8 +182,9 @@
       "Brands don't staff sales help online, and shoppers don't expect to call anyone before they buy.",
       "So shoppers answer their own questions. They buy three sizes to be safe, or they buy nothing.",
       "Returns cost the brand. In apparel, 20 to 40% of orders come back, about half for size or fit, at about $30 each.",
-      "Doubt costs sales. A shopper who isn't sure leaves."
+      "Doubt costs sales. A shopper who isn't sure leaves.",
+      "Brands can't tell which social posts sell. A shopper sees a post, sends a DM and buys days later, and the sale gets credited to search or email."
     ],
-    "goal": "Siena answers those questions for every shopper, affordably and at scale. More confidence, fewer returns and more sales for our customers, without raising what they spend on support."
+    "goal": "Siena answers those questions for every shopper and shows brands which social campaigns led to the sale, affordably and at scale. More confidence, fewer returns and more sales for our customers, without raising what they spend on support."
   }
 }
