@@ -64,8 +64,8 @@ for (const m of D.metrics) {
 // Every product line has an owner and at least one metric.
 for (const l of D.org.lines) {
   isPerson(l.owner, `line ${l.id}`, 'owner');
-  if (l.stance !== 'Stop' && !D.metrics.some((m) => m.scope === l.id) && !D.bets.some((b) => b.lines.includes(l.id)))
-    err(`line ${l.id}`, 'no metric and no bet covers it');
+  if (l.stance !== 'Stop' && !D.metrics.some((m) => m.scope === l.id))
+    err(`line ${l.id}`, 'needs a metric of its own (the brief asks for metrics per product line)');
 }
 
 // Decisions: one owner; decided ones have a date and a decision; open ones have a due date.

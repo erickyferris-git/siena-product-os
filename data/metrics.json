@@ -54,6 +54,17 @@
     "source": "Finance", "actor": "pm-shopping", "whenMoves": "Under 25% at Gate 2: sales and product review lost deals and change price or packaging.",
     "updated": "2026-11-30" },
 
+  { "id": "insight-usage", "name": "Insights used outside CX", "level": "line", "scope": "intelligence",
+    "definition": "Share of customers where someone outside the CX team opened an insight report in the month.",
+    "target": "Watch only. 30% would reopen Intelligence as its own line.", "current": null, "status": "No baseline",
+    "source": "Product analytics", "actor": "pm-record", "whenMoves": "Over 30%: bring a proposal to reopen Intelligence to the quarterly review.",
+    "updated": "2026-11-30" },
+  { "id": "dm-links-per-brand", "name": "DM links sent per brand", "level": "line", "scope": "social",
+    "definition": "Product links with a Siena token sent from DMs, per brand per month.",
+    "target": "500 per pilot brand per month", "current": null, "status": "No baseline",
+    "source": "Social Agent link log", "actor": "pm-channels", "whenMoves": "Low: Siena-only recognition can't reach 15%. Send links after a product question.",
+    "updated": "2026-11-30" },
+
   { "id": "call-volume", "name": "Calls per brand", "level": "line", "scope": "voice", "kill": true,
     "definition": "Median inbound calls per month at candidate brands, by category.",
     "target": "500 or more to build voice", "current": null, "status": "No baseline",
