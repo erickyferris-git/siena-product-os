@@ -125,6 +125,7 @@ footer { color: var(--muted); font-size: 12px; padding: 32px 0 48px; margin-top:
     <div class="prep">
       <div class="panel"><h3>Use a private window</h3><p>Act 1 has to start as a stranger. Open the store in a private (incognito) window, and keep using that window for every act.</p></div>
       <div class="panel"><h3>Store password</h3><p>The demo store is password protected. Enter it once on the first page; it's in Shopify admin under Online Store, Preferences. If a link lands on the password page, enter it and open the link again.</p></div>
+      <div class="panel"><h3>Steps on the store</h3><p>Links from this guide turn on a step panel at the bottom left of the store: pick any step from its dropdown, or step through with Back and Next. Moving to another act resets the store tab and opens where that act starts. Minimize it while you present; its × turns it off. To turn it on without this guide, add <code>?siena_demo=1</code> to any store address.</p></div>
       <div class="panel"><h3>Check it's live</h3><p><a href="https://siena.ferrisworks.dev/health" target="_blank" rel="noopener">siena.ferrisworks.dev/health</a> should say <code>"ok":true</code>. Don't deploy in the hour before a demo: each deploy gives about a minute of errors.</p></div>
       <div class="panel"><h3>Reset for testing</h3><p>Makes the store tab a stranger again: a new device, no saved size, no bubble snooze, no chat history, an empty cart. Then it opens where the act starts.</p>
         <div class="keyrow"><label for="reset-act" class="mono" style="color:var(--muted)">Act</label><select id="reset-act">
@@ -265,16 +266,18 @@ footer { color: var(--muted); font-size: 12px; padding: 32px 0 48px; margin-top:
   document.getElementById('reset').addEventListener('click', function () { done = {}; set('siena_demo_done', null); paint(); window.scrollTo(0, 0); });
   paint();
 
+  // Store and DM links turn on the step panel there (siena_shopper widget/siena-demo.js; ?siena_demo=0 turns it off).
+  function demoMode(href) { return href + (href.indexOf('?') < 0 ? '?' : '&') + 'siena_demo=1'; }
   // Store links share one named tab so this guide stays where it is. "New tab" links open a fresh one on purpose
   // (the opener shows once per tab).
-  document.querySelectorAll('a.store').forEach(function (a) { a.target = 'siena-store'; a.rel = 'noopener'; });
+  document.querySelectorAll('a.store').forEach(function (a) { a.target = 'siena-store'; a.rel = 'noopener'; a.href = demoMode(a.href); });
   document.querySelectorAll('a.newtab').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
 
   // Reset for testing: the widget clears Siena's storage and the cart on ?siena_reset=1 (siena_shopper widget/siena-chat.js).
   var act = document.getElementById('reset-act'), go = document.getElementById('reset-go');
   act.value = get('siena_demo_reset_act') || act.value;
   if (act.selectedIndex < 0) act.selectedIndex = 0;
-  function resetLink() { go.href = 'https://sienashopping.myshopify.com' + act.value; }
+  function resetLink() { go.href = demoMode('https://sienashopping.myshopify.com' + act.value); }
   act.addEventListener('change', function () { set('siena_demo_reset_act', act.value); resetLink(); });
   resetLink();
 
