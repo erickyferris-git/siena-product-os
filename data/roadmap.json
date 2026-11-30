@@ -32,7 +32,7 @@
         "25 or more brands paying for Shopping",
         "Fit returns down 25% at pilot brands",
         "Median go-live 28 days or less",
-        "Median call volume 500 a month or more at subscription brands"
+        "Median call volume 500 a month or more at candidate brands"
       ],
       "pass": "Two engineers to voice from January 2028. Plan FY28 hires for voice and the record.",
       "fail": "No voice build. The two engineers stay on Shopping and deployment, and FY28 is replanned around attach."
@@ -104,6 +104,17 @@
       "end": "Q3 2027",
       "gate": "gate-1",
       "status": "Exploring",
+      "owner": "pm-shopping"
+    },
+    {
+      "id": "r-sa-health",
+      "bet": "shopping",
+      "title": "Shopping Agent for health and nutrition brands",
+      "kind": "open",
+      "start": "Q3 2027",
+      "end": "Q3 2027",
+      "gate": "gate-1",
+      "status": "Not started",
       "owner": "pm-shopping"
     },
     {
