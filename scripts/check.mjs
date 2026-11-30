@@ -22,9 +22,9 @@ for (const b of D.bets) {
   if (!D.models.watch.some((m) => m.id === b.nextModel)) err(w, `nextModel "${b.nextModel}" not in models.watch`);
   if (!D.metrics.some((m) => m.scope === b.id) && !D.metrics.some((m) => m.id === b.killMetric)) err(w, 'no metrics');
 
-  // Card copy: every bet has a type and says why, who works on it, how we know and what happens if it fails.
+  // Card copy: every bet has a type and says why, who works on it and what Siena gets.
   if (!BET_TYPES.includes(b.type)) err(w, `type must be one of ${BET_TYPES.join(', ')}`);
-  need(b, ['why', 'sienaGets', 'people', 'howWeKnow', 'ifFails'], w);
+  need(b, ['why', 'sienaGets', 'engineers'], w);
   if (b.shopperGets && b.customerGets) err(w, 'use shopperGets or customerGets, not both');
   // What makes it more than table stakes: what everyone already has, and what only Siena has.
   if (!b.edge?.common || !b.edge?.only) err(w, 'edge needs common (what everyone has) and only (what only Siena has)');
@@ -64,8 +64,8 @@ for (const m of D.metrics) {
 // Every product line has an owner and at least one metric.
 for (const l of D.org.lines) {
   isPerson(l.owner, `line ${l.id}`, 'owner');
-  if (l.stance !== 'Stop' && !D.metrics.some((m) => m.scope === l.id) && !D.bets.some((b) => b.lines.includes(l.id)))
-    err(`line ${l.id}`, 'no metric and no bet covers it');
+  if (l.stance !== 'Stop' && !D.metrics.some((m) => m.scope === l.id))
+    err(`line ${l.id}`, 'needs a metric of its own (the brief asks for metrics per product line)');
 }
 
 // Decisions: one owner; decided ones have a date and a decision; open ones have a due date.

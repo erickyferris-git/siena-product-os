@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-11-22",
+  "asOf": "2026-11-30",
   "company": {
     "name": "Siena",
-    "arrNow": 8.0,
+    "arrNow": 8,
     "arrNowNote": "Estimate. Brief gives about 100 customers at about $75K a year each.",
     "targets": [
       {
@@ -79,11 +79,11 @@
       "stance": "Defend",
       "owner": "pm-support",
       "engineers": {
+        "2028": 4,
         "h1-2027": 5,
-        "h2-2027": 4,
-        "2028": 4
+        "h2-2027": 4
       },
-      "why": "Every customer is on it. It pays for everything else and it produces the tickets the record learns from. Shopify's free agent will take simple order-status tickets within 12 to 24 months, so we fund it to hold retention, not to grow headcount.",
+      "why": "Every customer is on it, it pays for everything else, and its tickets feed the record. Shopify's free agent will take simple tickets within 12 to 24 months, so we fund it to hold retention, not to grow.",
       "lessAttention": "No new channels on support alone. New ticket types only when they write useful facts to the record.",
       "changeMind": "Gross retention on support drops below 90%. Then it gets an engineer back from Shopping."
     },
@@ -93,11 +93,11 @@
       "stance": "Fold in",
       "owner": "pm-record",
       "engineers": {
+        "2028": 0,
         "h1-2027": 0,
-        "h2-2027": 0,
-        "2028": 0
+        "h2-2027": 0
       },
-      "why": "Insights are worth more as views on the customer record than as a separate product. QA scoring moves under the Support PM. No dedicated engineers.",
+      "why": "Insights are worth more as views on the customer record than as a separate product. QA scoring moves to the Support PM.",
       "lessAttention": "No standalone Intelligence roadmap, no separate Reviews or QA agent (both are marked coming soon on siena.cx today).",
       "changeMind": "10% or more of new deals cite Intelligence as a reason to buy, or 30% of customers use it weekly outside the CX team."
     },
@@ -107,9 +107,9 @@
       "stance": "Hold",
       "owner": "pm-channels",
       "engineers": {
+        "2028": 1,
         "h1-2027": 1,
-        "h2-2027": 1,
-        "2028": 1
+        "h2-2027": 1
       },
       "why": "DMs are an identity and sales source for the record. One engineer on DM fact capture and DM links. Publishing is frozen.",
       "lessAttention": "Publishing, scheduling and moderation features. Existing customers keep what they have.",
@@ -121,11 +121,11 @@
       "stance": "Invest",
       "owner": "pm-shopping",
       "engineers": {
+        "2028": 3,
         "h1-2027": 3,
-        "h2-2027": 4,
-        "2028": 3
+        "h2-2027": 4
       },
-      "why": "The bet. Priced on revenue the brand can see, sold on top of support, and built on data only Siena holds.",
+      "why": "The bet. Priced on sales the brand can see, sold on top of support, built on data only Siena holds.",
       "lessAttention": "Checkout inside chat or AI apps (Shopify does it free), payment in chat, first-time AI traffic.",
       "changeMind": "Gate 1 fails: Siena-only recognition under 5% in pilots. Then it ships as a basic add-on and we revisit the plan."
     },
@@ -135,9 +135,9 @@
       "stance": "Gated",
       "owner": "pm-channels",
       "engineers": {
+        "2028": 2,
         "h1-2027": 0,
-        "h2-2027": 0,
-        "2028": 2
+        "h2-2027": 0
       },
       "why": "Reads and writes the same record, so it raises contract size. Sierra, Decagon and Ada already sell voice, so we only build it once the record is proven.",
       "lessAttention": "No contact center product. No voice before Gate 2.",
@@ -149,9 +149,9 @@
       "stance": "Stop",
       "owner": "pm-shopping",
       "engineers": {
+        "2028": 0,
         "h1-2027": 0,
-        "h2-2027": 0,
-        "2028": 0
+        "h2-2027": 0
       },
       "why": "Shopping is the revenue agent. Bets with no customers split thirteen engineers too thin. The Shopping PM closes them out and keeps anything reusable.",
       "lessAttention": "All of them.",
@@ -160,46 +160,46 @@
   ],
   "areas": [
     {
+      "2028": 4,
       "id": "support",
       "name": "Support agent",
       "h1-2027": 5,
-      "h2-2027": 4,
-      "2028": 4
+      "h2-2027": 4
     },
     {
+      "2028": 3,
       "id": "shopping",
       "name": "Shopping Agent",
       "h1-2027": 3,
-      "h2-2027": 4,
-      "2028": 3
+      "h2-2027": 4
     },
     {
+      "2028": 3,
       "id": "record",
       "name": "Customer record and identity",
       "h1-2027": 3,
-      "h2-2027": 3,
-      "2028": 3
+      "h2-2027": 3
     },
     {
+      "2028": 1,
       "id": "social",
       "name": "Social Agent (DM capture)",
       "h1-2027": 1,
-      "h2-2027": 1,
-      "2028": 1
+      "h2-2027": 1
     },
     {
+      "2028": 0,
       "id": "deploy",
       "name": "Deployment tooling",
       "h1-2027": 1,
-      "h2-2027": 1,
-      "2028": 0
+      "h2-2027": 1
     },
     {
+      "2028": 2,
       "id": "voice",
       "name": "Voice",
       "h1-2027": 0,
-      "h2-2027": 0,
-      "2028": 2
+      "h2-2027": 0
     }
   ],
   "areaNote": "Held at today's 13 engineers. A plan that grows ARR six times needs more; FY28 hires go to voice and the record first.",
@@ -208,14 +208,14 @@
       "period": "Today (Nov 2026)",
       "source": "Support and Social, about 100 customers",
       "added": null,
-      "running": 8.0,
+      "running": 8,
       "assumption": "Current ARR, estimated"
     },
     {
       "period": "FY27",
       "source": "Existing support base",
       "added": 0,
-      "running": 8.0,
+      "running": 8,
       "assumption": "92% gross retention on support. Ticket growth covers the loss, so support stays at about $8M."
     },
     {
@@ -235,14 +235,14 @@
     {
       "period": "FY28",
       "source": "Voice",
-      "added": 3.0,
+      "added": 3,
       "running": 27.8,
       "assumption": "75 of 210 customers at $40K, mostly subscription and health brands"
     },
     {
       "period": "FY28",
       "source": "Shopping grows with brand sales",
-      "added": 2.0,
+      "added": 2,
       "running": 29.8,
       "assumption": "Priced on orders the agent helped sell"
     },

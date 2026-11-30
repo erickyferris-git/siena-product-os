@@ -20,7 +20,7 @@
     "bet": "record",
     "text": "The shared customer record. Without it, our Shopping Agent is the free Shopify chat with a nicer look, and support is a price war. With it, we could rebuild shopping in a quarter. It doesn't work the other way: a shopping agent with no history can't create one."
   },
-  "questionsIntro": "The questions from the brief, and where each is answered. None skipped. We went deepest on the Shopping Agent and the customer record, and lightest on the voice agent, since it waits on Gate 2.",
+  "questionsIntro": "Every question in the brief, and where it's answered.",
   "questions": [
     {
       "topic": "Bets and allocation",
@@ -154,5 +154,6 @@
       "href": "#/bets/shopping",
       "where": "Shopping bet, Next brief"
     }
-  ]
+  ],
+  "disagree": "Where we differ from the brief: not one agent for support and sales. Klaviyo and Gorgias already offer that. We keep the agents separate and connect them through each shopper's history."
 }
