@@ -179,7 +179,7 @@
     "level": "bet",
     "scope": "shopping",
     "definition": "Share of Shopping Agent conversations on phones where the shopper speaks instead of typing, and their conversion compared with typed ones.",
-    "target": "10% of phone conversations by Dec 2027, converting at least as well as typed",
+    "target": "8% of phone conversations by Dec 2027, converting at least as well as typed",
     "current": null,
     "status": "No baseline",
     "source": "Shopping Agent conversation log",
