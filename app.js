@@ -16,6 +16,8 @@ const who = (id) => { const n = personName(D.org, id); return `<span class="who"
 const scopeLabel = (s) => (s === 'company' ? 'Company' : bet(s)?.short ?? line(s)?.name.split(' (')[0] ?? s);
 const scopeTag = (s) => (bet(s) ? betTag(s) : `<span class="tag c-${s === 'company' ? 'violet' : 'peach'}" style="opacity:.85">${esc(scopeLabel(s))}</span>`);
 const italic = (s) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
+// Roadmap timing at quarter level. Dated work shows its quarter; open-ended work shows the gate it waits on.
+const whenQ = (i) => (i.kind === 'dated' ? (i.start === i.end ? i.start : `${i.start} to ${i.end}`) : i.gate ? `After Gate ${i.gate.slice(-1)}` : 'Open-ended');
 const mainMetric = (b) => { const m = D.metrics.find((x) => x.id === b.killMetric); return m ? `${m.name}. Target ${m.target}` : ''; };
 
 const ROUTES = [
@@ -200,7 +202,7 @@ function roadmap(_, params) {
     <div class="card-top">${betTag(i.bet)}${chip(i.status)}</div>
     <div class="card-t">${esc(i.title)}</div>
     ${i.statusNote ? `<div class="card-note">${esc(i.statusNote)}</div>` : ''}
-    <div class="card-f">${who(i.owner)}<span class="when ${i.kind === 'open' ? 'open' : ''}">${i.kind === 'dated' ? fmt(i.date) : i.gate ? `Gate ${i.gate.slice(-1)}` : 'Open-ended'}</span></div>
+    <div class="card-f">${who(i.owner)}<span class="when ${i.kind === 'open' ? 'open' : ''}">${esc(whenQ(i))}</span></div>
   </div>`;
   return `${pageHead('Roadmap', esc(R.rule))}
     ${toolbar([['all', 'All bets'], ...D.bets.map((b) => [b.id, b.short])], f, '#/roadmap', 'bet')}
@@ -278,7 +280,7 @@ function betDetail(id) {
   <h2 class="sec">Metrics</h2>${metricTable(ms)}
   <h2 class="sec">Roadmap</h2>
   <div class="panel tbl"><table><thead><tr><th>Item</th><th>Horizon</th><th>When</th><th>Owner</th><th>Status</th></tr></thead><tbody>
-  ${items.map((i) => `<tr><td class="title-cell">${esc(i.title)}${i.statusNote ? `<div class="sub">${esc(i.statusNote)}</div>` : ''}</td><td>${esc(D.roadmap.horizons.find((h) => h.quarters.includes(i.start))?.label)}</td><td class="when">${i.kind === 'dated' ? fmt(i.date) : i.gate ? `Gate ${i.gate.slice(-1)}` : 'Open-ended'}</td><td>${who(i.owner)}</td><td>${chip(i.status)}</td></tr>`).join('')}
+  ${items.map((i) => `<tr><td class="title-cell">${esc(i.title)}${i.statusNote ? `<div class="sub">${esc(i.statusNote)}</div>` : ''}</td><td>${esc(D.roadmap.horizons.find((h) => h.quarters.includes(i.start))?.label)}</td><td class="when">${esc(whenQ(i))}</td><td>${who(i.owner)}</td><td>${chip(i.status)}</td></tr>`).join('')}
   </tbody></table></div>
   ${mw ? `<h2 class="sec">New AI models <span class="mono">risk: ${esc({High:'low',Medium:'medium',Low:'high'}[mw.confidence])}</span></h2>
   <div class="panel"><div class="panel-b"><dl class="kv">
