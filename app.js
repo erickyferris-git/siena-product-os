@@ -109,7 +109,10 @@ function overviewSlides() {
     ${kicker(3, 'Revenue')}
     <p class="slide-dek">${esc(O.moneyIntro)}</p>
     <div class="cols-2 ed-cols"><div><p><b>FY27</b></p><ul>${fy('FY27')}</ul></div><div><p><b>FY28</b></p><ul>${fy('FY28')}</ul></div></div>
-    <p class="risk">${esc(O.moneyRisk)}</p>` });
+    <p class="risk">${esc(O.moneyRisk)}</p>
+    ${O.pricing ? `<p><b>Pricing.</b> ${esc(O.pricingIntro)}</p>
+    <dl class="kv card-kv">${O.pricing.map((p) => `<dt>${esc(p.line)}</dt><dd>${esc(p.price)}</dd>`).join('')}</dl>
+    <p class="sub">${esc(O.pricingExample)}</p>` : ''}` });
 
   slides.push({ label: 'Not building', html: `
     ${kicker(4, 'Not building')}

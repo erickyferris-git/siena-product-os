@@ -14,12 +14,12 @@
       "shopping"
     ],
     "engineers": "3 now, 4 in H2 2027",
-    "arr": "+$2.5M FY27 from today's customers, plus about $55K of each new $130K deal. +$2.0M FY28.",
+    "arr": "+$2.5M FY27 from today's customers, plus about $44K of each new $110K deal, rising to about $60K by year two. +$2.0M FY28.",
     "thesis": "Helps shoppers buy using what they told support and said in DMs, not just what they bought.",
     "why": "Free agents from Shopify, Klaviyo and Meta know what a shopper bought. They don't know what the shopper told support or said in DMs. We do.",
     "shopperGets": "Fit and product advice based on what they bought and sent back before.",
     "brandGets": "More sales and fewer fit returns from the agent they already have.",
-    "sienaGets": "Average contract goes from $75K to $130K. It's the main reason new brands buy.",
+    "sienaGets": "New contracts go from $75K to $110K in 2027 and $130K in 2028. It's the main reason new brands buy.",
     "passedOn": "Checkout inside the chat. Shopify gives it away free.",
     "edge": {
       "common": "A store chat that knows the catalog and a signed-in shopper's orders. Shopify Inbox, Gorgias and Klaviyo all do this.",
@@ -68,7 +68,7 @@
       "social"
     ],
     "engineers": "3",
-    "arr": "No direct ARR. Raises win rate and contract size for every agent; lets FY28 deals carry three agents at $160K.",
+    "arr": "No direct ARR. Raises win rate and contract size for every agent, and is what the platform fee charges for.",
     "thesis": "Connects support, shopping and DMs into one history per shopper.",
     "why": "A competitor can copy our chat in a month. They can't copy a brand's history, and it grows with every conversation.",
     "shopperGets": "No repeating themselves. Support, shopping and DMs all know them.",
@@ -133,9 +133,9 @@
       "shopping"
     ],
     "engineers": "1 in 2027",
-    "arr": "Unblocks the plan. 110 new brands plus 50 shopping rollouts can't run at six weeks each.",
+    "arr": "Unblocks the plan. About 130 new brands plus 50 shopping rollouts can't run at six weeks each.",
     "thesis": "Get new customers live in three weeks instead of six.",
-    "why": "We plan about 9 new brands a month in 2027, plus shopping rollouts. At six weeks each, the team can't keep up.",
+    "why": "We plan about 11 new brands a month in 2027, plus shopping rollouts. At six weeks each, the team can't keep up.",
     "customerGets": "Live in three weeks, not six.",
     "sienaGets": "Revenue starts sooner, and deployment spends more time on results.",
     "passedOn": "Hiring now. Tools first, because they keep working as we grow.",

@@ -228,40 +228,40 @@
     {
       "period": "FY27",
       "source": "New brands",
-      "added": 14.3,
-      "running": 24.8,
-      "assumption": "110 brands at $130K: about $75K support plus $55K shopping"
+      "added": 14.52,
+      "running": 25.02,
+      "assumption": "132 brands at $110K: $36K platform, $30K support, $44K shopping"
     },
     {
       "period": "FY28",
       "source": "Voice",
       "added": 3,
-      "running": 27.8,
+      "running": 28.02,
       "assumption": "75 of 210 customers at $40K, mostly subscription and health brands"
     },
     {
       "period": "FY28",
       "source": "Shopping grows with brand sales",
       "added": 2,
-      "running": 29.8,
+      "running": 30.02,
       "assumption": "Priced on orders the agent helped sell"
     },
     {
       "period": "FY28",
       "source": "Other surfaces, minus churn",
       "added": 1.25,
-      "running": 31.05,
+      "running": 31.27,
       "assumption": "Subscriptions and social feeds"
     },
     {
       "period": "FY28",
       "source": "New brands",
       "added": 18.72,
-      "running": 49.8,
-      "assumption": "About 117 brands at $160K, three agents at signing"
+      "running": 49.99,
+      "assumption": "About 144 brands at $130K, as shopping reaches about $60K a brand"
     }
   ],
-  "planNote": "New brands bring 85% of FY27 growth and 75% of FY28. The weakest number is year-one price for a new brand: at $90K instead of $130K, FY27 needs about 160 new brands. Deployment, not sales, caps the plan: 110 go-lives a year at six weeks each is about 13 running at once.",
+  "planNote": "New brands bring 85% of FY27 growth and 75% of FY28. The weakest number is year-one price for a new brand: at $90K instead of $110K, FY27 needs about 160 new brands. Deployment, not sales, caps the plan: 132 go-lives a year at six weeks each is about 15 running at once.",
   "assumptions": [
     {
       "item": "ARR today",
@@ -300,7 +300,7 @@
     },
     {
       "item": "New brand year-one price",
-      "value": "$130K FY27, $160K FY28",
+      "value": "$110K FY27 ($36K platform, $30K support, $44K shopping), $130K FY28",
       "askFirst": false
     },
     {
