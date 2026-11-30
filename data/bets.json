@@ -1,7 +1,7 @@
 [
   {
     "id": "shopping",
-    "name": "Shopping Agent that uses customer history",
+    "name": "Shopping Agent that uses connected customer data",
     "type": "Bet",
     "owner": "pm-shopping",
     "actingOwner": "head-product",
@@ -15,7 +15,7 @@
     ],
     "engineers": "3 now, 4 in H2 2027",
     "arr": "+$2.5M FY27 from today's customers, about $55K of each new $130K deal, +$2.0M FY28 as brand sales grow",
-    "thesis": "Helps shoppers buy on the brand's store, using what they told support and said in DMs.",
+    "thesis": "Helps shoppers buy using their support tickets, DMs and orders joined together, not just what they bought.",
     "why": "Free shopping agents from Shopify, Klaviyo and Meta know what a shopper bought. They don't know what the shopper told support or said in DMs. We do.",
     "shopperGets": "Fit and product advice based on what they bought and sent back before.",
     "brandGets": "More sales from the agent they already have. Nothing new to install.",
