@@ -3,7 +3,7 @@
   "company": {
     "name": "Siena",
     "arrNow": 8.0,
-    "arrNowNote": "Estimate. Brief gives about 100 customers at about $75K ACV.",
+    "arrNowNote": "Estimate. Brief gives about 100 customers at about $75K a year each.",
     "targets": [
       {
         "label": "End FY27 (Dec 2027)",
@@ -216,7 +216,7 @@
       "source": "Existing support base",
       "added": 0,
       "running": 8.0,
-      "assumption": "100% retention on support: more tickets offset falling per-ticket prices"
+      "assumption": "92% gross retention on support. Ticket growth covers the loss, so support stays at about $8M."
     },
     {
       "period": "FY27",
@@ -274,8 +274,8 @@
       "askFirst": true
     },
     {
-      "item": "Support retention FY27",
-      "value": "100% (gross churn offset by ticket growth)",
+      "item": "Support gross retention FY27",
+      "value": "92%. Ticket growth covers the loss, so support stays at about $8M.",
       "askFirst": true
     },
     {
