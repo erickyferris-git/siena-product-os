@@ -57,6 +57,54 @@ const pageHead = (title, sub, right = '') => `<div class="page-head"><div><h1>${
 const toolbar = (opts, current, base, key) => `<div class="toolbar">${opts.map(([k, label]) => k === '|' ? '<span class="sep"></span>' : `<button data-href="${base}${k === 'all' ? '' : `?${key}=${k}`}" class="${k === current ? 'on' : ''}">${esc(label)}</button>`).join('')}</div>`;
 
 /* ---------- Overview: a slide deck, one point per slide ---------- */
+// Bet slide built from the short `slide` copy in bets.json: problem, a picture, edge, who gets what, metric bar.
+function betVisualSlide(b) {
+  const s = b.slide, c = b.color;
+  const visual = s.chat
+    ? `<div class="bs-chat">${s.chat.map(([who, t]) => `<p class="bub ${who === 'agent' ? `agent c-${c}-fill` : 'shopper'}">${esc(t)}</p>`).join('')}
+        ${s.chatNote ? `<span class="bs-note">${esc(s.chatNote)}</span>` : ''}</div>`
+    : s.hub
+      ? `<div class="bs-hub">
+          <div class="hub-col">${s.hub.in.map(([k, v]) => `<div class="hub-node"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+          <div class="hub-arrow" aria-hidden="true"></div>
+          <div class="hub-core c-${c}-fill"><b>${esc(s.headline)}</b></div>
+          <div class="hub-arrow" aria-hidden="true"></div>
+          <div class="hub-col">${s.hub.out.map(([k, v]) => `<div class="hub-node out"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+        </div>`
+      : '';
+  const m = D.metrics.find((x) => x.id === b.killMetric);
+  let bar = '';
+  if (m) {
+    const target = parseFloat(m.target);
+    const km = m.target.match(/Under ([\d.]+)%(.*?)(?:\s+is the kill line)?\./);
+    const kill = km ? parseFloat(km[1]) : null;
+    const max = target * 1.5, pct = (v) => `${(v / max) * 100}%`;
+    bar = `<div class="bs-metric">
+      <div class="bs-metric-h"><span class="lbl">Main metric</span><b>${esc(m.name)}</b></div>
+      <div class="bs-bar">
+        ${kill != null ? `<div class="kill-zone" style="width:${pct(kill)}"></div><span class="mark kill" style="left:${pct(kill)}">Kill line ${kill}%${esc(km[2])}</span>` : ''}
+        <span class="mark target c-${c}-line" style="left:${pct(target)}">Target ${esc(m.target.split('.')[0])}</span>
+      </div>
+      <p class="bs-fails"><b>If it fails:</b> ${esc(s.fails)}</p>
+    </div>`;
+  }
+  const g = s.gets;
+  return `
+    <div class="slide-kicker"><span class="tag c-${c}">${esc(betLabel(D.bets, b))}</span><span>${esc(personName(D.org, b.owner))}</span>${chip(b.status)}</div>
+    <h2 class="slide-h"><a href="#/bets/${b.id}">${esc(s.headline)}</a></h2>
+    <p class="slide-dek">${esc(s.dek)}</p>
+    <div class="bs-problem"><span class="lbl">Problem</span>${s.stat ? `<b class="bs-stat c-${c}-line">${esc(s.stat)}</b>` : ''}<p>${esc(s.problem)}</p></div>
+    <div class="bs-row">
+      <div class="bs-visual">${visual}</div>
+      <div class="edge">
+        <div class="edge-common"><span class="lbl">Everyone has this</span><p>${esc(s.common)}</p></div>
+        <div class="edge-only c-${c}-line"><span class="lbl">Only Siena</span><p>${esc(s.only)}</p></div>
+      </div>
+    </div>
+    <div class="bs-gets">${[['Shopper', g.shopper], ['Brand', g.brand], ['Siena', g.siena]].map(([k, v]) => `<div><span class="lbl">${k} gets</span><b>${esc(v)}</b></div>`).join('')}</div>
+    ${bar}`;
+}
+
 function overviewSlides() {
   const O = D.overview, org = D.org;
   const fy = (y) => org.plan.filter((p) => p.added && p.period === y).map((p) => `<li><b>+$${p.added.toFixed(1)}M</b> ${esc(p.source.toLowerCase())}</li>`).join('');
@@ -92,6 +140,7 @@ function overviewSlides() {
       <b>${esc(b.name)}</b><span>${esc(b.thesis)}</span></a></li>`).join('')}</ol>` });
 
   for (const b of D.bets) {
+    if (b.slide) { slides.push({ label: betLabel(D.bets, b), html: betVisualSlide(b) }); continue; }
     const gets = b.shopperGets ? ['Shopper gets', b.shopperGets] : ['Customer gets', b.customerGets];
     const fields = [
       ['Problem', b.why], gets, ['Brand gets', b.brandGets], ['Siena gets', b.sienaGets],

@@ -5,9 +5,9 @@
   "author": "Ricky Ferris, Head of Product",
   "readTime": "3 min read",
   "argument": [
-    "Each bet solves one problem for our customers or for Siena. Together they raise shopper confidence, cut returns and drive sales, without raising what brands spend on support."
+    "Each bet solves one problem. Together they raise shopper confidence, cut returns and grow sales, without raising support costs."
   ],
-  "framing": "We win when support, shopping and DMs are connected.",
+  "framing": "We win by connecting support, shopping and DMs.",
   "pull": "",
   "betsIntro": "One owner and one main metric per bet.",
   "moneyIntro": "Most growth comes from new brands buying support and shopping together.",
@@ -155,7 +155,7 @@
       "where": "Shopping bet, Next brief"
     }
   ],
-  "disagree": "Where we differ from the brief: not one agent for support and sales. Klaviyo and Gorgias already offer that. We keep the agents separate and connect them through each shopper's history.",
+  "disagree": "Unlike the brief, we don't build one agent for support and sales: Klaviyo and Gorgias already do. Separate agents share each shopper's history.",
   "pricingIntro": "Charge for the record, charge support per resolution and per review, and charge shopping on sales the brand can see.",
   "pricing": [
     {

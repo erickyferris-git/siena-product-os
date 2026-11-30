@@ -51,6 +51,31 @@
       "limits": "A note needs at least 3 sources. Nothing shows until the brand approves it. No one shopper's history in a pooled note. Starts from support tickets and the brand's review export until the record's review and returns feeds are live.",
       "review": "Live demo on a pilot store in the weekly 1:1, fit returns number first. Eval and privacy checks must hold.",
       "first": "2 weeks after pilot brands are picked."
+    },
+    "slide": {
+      "headline": "Shopping Agent",
+      "dek": "Answers shoppers' questions before they buy, so they pick the right size first time.",
+      "stat": "20–40%",
+      "problem": "of apparel orders come back, about half for size or fit. Shoppers have no one to ask.",
+      "chat": [
+        [
+          "shopper",
+          "I'm usually a medium. Will this fit?"
+        ],
+        [
+          "agent",
+          "Shoppers who sent it back say it runs small. Most mediums kept a large."
+        ]
+      ],
+      "chatNote": "Example. The fit note comes from returns and reviews.",
+      "common": "Catalog and a signed-in shopper's orders. Shopify Inbox, Gorgias and Klaviyo all do this.",
+      "only": "What shoppers said about each product in returns, reviews, tickets and DMs. Works signed in or not.",
+      "gets": {
+        "shopper": "The right size, first time",
+        "brand": "More sales, fewer returns",
+        "siena": "New deals go from $75K to $110K"
+      },
+      "fails": "Sell shopping as a cheaper add-on. Plan new brands at $90K."
     }
   },
   {
@@ -92,6 +117,45 @@
       "limits": "Tokens only in DMs. No order data before verification. No new consent prompts.",
       "review": "Live demo on a pilot store in the weekly 1:1, recognition number first. Eval and privacy checks must hold.",
       "first": "2 weeks after pilot brands are picked."
+    },
+    "slide": {
+      "headline": "Shared record",
+      "dek": "One history for every shopper and every product, across social, shopping and support.",
+      "problem": "Every tool forgets the shopper. Product feedback is split across tickets, reviews, DMs and ad dashboards.",
+      "hub": {
+        "in": [
+          [
+            "Social",
+            "what's promoted"
+          ],
+          [
+            "Shopping",
+            "what sells"
+          ],
+          [
+            "Support, reviews, returns",
+            "where it fails"
+          ]
+        ],
+        "out": [
+          [
+            "Agents",
+            "answer right"
+          ],
+          [
+            "Brands",
+            "see which products work"
+          ]
+        ]
+      },
+      "common": "Shopify and Klaviyo profiles, review summaries. Each sees one source.",
+      "only": "Promotion, sales and returns for the same product, plus what each shopper said. DM links credit orders to the right post.",
+      "gets": {
+        "shopper": "Never repeats themselves",
+        "brand": "Sees which products work, and why",
+        "siena": "Brands stay: leaving loses the history"
+      },
+      "fails": "Stop adding data sources. Compete on results and price."
     }
   }
 ]
