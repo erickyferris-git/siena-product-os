@@ -73,14 +73,14 @@
       "owner": "pm-record"
     },
     {
-      "id": "r-sup-baseline",
+      "id": "r-sup-resolution",
       "bet": "support",
-      "title": "Support retention and resolution baselines",
-      "kind": "dated",
-      "start": "Q4 2026",
-      "end": "Q4 2026",
-      "date": "2026-12-18",
-      "status": "In progress",
+      "title": "Per-resolution pricing for new deals",
+      "kind": "open",
+      "start": "Q2 2027",
+      "end": "Q2 2027",
+      "gate": "gate-1",
+      "status": "Exploring",
       "owner": "pm-support"
     },
     {
