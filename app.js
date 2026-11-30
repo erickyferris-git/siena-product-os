@@ -16,6 +16,7 @@ const who = (id) => { const n = personName(D.org, id); return `<span class="who"
 const scopeLabel = (s) => (s === 'company' ? 'Company' : bet(s)?.short ?? line(s)?.name.split(' (')[0] ?? s);
 const scopeTag = (s) => (bet(s) ? betTag(s) : `<span class="tag c-${s === 'company' ? 'violet' : 'peach'}" style="opacity:.85">${esc(scopeLabel(s))}</span>`);
 const italic = (s) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
+const mainMetric = (b) => { const m = D.metrics.find((x) => x.id === b.killMetric); return m ? `${m.name}. Target ${m.target}` : ''; };
 
 const ROUTES = [
   ['', 'Overview', overview],
@@ -73,6 +74,7 @@ function overviewSlides() {
     ${kicker(1, 'The bets')}
     <p class="slide-dek">${esc(O.argument[0])}</p>
     <p class="pull">${esc(O.framing)}</p>
+    ${O.disagree ? `<p class="risk">${esc(O.disagree)}</p>` : ''}
     <ol class="bet-index">${D.bets.map((b) => `<li><a href="#/?s=${betSlideAt(b)}">
       <span class="tag c-${b.color}">${esc(betLabel(D.bets, b))}</span>
       <b>${esc(b.name)}</b><span>${esc(b.thesis)}</span></a></li>`).join('')}</ol>` });
@@ -80,8 +82,8 @@ function overviewSlides() {
   for (const b of D.bets) {
     const gets = b.shopperGets ? ['Shopper gets', b.shopperGets] : ['Customer gets', b.customerGets];
     const fields = [
-      ['Why', b.why], gets, ['Brand gets', b.brandGets], ['Siena gets', b.sienaGets], ['People', b.people],
-      [b.howWeKnowLabel || 'How we know', b.howWeKnow], ['If it fails', b.ifFails], ['What we passed on', b.passedOn]
+      ['Why', b.why], gets, ['Brand gets', b.brandGets], ['Siena gets', b.sienaGets],
+      ['Main metric', mainMetric(b)], ['If it fails', b.killRule]
     ].filter(([, v]) => v);
     slides.push({ label: betLabel(D.bets, b), html: `
       <div class="slide-kicker"><span class="tag c-${b.color}">${esc(betLabel(D.bets, b))}</span><span>${esc(personName(org, b.owner))}</span>${chip(b.status)}</div>
@@ -251,13 +253,12 @@ function betDetail(id) {
   ${pageHead(b.name, esc(b.thesis), `<div>${chip(b.status)}</div>`)}
   <div class="cols-2">
     <div class="panel"><div class="panel-b"><dl class="kv">
-      <dt>Type</dt><dd>${esc(betLabel(D.bets, b))}</dd>
       <dt>Owner</dt><dd>${who(b.owner)}${b.actingOwner ? ` <span class="sub">acting: ${esc(personName(D.org, b.actingOwner))}</span>` : ''}</dd>
-      <dt>People</dt><dd>${esc(b.people)}</dd>
+      <dt>Engineers</dt><dd>${esc(b.engineers)}</dd>
       <dt>ARR</dt><dd>${esc(b.arr)}</dd>
       <dt>Last demo</dt><dd>${b.lastDemo ? fmt(b.lastDemo) : '<span class="faint">None logged</span>'}</dd>
       <dt>Status</dt><dd>${esc(b.statusNote)}</dd>
-      <dt>${esc(b.howWeKnowLabel || 'How we know')}</dt><dd>${esc(b.howWeKnow)}</dd>
+      <dt>Main metric</dt><dd>${esc(mainMetric(b))}</dd>
       <dt>If it fails</dt><dd><b>${esc(b.killRule)}</b></dd>
     </dl></div></div>
     <div class="panel"><div class="panel-b"><dl class="kv">
@@ -267,7 +268,6 @@ function betDetail(id) {
       <dt>Siena gets</dt><dd>${esc(b.sienaGets)}</dd>
       <dt>For whom</dt><dd>${esc(b.forWhom)}</dd>
       ${b.passedOn ? `<dt>What we passed on</dt><dd>${esc(b.passedOn)}</dd>` : ''}
-      <dt>Why others can't copy it</dt><dd>${esc(b.moat)}</dd>
     </dl></div></div>
   </div>
   <div class="edge" style="margin-top:14px">

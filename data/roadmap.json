@@ -17,8 +17,7 @@
       "owner": "head-product",
       "criteria": [
         "Siena-only recognition 15% or more across 3 pilots",
-        "Context used 40% or more (judged)",
-        "Add-to-cart lift 20% or more",
+        "Fit returns below the store's rate at 2 of 3 pilots",
         "Zero privacy failures"
       ],
       "pass": "Fund the support plus shopping bundle launch in June. Shopping goes to 4 engineers in H2.",
@@ -59,17 +58,6 @@
       "start": "Q1 2027",
       "end": "Q1 2027",
       "date": "2027-01-11",
-      "status": "Planned",
-      "owner": "pm-shopping"
-    },
-    {
-      "id": "r-sa-judge",
-      "bet": "shopping",
-      "title": "Judge-based context-used metric on live traffic",
-      "kind": "dated",
-      "start": "Q1 2027",
-      "end": "Q1 2027",
-      "date": "2027-01-31",
       "status": "Planned",
       "owner": "pm-shopping"
     },

@@ -15,7 +15,6 @@
         "dep-lead",
         "dir-eng"
       ],
-      "input": "",
       "decides": "Bet status for the week, and who acts on any metric that moved.",
       "writesBack": "Bet status, metric values."
     },
@@ -34,7 +33,6 @@
         "dir-eng",
         "Sales, CS and deployment (optional)"
       ],
-      "input": "",
       "decides": "Ship, hold or cut.",
       "writesBack": "Updates, last demo date."
     },
@@ -46,7 +44,6 @@
       "who": [
         "Everyone"
       ],
-      "input": "",
       "decides": "Nothing. It is a summary.",
       "writesBack": "Post in #product-updates."
     },
@@ -63,7 +60,6 @@
         "Each bet owner for their 10 minutes",
         "Head of sales"
       ],
-      "input": "",
       "decides": "Continue, change or stop each bet. Engineer moves.",
       "writesBack": "Decisions, bet status, allocation."
     },
@@ -79,7 +75,6 @@
         "Head of sales",
         "Head of CS"
       ],
-      "input": "",
       "decides": "Yes, no or later on each request.",
       "writesBack": "One decision per request."
     },
@@ -93,7 +88,6 @@
         "pm-support",
         "dir-eng"
       ],
-      "input": "",
       "decides": "Switch models or not.",
       "writesBack": "Release log."
     },
@@ -110,7 +104,6 @@
         "dep-lead",
         "Heads of sales, CS and growth"
       ],
-      "input": "",
       "decides": "Gate results, bets added or stopped, engineers per area.",
       "writesBack": "Roadmap, bets, allocation."
     },
@@ -123,7 +116,6 @@
         "head-product",
         "Each PM"
       ],
-      "input": "",
       "decides": "Next quarter scope for each PM.",
       "writesBack": "Owner changes."
     }
@@ -140,31 +132,24 @@
   },
   "signals": {
     "title": "Spotting problems early",
-    "intro": "Shown on this page from the data. Two flags in a month means a conversation that week.",
     "list": [
       {
-        "flag": "No demo in 14 days",
-        "why": ""
+        "flag": "No demo in 14 days"
       },
       {
-        "flag": "Metric not updated in 14 days",
-        "why": ""
+        "flag": "Metric not updated in 14 days"
       },
       {
-        "flag": "At risk two weeks running",
-        "why": ""
+        "flag": "At risk two weeks running"
       },
       {
-        "flag": "Open decision past due",
-        "why": ""
+        "flag": "Open decision past due"
       },
       {
-        "flag": "Bet has no baseline 30 days after start",
-        "why": ""
+        "flag": "Bet has no baseline 30 days after start"
       },
       {
-        "flag": "Eval score dropped 0.2 or more",
-        "why": ""
+        "flag": "Eval score dropped 0.2 or more"
       }
     ],
     "action": "First flag: 1:1. Second: a short plan at the numbers review. Third: cut scope or change owner."

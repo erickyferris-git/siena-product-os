@@ -14,24 +14,20 @@
       "shopping"
     ],
     "engineers": "3 now, 4 in H2 2027",
-    "arr": "+$2.5M FY27 from today's customers, about $55K of each new $130K deal, +$2.0M FY28 as brand sales grow",
-    "thesis": "Helps shoppers buy using their support tickets, DMs and orders joined together, not just what they bought.",
-    "why": "Free shopping agents from Shopify, Klaviyo and Meta know what a shopper bought. They don't know what the shopper told support or said in DMs. We do.",
+    "arr": "+$2.5M FY27 from today's customers, plus about $55K of each new $130K deal. +$2.0M FY28.",
+    "thesis": "Helps shoppers buy using what they told support and said in DMs, not just what they bought.",
+    "why": "Free agents from Shopify, Klaviyo and Meta know what a shopper bought. They don't know what the shopper told support or said in DMs. We do.",
     "shopperGets": "Fit and product advice based on what they bought and sent back before.",
-    "brandGets": "More sales from the agent they already have. Nothing new to install.",
-    "sienaGets": "Average contract goes from $75K to $130K. +$2.5M from current customers in 2027. It's also the main reason new brands buy.",
-    "people": "3 engineers in the first half of 2027, 4 in the second half.",
-    "howWeKnow": "Share of each brand's sales that go through the agent. Target 5%. First number from three fashion pilots in January.",
-    "ifFails": "Under 1% after six months: we sell shopping as a cheaper add-on and plan new brands at $90K.",
+    "brandGets": "More sales and fewer fit returns from the agent they already have.",
+    "sienaGets": "Average contract goes from $75K to $130K. It's the main reason new brands buy.",
     "passedOn": "Checkout inside the chat. Shopify gives it away free.",
     "edge": {
-      "common": "A store chat that knows the catalog and what a signed-in shopper bought. Shopify Inbox does this free. Gorgias and Klaviyo do it too.",
-      "only": "What the shopper told the brand, like \"the S ran small, I sent it back\", from support tickets in any helpdesk and from Instagram DMs. A DM link knows who they are without a sign-in."
+      "common": "A store chat that knows the catalog and a signed-in shopper's orders. Shopify Inbox, Gorgias and Klaviyo all do this.",
+      "only": "What the shopper told the brand, like \"the S ran small, I sent it back\", from any helpdesk and Instagram DMs. A DM link knows who they are without a sign-in."
     },
-    "forWhom": "Shopify DTC apparel brands with sizing questions, steady DM volume and a support history in Siena. Not first-time AI referrals, not single-SKU catalogs.",
-    "moat": "Shopify and Klaviyo know what a shopper bought. They don't have the shopper's support tickets or DMs. Others can copy the chat; they can't copy a brand's history.",
+    "forWhom": "Shopify apparel brands with sizing questions, DM volume and support history in Siena. Not first-time AI traffic or single-product stores.",
     "killMetric": "share-of-sales",
-    "killRule": "Under 1% after six months. Then sell shopping as a cheaper add-on and plan new brands at $90K.",
+    "killRule": "Under 1% of sales after six months: sell shopping as a cheaper add-on and plan new brands at $90K.",
     "nextModel": "model-shopping",
     "build": {
       "label": "Live agent on sienashopping.myshopify.com",
@@ -46,21 +42,21 @@
     "color": "coral",
     "short": "Shopping",
     "install": {
-      "how": "The merchant turns on the Siena app embed in the theme editor. No code in the theme. The embed is an 807-byte loader; the chat itself is served from our server, so we can ship fixes without a theme change. Shopify's app proxy signs every request, so a signed-in shopper is known without a login of ours.",
+      "how": "The merchant turns on the Siena app embed in the theme editor. No theme code. The embed is a tiny loader and the chat is served from our server, so fixes ship without a theme change. Shopify signs every request, so a signed-in shopper is known with no extra login.",
       "breaks": [
-        "Another chat bubble in the same corner (Shopify Inbox, Gorgias, Klaviyo forms). We need a position setting and a check for known bubbles at install.",
-        "The cart count after Add to cart. We send cart:refresh, but many themes listen for their own event, so the drawer doesn't update until reload.",
-        "The early fit nudge. It watches the theme's size picker and size chart link, and theme markup varies. The 8-second timer is the fallback, so it fires later, never not at all.",
-        "Headless stores (Hydrogen and others) have no theme editor, so they need a script tag instead of the app embed."
+        "Another chat bubble in the same corner (Inbox, Gorgias, Klaviyo). Needs a position setting.",
+        "The cart count after Add to cart. Many themes ignore cart:refresh, so the drawer updates only on reload.",
+        "The early fit nudge watches the theme's size picker, which varies. An 8-second timer is the fallback.",
+        "Headless stores have no theme editor and need a script tag."
       ]
     },
     "nextBrief": {
       "title": "Raise Siena-only recognition from DM links and Klaviyo",
-      "why": "It's the number that decides this bet (15% or more at day 90, under 5% means we change course), and today the only live path is a DM link.",
-      "done": "On the 3 pilot brands, every product link the Social Agent sends in a DM carries a token, and the storefront reads Klaviyo's cookie with consent. Recognition is reported weekly on the bet page.",
-      "limits": "Tokens only in DMs, never public comments. No order data shown before verification. No new consent prompts beyond the ones already built.",
-      "review": "Demo in the weekly 1:1 on a pilot store, with the recognition number first. The eval and privacy checks must hold.",
-      "first": "First demo 2 weeks after pilot brands are picked."
+      "why": "It decides the record bet (15% at day 90, under 5% changes course). Today the only live path is a DM link.",
+      "done": "On the 3 pilot brands, every product link sent in a DM carries a token, and the store reads Klaviyo's cookie with consent. Recognition shows weekly on the bet page.",
+      "limits": "Tokens only in DMs. No order data before verification. No new consent prompts.",
+      "review": "Live demo on a pilot store in the weekly 1:1, recognition number first. Eval and privacy checks must hold.",
+      "first": "2 weeks after pilot brands are picked."
     }
   },
   {
@@ -78,24 +74,20 @@
       "social"
     ],
     "engineers": "3",
-    "arr": "No direct ARR. Raises win rate and contract size for every agent, and is what lets new deals carry three agents at $160K in FY28.",
+    "arr": "No direct ARR. Raises win rate and contract size for every agent; lets FY28 deals carry three agents at $160K.",
     "thesis": "Connects support, shopping and DMs into one history per shopper.",
-    "why": "A competitor can copy our chat in a month. They can't copy the history. It also grows with every conversation.",
-    "shopperGets": "They don't have to repeat themselves. Support, shopping and DMs all know them.",
+    "why": "A competitor can copy our chat in a month. They can't copy a brand's history, and it grows with every conversation.",
+    "shopperGets": "No repeating themselves. Support, shopping and DMs all know them.",
     "brandGets": "One view of each customer across support, social and sales.",
-    "sienaGets": "Brands don't leave, because leaving means losing the history. It's also what makes Bet 1 better than free tools.",
-    "people": "3 engineers all year.",
-    "howWeKnow": "Share of answers that use something only we know, on real shoppers. Target 15% at day 90. We also test whether the agent really added sales, after returns.",
-    "ifFails": "Under 5%: we stop adding data sources and compete on results and price.",
+    "sienaGets": "Brands stay, because leaving means losing the history.",
     "passedOn": "Sharing shopper data between brands. Contracts and Meta's rules don't allow it.",
     "edge": {
       "common": "A customer profile with orders and email clicks. Shopify and Klaviyo both have one.",
-      "only": "What shoppers said in conversations: their fit, gift dates, why they sent something back. Pulled from any helpdesk and from DMs, and every Siena agent uses it."
+      "only": "What shoppers said in conversations: fit, gift dates, why they sent something back. Every Siena agent uses it."
     },
-    "forWhom": "Every Siena customer. First feeds: helpdesk tickets, Instagram DMs, Shopify orders, Klaviyo identity, then Loop returns, Recharge and Skio, Yotpo reviews.",
-    "moat": "History is kept per brand, with a source, date and expiry for each fact. Sharing size conversions across brands would help further, if contracts allow it.",
+    "forWhom": "Every customer. Feeds: helpdesk tickets, Instagram DMs, Shopify orders, Klaviyo, then Loop returns, Recharge and Skio, Yotpo.",
     "killMetric": "siena-only-recognition",
-    "killRule": "Under 5%. Then stop adding new data sources and compete on results and price.",
+    "killRule": "Under 5% at day 90: stop adding data sources and compete on results and price.",
     "nextModel": "model-record",
     "milestones": [
       "DM fact capture (Q1 2027)",
@@ -121,23 +113,19 @@
       "intelligence"
     ],
     "engineers": "5 now, 4 from H2 2027",
-    "arr": "Holds $8M. The plan assumes 92% gross retention, with ticket growth keeping support at about $8M.",
+    "arr": "Holds about $8M, at 92% gross retention with ticket growth covering the loss.",
     "thesis": "Keep the support revenue we have while free tools push prices down.",
-    "why": "Support brings in about $8M a year. Free tools will push the price down.",
-    "customerGets": "More tickets solved without a person, and fewer bugs when a ticket passes to one.",
+    "why": "Support brings in about $8M a year, and free tools will push the price down.",
+    "customerGets": "More tickets solved without a person, and a clean handoff when one is needed.",
     "sienaGets": "Steady revenue that pays for the bets.",
-    "people": "5 engineers in the first half of 2027, 4 after.",
-    "howWeKnow": "Share of support revenue we keep each year. Target 92%. First number by December 18.",
-    "ifFails": "Under 90%: one engineer moves from Shopping to Support.",
     "passedOn": "Cutting our price to match free tools.",
     "edge": {
       "common": "AI that answers \"where's my order\" and handles returns. Shopify Inbox and the helpdesks do this free.",
-      "only": "Changing orders by each brand's rules, on any helpdesk. Every ticket also adds to the shopper's history. We don't compete on price for simple tickets."
+      "only": "Order changes by each brand's rules, on any helpdesk. Every ticket adds to the shopper's history."
     },
     "forWhom": "All customers. Mid-market brands with $50M to $500M online sales.",
-    "moat": "Works across helpdesks, tuned per brand, and can make order changes. Simple order-status tickets are the easiest for others to offer for free.",
     "killMetric": "support-grr",
-    "killRule": "Retention under 90%. Then move a Shopping engineer to support.",
+    "killRule": "Retention under 90%: move a Shopping engineer to support.",
     "nextModel": "model-support",
     "milestones": [
       "Baseline retention and automation in Product OS (Dec 2026)",
@@ -162,23 +150,19 @@
       "shopping"
     ],
     "engineers": "1 in 2027",
-    "arr": "Unblocks the plan. 110 new brands plus 50 shopping rollouts in FY27 can't run at six weeks each.",
+    "arr": "Unblocks the plan. 110 new brands plus 50 shopping rollouts can't run at six weeks each.",
     "thesis": "Get new customers live in three weeks instead of six.",
-    "why": "We plan 110 new brands in 2027, about 9 a month, plus turning on shopping for current customers. At six weeks each, the team can't keep up.",
+    "why": "We plan about 9 new brands a month in 2027, plus shopping rollouts. At six weeks each, the team can't keep up.",
     "customerGets": "Live in three weeks, not six.",
-    "sienaGets": "Revenue starts sooner, and the deployment team spends more time helping customers use the product.",
-    "people": "1 engineer.",
-    "howWeKnow": "Days from signed contract to live. About 42 today (estimate). Target 21 by June 2027.",
-    "ifFails": "Still over four weeks in September 2027: we hire more deployment staff and stop building tools.",
+    "sienaGets": "Revenue starts sooner, and deployment spends more time on results.",
     "passedOn": "Hiring now. Tools first, because they keep working as we grow.",
     "edge": {
       "common": "Fast setup. Yuma says three days, so speed alone doesn't win deals.",
-      "only": "Setup drafted from the brand's own store and support history, so the agent knows its customers on day one. This one is about keeping up, not standing out."
+      "only": "Setup drafted from the brand's own store and support history. This bet is about keeping up, not standing out."
     },
     "forWhom": "Every new brand and every shopping rollout.",
-    "moat": "Templates built from real deployments in each vertical. Yuma advertises three days, so speed is expected, not a differentiator.",
     "killMetric": "days-to-live",
-    "killRule": "Still over four weeks in September 2027. Then hire instead of building tools.",
+    "killRule": "Still over four weeks in September 2027: hire instead of building tools.",
     "nextModel": "model-deploy",
     "milestones": [
       "Baseline from last 20 go-lives (Dec 2026)",
@@ -203,22 +187,17 @@
       "voice"
     ],
     "engineers": "0 until 2028, then 2",
-    "arr": "+$3.0M FY28: 75 of 210 customers at $40K, mostly subscription and health brands",
-    "thesis": "A phone agent that knows who's calling. We build it only if brands get enough calls.",
-    "why": "It uses the same shopper history, so it can raise contract size in 2028.",
+    "arr": "+$3.0M FY28: 75 customers at $40K, mostly subscription and health brands.",
+    "thesis": "A phone agent that knows who's calling. Built only if brands get enough calls.",
+    "why": "It uses the same shopper history, so it can raise contract size in 2028. Sierra, Decagon and Ada already sell voice without it.",
     "sienaGets": "+$3.0M in 2028 if we build it.",
-    "people": "0 engineers in 2027, 2 in 2028.",
-    "howWeKnow": "A study of call volume by June 30, 2027. We build if brands get 500 or more calls a month.",
-    "howWeKnowLabel": "The test",
-    "ifFails": "Under 500: we partner with another company's voice agent.",
     "edge": {
       "common": "Phone agents. Sierra, Decagon and Ada all sell one.",
-      "only": "It knows the caller from their history: past tickets, DMs and sizes."
+      "only": "It knows the caller from their tickets, DMs and sizes."
     },
-    "forWhom": "Subscription and health brands, high order value brands, older shoppers who call. Fashion calls less.",
-    "moat": "Only the shared customer record. Voice agents on their own are widely available from Sierra, Decagon and Ada.",
+    "forWhom": "Subscription and health brands, high order values, older shoppers who call.",
     "killMetric": "call-volume",
-    "killRule": "Under 500 calls a month per brand. Then partner instead of build.",
+    "killRule": "Under 500 calls a month per brand: partner instead of build.",
     "nextModel": "model-voice",
     "milestones": [
       "Call volume study (Q2 2027)",
