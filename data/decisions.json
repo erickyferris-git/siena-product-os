@@ -221,20 +221,20 @@
   },
   {
     "id": "d-008",
-    "date": null,
-    "due": "2027-01-15",
-    "status": "Open",
+    "date": "2026-11-30",
+    "status": "Decided",
     "bet": "record",
     "owner": "pm-record",
     "title": "Add Instagram comment history to identity",
-    "decision": null,
-    "why": "Comments share the DM's Instagram ID, so it's cheap. It reverses the no-social-data call, so it needs its own decision.",
-    "options": [
-      "Add with the same rules as DMs",
-      "Wait for Gate 1"
+    "decision": "Yes, with the same rules as DMs. Only comments on the brand's own posts and ads, and never a token in a public reply. Pilot brands first.",
+    "why": "Comments use the same Instagram ID as DMs, so it costs almost nothing. It turns commenters into known shoppers and raises Siena-only recognition.",
+    "rejected": "Wait for Gate 1. It would leave recognition short during the pilots that decide the gate.",
+    "revisit": "If Meta changes what comment data brands can use.",
+    "tell": [
+      "sales",
+      "deployment"
     ],
-    "tell": [],
-    "forYou": null
+    "forYou": "A shopper who comments on a brand's post can be recognized when they DM or shop. Pilot brands need the Social Agent connected to their posts and ads."
   },
   {
     "id": "d-007",
