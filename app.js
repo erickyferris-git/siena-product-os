@@ -105,9 +105,28 @@ function betVisualSlide(b) {
     ${bar}`;
 }
 
+// ARR by year as stacked bars: carried over, today's customers buying more, new brands. Built from org.plan.
+function revenueBars(plan) {
+  const money = (v) => `$${Math.round(v * 10) / 10}M`;
+  const rows = [{ label: 'Today', total: plan[0].running, segs: [['base', plan[0].running]] }];
+  for (const y of [...new Set(plan.filter((p) => p.added != null).map((p) => p.period))]) {
+    const ps = plan.filter((p) => p.period === y);
+    const total = ps[ps.length - 1].running, prev = rows[rows.length - 1].total;
+    const isNew = (p) => /^new brands/i.test(p.source);
+    const newB = ps.filter(isNew).reduce((a, p) => a + p.added, 0);
+    rows.push({ label: y, total, segs: [['base', prev], ['more', total - prev - newB], ['new', newB]] });
+  }
+  const max = Math.max(...rows.map((r) => r.total));
+  return `<div class="rev-bars">
+    ${rows.map((r) => `<div class="rev-row"><span class="rev-y">${esc(r.label)}</span>
+      <div class="rev-track">${r.segs.map(([k, v]) => `<i class="seg ${k}" style="width:${(v / max) * 100}%">${k !== 'base' && v / max > 0.07 ? `+${money(v)}` : ''}</i>`).join('')}
+      <b class="rev-total">${money(r.total)}</b></div></div>`).join('')}
+    <div class="rev-legend"><span><i class="seg base"></i>Carried over</span><span><i class="seg more"></i>Today's customers buy more</span><span><i class="seg new"></i>New brands</span></div>
+  </div>`;
+}
+
 function overviewSlides() {
   const O = D.overview, org = D.org;
-  const fy = (y) => org.plan.filter((p) => p.added && p.period === y).map((p) => `<li><b>+$${p.added.toFixed(1)}M</b> ${esc(p.source.toLowerCase())}</li>`).join('');
   const kicker = (n, t) => `<div class="slide-kicker"><span class="n">${String(n).padStart(2, '0')}</span>${esc(t)}</div>`;
   const betSlideAt = (b) => D.bets.indexOf(b) + (O.problem ? 4 : 3);
   let n = 0; // section number on each slide's kicker
@@ -167,11 +186,23 @@ function overviewSlides() {
   slides.push({ label: 'Revenue', html: `
     ${kicker(++n, 'Revenue')}
     <p class="slide-dek">${esc(O.moneyIntro)}</p>
-    <div class="cols-2 ed-cols"><div><p><b>FY27</b></p><ul>${fy('FY27')}</ul></div><div><p><b>FY28</b></p><ul>${fy('FY28')}</ul></div></div>
-    <p class="risk">${esc(O.moneyRisk)}</p>
-    ${O.pricing ? `<p><b>Pricing.</b> ${esc(O.pricingIntro)}</p>
-    <dl class="kv card-kv">${O.pricing.map((p) => `<dt>${esc(p.line)}</dt><dd>${esc(p.price)}</dd>`).join('')}</dl>
-    <p class="sub">${esc(O.pricingExample)}</p>` : ''}` });
+    ${revenueBars(org.plan)}
+    <div class="rev-notes">
+      ${O.setup ? `<div class="setup-note">
+        <span class="lbl">Crucial to the plan</span>
+        <b>${esc(O.setup.title)}</b>
+        <div class="weeks">
+          <div><span>Today</span><i style="width:100%">${O.setup.fromWeeks} weeks</i></div>
+          <div><span>${esc(O.setup.by)}</span><i class="goal" style="width:${(O.setup.toWeeks / O.setup.fromWeeks) * 100}%">${O.setup.toWeeks} weeks</i></div>
+        </div>
+        <p>${esc(O.setup.text)} ${esc(O.setup.how)}</p>
+      </div>` : ''}
+      <div class="risk-note"><span class="lbl">Biggest risk</span><p>${esc(O.moneyRisk.replace(/^Biggest risk:\s*(.)/, (_, c) => c.toUpperCase()))}</p></div>
+    </div>
+    ${O.pricing ? `<details class="row-more rev-pricing"><summary>Pricing</summary>
+      <p>${esc(O.pricingIntro)}</p>
+      <dl class="kv card-kv">${O.pricing.map((p) => `<dt>${esc(p.line)}</dt><dd>${esc(p.price)}</dd>`).join('')}</dl>
+      <p class="sub">${esc(O.pricingExample)}</p></details>` : ''}` });
 
   slides.push({ label: 'Not building', html: `
     ${kicker(++n, 'Not building')}
