@@ -1,5 +1,21 @@
 [
   {
+    "id": "d-024",
+    "date": "2026-11-30",
+    "status": "Decided",
+    "bet": "shopping",
+    "owner": "head-product",
+    "title": "Shopping Agent serves first-time shoppers, AI referrals included",
+    "decision": "New shoppers get the agent from their first visit. We keep an anonymous ID in the browser's local storage and link it to their customer record on their first order, so what they asked before buying joins their record.",
+    "why": "Every shopper starts with no history. Linking at the first sale starts the record at the first chat instead of the first order. Replaces d-017.",
+    "rejected": "Leave first-time AI traffic to Shopify Inbox (d-017). That hands away the shoppers whose history we want.",
+    "revisit": "When shopper agents can bring a consented identity, link that instead of the browser ID.",
+    "tell": [
+      "sales"
+    ],
+    "forYou": "Don't turn brands away because most of their traffic is new. A new shopper's chats join their record when they first buy."
+  },
+  {
     "id": "d-023",
     "date": "2026-11-30",
     "status": "Decided",
@@ -102,22 +118,6 @@
       "sales"
     ],
     "forYou": "Voice is not on the 2027 price list. Say 2028 if asked, not a month."
-  },
-  {
-    "id": "d-017",
-    "date": "2026-11-21",
-    "status": "Decided",
-    "bet": "shopping",
-    "owner": "head-product",
-    "title": "Shopping Agent is not for first-time AI traffic",
-    "decision": "Build for returning shoppers, DM arrivals and anyone who names a size they wear in another brand. Not for first visits from AI apps.",
-    "why": "Our advantage is history the shopper already has with the brand.",
-    "rejected": "Compete with Shopify Inbox on anonymous traffic.",
-    "revisit": "When shopper agents can bring a consented identity to the brand.",
-    "tell": [
-      "sales"
-    ],
-    "forYou": "Sell to brands with DM and support volume. Brands with neither are better off with Inbox, and we should say so."
   },
   {
     "id": "d-016",

@@ -25,7 +25,7 @@
       "common": "A store chat that knows the catalog and a signed-in shopper's orders. Shopify Inbox, Gorgias and Klaviyo all do this.",
       "only": "Answers come from the record: checked product facts, plus what shoppers said about each product in returns, reviews, tickets and DMs. That works for every shopper, signed in or not. When we know the shopper, it adds their own history."
     },
-    "forWhom": "Consumer brands with many product variations, where the wrong pick means a return or a complaint. Apparel first (sizes and fits), then health and nutrition (flavors, pack sizes, ingredients). Both sell through chat and DMs more than the phone. Not single-product stores or first-time AI traffic.",
+    "forWhom": "Consumer brands with many product variations, where the wrong pick means a return or a complaint. Apparel first (sizes and fits), then health and nutrition (flavors, pack sizes, ingredients). Both sell through chat and DMs more than the phone. Not single-product stores.",
     "killMetric": "share-of-sales",
     "killRule": "Under 1% of sales after six months: sell shopping as a cheaper add-on and plan new brands at $90K.",
     "nextModel": "model-shopping",
