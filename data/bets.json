@@ -1,7 +1,7 @@
 [
   {
     "id": "shopping",
-    "name": "One agent for support and sales",
+    "name": "Shopping Agent that uses customer history",
     "type": "Bet",
     "owner": "pm-shopping",
     "actingOwner": "head-product",
@@ -15,7 +15,7 @@
     ],
     "engineers": "3 now, 4 in H2 2027",
     "arr": "+$2.5M FY27 from today's customers, about $55K of each new $130K deal, +$2.0M FY28 as brand sales grow",
-    "thesis": "Answers support questions and helps shoppers buy, using the same history.",
+    "thesis": "Helps shoppers buy on the brand's store, using what they told support and said in DMs.",
     "why": "Free shopping agents from Shopify, Klaviyo and Meta know what a shopper bought. They don't know what the shopper told support or said in DMs. We do.",
     "shopperGets": "Fit and product advice based on what they bought and sent back before.",
     "brandGets": "More sales from the agent they already have. Nothing new to install.",
@@ -79,7 +79,7 @@
     ],
     "engineers": "3",
     "arr": "No direct ARR. Raises win rate and contract size for every agent, and is what lets new deals carry three agents at $160K in FY28.",
-    "thesis": "One history per shopper that all our agents read and add to.",
+    "thesis": "Connects support, shopping and DMs into one history per shopper.",
     "why": "A competitor can copy our chat in a month. They can't copy the history. It also grows with every conversation.",
     "shopperGets": "They don't have to repeat themselves. Support, shopping and DMs all know them.",
     "brandGets": "One view of each customer across support, social and sales.",
