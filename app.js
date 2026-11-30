@@ -9,12 +9,15 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const chip = (s) => `<span class="chip ${statusTone(s)}">${esc(s)}</span>`;
 const fmt = (d, year = true) => (d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', year ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }) : '');
 const bet = (id) => D.bets.find((b) => b.id === id);
-const line = (id) => D.org.lines.find((l) => l.id === id);
+// A product line, or a work area that isn't a product line (deployment tooling).
+const line = (id) => D.org.lines.find((l) => l.id === id) ?? D.org.areas.find((a) => a.id === id);
 const betTag = (id) => { const b = bet(id); return b ? `<a class="tag c-${b.color}" href="#/bets/${b.id}">${esc(b.short)}</a>` : ''; };
 const initials = (name) => { const w = name.replace(/\(.*\)/, '').trim().split(/\s+/); return (/^(PM|lead|of|Engineering)$/.test(w[1] || '') || w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[1][0]).toUpperCase(); };
 const who = (id) => { const n = personName(D.org, id); return `<span class="who"><span class="avatar">${esc(initials(n))}</span>${esc(n)}</span>`; };
 const scopeLabel = (s) => (s === 'company' ? 'Company' : bet(s)?.short ?? line(s)?.name.split(' (')[0] ?? s);
 const scopeTag = (s) => (bet(s) ? betTag(s) : `<span class="tag c-${s === 'company' ? 'violet' : 'peach'}" style="opacity:.85">${esc(scopeLabel(s))}</span>`);
+// Roadmap items, decisions and model risks belong to a bet, or to a product line that isn't a bet (support).
+const itemTag = (o) => (o.bet ? betTag(o.bet) : o.line ? scopeTag(o.line) : '');
 const italic = (s) => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>');
 // Roadmap timing at quarter level. Dated work shows its quarter; open-ended work shows the gate it waits on.
 const whenQ = (i) => (i.kind === 'dated' ? (i.start === i.end ? i.start : `${i.start} to ${i.end}`) : i.gate ? `After Gate ${i.gate.slice(-1)}` : 'Open-ended');
@@ -91,7 +94,7 @@ function overviewSlides() {
   for (const b of D.bets) {
     const gets = b.shopperGets ? ['Shopper gets', b.shopperGets] : ['Customer gets', b.customerGets];
     const fields = [
-      ['Why', b.why], gets, ['Brand gets', b.brandGets], ['Siena gets', b.sienaGets],
+      ['Problem', b.why], gets, ['Brand gets', b.brandGets], ['Siena gets', b.sienaGets],
       ['Main metric', mainMetric(b)], ['If it fails', b.killRule]
     ].filter(([, v]) => v);
     slides.push({ label: betLabel(D.bets, b), html: `
@@ -128,7 +131,7 @@ function overviewSlides() {
   slides.push({ label: 'New AI models', html: `
     ${kicker(++n, 'New AI models')}
     <p class="slide-dek">${esc(O.modelsIntro)}</p>
-    <ul class="slide-list">${D.models.watch.map((w) => `<li><b>${esc(bet(w.bet).short)}:</b> ${esc(w.risk)}</li>`).join('')}</ul>` });
+    <ul class="slide-list">${D.models.watch.map((w) => `<li><b>${esc(scopeLabel(w.bet ?? w.line))}:</b> ${esc(w.risk)}</li>`).join('')}</ul>` });
 
   slides.push({ label: 'How we work', html: `
     ${kicker(++n, 'How we work')}
@@ -209,7 +212,7 @@ function roadmap(_, params) {
     </section>`;
   };
   const card = (i) => `<div class="card ${i.status === 'Shipped' ? 'done' : ''}">
-    <div class="card-top">${betTag(i.bet)}${chip(i.status)}</div>
+    <div class="card-top">${itemTag(i)}${chip(i.status)}</div>
     <div class="card-t">${esc(i.title)}</div>
     ${i.statusNote ? `<div class="card-note">${esc(i.statusNote)}</div>` : ''}
     <div class="card-f">${who(i.owner)}<span class="when ${i.kind === 'open' ? 'open' : ''}">${esc(whenQ(i))}</span></div>
@@ -274,7 +277,7 @@ function betDetail(id) {
       <dt>If it fails</dt><dd><b>${esc(b.killRule)}</b></dd>
     </dl></div></div>
     <div class="panel"><div class="panel-b"><dl class="kv">
-      <dt>Why</dt><dd>${esc(b.why)}</dd>
+      <dt>Problem</dt><dd>${esc(b.why)}</dd>
       ${b.shopperGets ? `<dt>Shopper gets</dt><dd>${esc(b.shopperGets)}</dd>` : b.customerGets ? `<dt>Customer gets</dt><dd>${esc(b.customerGets)}</dd>` : ''}
       ${b.brandGets ? `<dt>Brand gets</dt><dd>${esc(b.brandGets)}</dd>` : ''}
       <dt>Siena gets</dt><dd>${esc(b.sienaGets)}</dd>
@@ -349,7 +352,7 @@ function decisionTable(ds) {
           ${d.rejected ? `<b>Rejected:</b> ${esc(d.rejected)}<br>` : ''}${d.options ? `<b>Options:</b> ${d.options.map(esc).join(' · ')}<br>` : ''}
           ${d.revisit ? `<b>Revisit if:</b> ${esc(d.revisit)}<br>` : ''}${d.forYou ? `<b>For ${esc(d.tell.join(', '))}:</b> ${esc(d.forYou)}` : ''}
         </div></details></td>
-      <td>${d.bet ? betTag(d.bet) : '<span class="faint">All</span>'}</td>
+      <td>${d.bet || d.line ? itemTag(d) : '<span class="faint">All</span>'}</td>
       <td>${who(d.owner)}</td>
       <td class="when">${d.date ? fmt(d.date) : `<span style="color:${d.due < today ? 'var(--bad)' : 'inherit'}">Due ${fmt(d.due)}</span>`}</td>
       <td>${chip(d.status)}</td></tr>`).join('')}</tbody></table></div>`;

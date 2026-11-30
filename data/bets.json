@@ -16,7 +16,7 @@
     "engineers": "3 now, 4 in H2 2027",
     "arr": "+$2.5M FY27 from today's customers, plus about $44K of each new $110K deal, rising to about $60K by year two. +$2.0M FY28.",
     "thesis": "Answers shoppers' questions before they buy, so they pick the right size the first time instead of guessing.",
-    "why": "Brands don't staff sales help online, so shoppers guess, buy extra sizes or leave. Free agents know the catalog. We also know what this shopper returned and told the brand.",
+    "why": "Shoppers have no one to ask before they buy, so they guess, buy three sizes or buy nothing. In apparel, 20 to 40% of orders come back, about half for size or fit.",
     "shopperGets": "The right size, flavor or pack, based on product facts and what they bought and sent back before.",
     "brandGets": "Correct answers about every variant, more sales and fewer returns.",
     "sienaGets": "New contracts go from $75K to $110K in 2027 and $130K in 2028. It's the main reason new brands buy.",
@@ -70,7 +70,7 @@
     "engineers": "3",
     "arr": "The platform fee charges for it, and the data add-on (export, Klaviyo sync) adds +$3.0M in FY28. Raises win rate for every agent.",
     "thesis": "Makes each answer right for this shopper: what they bought, sent back and said, in one history.",
-    "why": "A competitor can copy our chat in a month. They can't copy a brand's history, and it grows with every conversation.",
+    "why": "Every tool forgets the shopper, and brands can't tell which social posts sell. A competitor can copy a chat in a month, but not a brand's history.",
     "shopperGets": "No repeating themselves. Support, shopping and DMs all know them.",
     "brandGets": "One view of each customer across support, social and sales, and which social campaign led to each order.",
     "sienaGets": "Brands stay, because leaving means losing the history.",
@@ -85,98 +85,5 @@
     "nextModel": "model-record",
     "color": "sky",
     "short": "Record"
-  },
-  {
-    "id": "support",
-    "name": "Keep support customers",
-    "type": "Protect",
-    "owner": "pm-support",
-    "kind": "Mixed",
-    "status": "No data yet",
-    "statusNote": "No retention or automation data yet in Product OS. Shows No data yet until the December 18 baseline is in.",
-    "statusHistory": [],
-    "lastDemo": null,
-    "lines": [
-      "support",
-      "intelligence"
-    ],
-    "engineers": "5 now, 4 from H2 2027",
-    "arr": "Holds about $8M, at 92% gross retention with ticket growth covering the loss.",
-    "thesis": "Keep the support revenue we have while free tools push prices down.",
-    "why": "Support brings in about $8M a year, and free tools will push the price down.",
-    "customerGets": "More tickets solved without a person, and a clean handoff when one is needed.",
-    "sienaGets": "Steady revenue that pays for the bets.",
-    "passedOn": "Cutting our price to match free tools.",
-    "edge": {
-      "common": "AI that answers \"where's my order\" and handles returns. Shopify Inbox and the helpdesks do this free.",
-      "only": "Order changes by each brand's rules, on any helpdesk. Every ticket adds to the shopper's history."
-    },
-    "forWhom": "All customers. Mid-market brands with $50M to $500M online sales.",
-    "killMetric": "support-grr",
-    "killRule": "Retention under 90%: move a Shopping engineer to support.",
-    "nextModel": "model-support",
-    "color": "butter",
-    "short": "Support"
-  },
-  {
-    "id": "deploy",
-    "name": "Deploy in three weeks",
-    "type": "Makes it possible",
-    "owner": "dep-lead",
-    "kind": "Dated",
-    "status": "No data yet",
-    "statusNote": "Templates not started. Needs a baseline of days to go live from the last 20 deployments.",
-    "statusHistory": [],
-    "lastDemo": null,
-    "lines": [
-      "support",
-      "shopping"
-    ],
-    "engineers": "1 in 2027",
-    "arr": "Unblocks the plan. About 130 new brands plus 50 shopping rollouts can't run at six weeks each.",
-    "thesis": "Get new customers live in three weeks instead of six.",
-    "why": "We plan about 11 new brands a month in 2027, plus shopping rollouts. At six weeks each, the team can't keep up.",
-    "customerGets": "Live in three weeks, not six.",
-    "sienaGets": "Revenue starts sooner, and deployment spends more time on results.",
-    "passedOn": "Hiring now. Tools first, because they keep working as we grow.",
-    "edge": {
-      "common": "Fast setup. Yuma says three days, so speed alone doesn't win deals.",
-      "only": "Setup drafted from the brand's own store and support history. This bet is about keeping up, not standing out."
-    },
-    "forWhom": "Every new brand and every shopping rollout.",
-    "killMetric": "days-to-live",
-    "killRule": "Still over four weeks in September 2027: hire instead of building tools.",
-    "nextModel": "model-deploy",
-    "color": "peach",
-    "short": "Deploy"
-  },
-  {
-    "id": "voice",
-    "name": "Voice agent",
-    "type": "Option",
-    "owner": "pm-channels",
-    "kind": "Gated",
-    "status": "Not started",
-    "statusNote": "Discovery only until Gate 2 (Sep 2027). First job: call volume per brand by category.",
-    "statusHistory": [],
-    "lastDemo": null,
-    "lines": [
-      "voice"
-    ],
-    "engineers": "0 until 2028, then 2",
-    "arr": "None in the plan. Built only if the call study finds 500 or more calls a month per brand.",
-    "thesis": "A phone agent that knows who's calling. Built only if brands get enough calls.",
-    "why": "It uses the same shopper history, so it can raise contract size in 2028. Sierra, Decagon and Ada already sell voice without it.",
-    "sienaGets": "Upside on top of the plan, if brands turn out to call.",
-    "edge": {
-      "common": "Phone agents. Sierra, Decagon and Ada all sell one.",
-      "only": "It knows the caller from their tickets, DMs and sizes."
-    },
-    "forWhom": "Brands that get many calls: high order values, older shoppers. Apparel and health brands mostly sell through chat and DMs, so we test before building.",
-    "killMetric": "call-volume",
-    "killRule": "Under 500 calls a month per brand: partner instead of build.",
-    "nextModel": "model-voice",
-    "color": "violet",
-    "short": "Voice"
   }
 ]

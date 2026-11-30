@@ -45,7 +45,7 @@ export function computeFlags(data, today = iso(Date.now())) {
 }
 
 // Bet types, in the order the overview shows them. Only 'Bet' is numbered (Bet 1, Bet 2).
-export const BET_TYPES = ['Bet', 'Protect', 'Makes it possible', 'Option'];
+export const BET_TYPES = ['Bet'];
 export const BET_STATUSES = ['No data yet', 'Not started', 'On track', 'At risk', 'Off track'];
 export const betLabel = (bets, b) => (b.type === 'Bet' ? `Bet ${bets.filter((x) => x.type === 'Bet').indexOf(b) + 1}` : b.type);
 

@@ -57,7 +57,7 @@
       "id": "pm-channels",
       "name": "Channels PM",
       "role": "Platform PM, Social and Voice",
-      "owns": "Social inbox, DM links, voice."
+      "owns": "Social inbox, DM links, phone voice."
     },
     {
       "id": "dep-lead",
@@ -139,8 +139,8 @@
         "h1-2027": 0,
         "h2-2027": 0
       },
-      "why": "Reads and writes the same record, so it raises contract size. Sierra, Decagon and Ada already sell voice, so we only build it once the record is proven.",
-      "lessAttention": "No contact center product. No voice before Gate 2.",
+      "why": "Voice starts inside the Shopping Agent in 2027: shoppers on their phone ask out loud instead of searching, using Siena's voice tech and the Shopping engineers. A phone agent waits for the call study, because apparel and health brands get few calls and Sierra, Decagon and Ada already sell one.",
+      "lessAttention": "No contact center product. No phone agent before Gate 2.",
       "changeMind": "Two or more upmarket deals in a quarter are lost because we have no voice. Then discovery turns into a build early."
     },
     {
@@ -197,7 +197,7 @@
     {
       "2028": 2,
       "id": "voice",
-      "name": "Voice",
+      "name": "Voice (phone)",
       "h1-2027": 0,
       "h2-2027": 0
     }
