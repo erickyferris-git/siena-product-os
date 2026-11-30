@@ -185,6 +185,18 @@
       "owner": "dep-lead"
     },
     {
+      "id": "r-rec-tiktok-shop",
+      "bet": "record",
+      "title": "Social commerce, starting with TikTok Shop: social to sales to support",
+      "kind": "open",
+      "start": "Q4 2027",
+      "end": "Q4 2027",
+      "gate": "gate-2",
+      "status": "Exploring",
+      "statusNote": "The post, the sale and the support question happen in one app, so all three feed the record.",
+      "owner": "pm-channels"
+    },
+    {
       "id": "r-voice",
       "line": "voice",
       "title": "Phone voice agent, if Gate 2 passes",
@@ -225,12 +237,12 @@
     },
     {
       "what": "Social publishing and scheduling",
-      "why": "Doesn't feed the record. Comments and post results are still collected.",
+      "why": "We want the data, not the workflow. Comments and post results are still collected.",
       "revisit": "At $50M"
     },
     {
-      "what": "Commerce platforms beyond Shopify and Fulfil",
-      "why": "Prove it on Shopify first.",
+      "what": "Commerce-only platforms beyond Shopify and Fulfil",
+      "why": "No social data to join. Social commerce platforms like TikTok Shop are in.",
       "revisit": "At $50M, or for an upmarket deal over $500K"
     },
     {
