@@ -18,7 +18,7 @@
   "assumedIntro": "Numbers to confirm first.",
   "keepOne": {
     "bet": "record",
-    "text": "The shared customer record. Without it, our Shopping Agent is the free Shopify chat with a nicer look, and support is a price war. With it, we could rebuild shopping in a quarter. It doesn't work the other way: a shopping agent with no history can't create one."
+    "text": "The shared record. Without it, our Shopping Agent is the free Shopify chat with a nicer look, and support is a price war. With it, we could rebuild shopping in a quarter. It doesn't work the other way: a shopping agent with no history can't create one."
   },
   "questionsIntro": "Every question in the brief, and where it's answered.",
   "questions": [
@@ -156,7 +156,7 @@
     }
   ],
   "disagree": "Where we differ from the brief: not one agent for support and sales. Klaviyo and Gorgias already offer that. We keep the agents separate and connect them through each shopper's history.",
-  "pricingIntro": "Charge for the record, charge support per resolution, and charge shopping on sales the brand can see.",
+  "pricingIntro": "Charge for the record, charge support per resolution and per review, and charge shopping on sales the brand can see.",
   "pricing": [
     {
       "line": "Platform and customer record",
@@ -165,6 +165,10 @@
     {
       "line": "Support agent",
       "price": "About $0.90 per resolved conversation"
+    },
+    {
+      "line": "Review replies (in support)",
+      "price": "$1.50 per review handled. Siena pulls the review and answers in public, so it costs more than a ticket."
     },
     {
       "line": "Shopping Agent",

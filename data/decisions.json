@@ -1,5 +1,23 @@
 [
   {
+    "id": "d-023",
+    "date": "2026-11-30",
+    "status": "Decided",
+    "bet": "record",
+    "owner": "head-product",
+    "title": "The record holds product history; Reviews and QA move into support",
+    "decision": "Social shows what the brand promotes, shopping shows what sells, support and reviews show where products fail. The record joins all three for each product. Siena pulls reviews and answers them in support at $1.50 per review. QA scoring is part of support. Comments on the brand's own posts and post results are collected; publishing is cut.",
+    "why": "No other tool sees promotion, sales and failure for the same product. One support product with reviews and QA is easier to sell than three agents, and it raises what each brand pays for support.",
+    "rejected": "Separate Reviews and QA agents. Dropping social data collection (Nov 17).",
+    "revisit": "10% of new deals ask for a Reviews or QA agent by name, or review replies cost more to run than $1.50 brings in.",
+    "tell": [
+      "sales",
+      "cs",
+      "deployment"
+    ],
+    "forYou": "Sell review replies as part of support at $1.50 per review. QA comes with support. Don't sell publishing or scheduling. Existing customers keep what they have."
+  },
+  {
     "id": "d-022",
     "date": "2026-11-30",
     "status": "Decided",

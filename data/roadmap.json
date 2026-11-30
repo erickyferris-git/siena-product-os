@@ -210,7 +210,7 @@
   "refused": [
     {
       "what": "Separate Reviews Agent and QA Agent",
-      "why": "Reviews feed the record; QA lives in support.",
+      "why": "Merged into support: review replies are a paid support skill, QA scoring is in support. One product to sell, and a bigger support bill.",
       "revisit": "If 10% of new deals ask for them by name"
     },
     {
@@ -230,7 +230,7 @@
     },
     {
       "what": "Social publishing and scheduling",
-      "why": "Doesn't feed the record.",
+      "why": "Doesn't feed the record. Comments and post results are still collected.",
       "revisit": "At $50M"
     },
     {

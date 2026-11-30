@@ -83,7 +83,7 @@
         "h1-2027": 5,
         "h2-2027": 4
       },
-      "why": "Every customer is on it, it pays for everything else, and its tickets feed the record. Shopify's free agent will take simple tickets within 12 to 24 months, so we fund it to hold retention, not to grow.",
+      "why": "Every customer is on it, it pays for everything else, and its tickets feed the record. Siena also pulls reviews from the review app: the agent answers them and writes fit and quality facts to the record. Reviews cost $1.50 each, more than a ticket, because Siena starts the work, not the customer. QA scoring is part of support. Shopify's free agent will take simple tickets within 12 to 24 months, so we fund it to hold retention, not to grow.",
       "lessAttention": "No new channels on support alone. New ticket types only when they write useful facts to the record.",
       "changeMind": "Gross retention on support drops below 90%. Then it gets an engineer back from Shopping."
     },
@@ -97,8 +97,8 @@
         "h1-2027": 0,
         "h2-2027": 0
       },
-      "why": "Insights are worth more as views on the customer record than as a separate product. QA scoring moves to the Support PM.",
-      "lessAttention": "No standalone Intelligence roadmap, no separate Reviews or QA agent (both are marked coming soon on siena.cx today).",
+      "why": "Insights are worth more as views on the record than as a separate product: for each product, what the brand promotes, what sells and where it fails. QA scoring moves to the Support PM.",
+      "lessAttention": "No standalone Intelligence roadmap. Reviews and QA are part of support, not separate agents (both are marked coming soon on siena.cx today).",
       "changeMind": "10% or more of new deals cite Intelligence as a reason to buy, or 30% of customers use it weekly outside the CX team."
     },
     {
@@ -111,8 +111,8 @@
         "h1-2027": 1,
         "h2-2027": 1
       },
-      "why": "DMs are an identity and sales source for the record, and DM links tie an order back to the campaign that started it. One engineer on DM facts and DM links. Publishing is frozen.",
-      "lessAttention": "Publishing, scheduling and moderation features. Existing customers keep what they have.",
+      "why": "DMs, comments on the brand's own posts and post results show what the brand is promoting, and DM links tie an order back to the post that started it. One engineer on DM facts, DM links and comment and post data. Publishing is cut.",
+      "lessAttention": "Publishing and scheduling are cut, and no new moderation features. Existing customers keep what they have.",
       "changeMind": "Social sells as a standalone deal at $40K or more in 5 or more new logos in a quarter."
     },
     {
@@ -227,41 +227,48 @@
     },
     {
       "period": "FY27",
+      "source": "Review replies in support",
+      "added": 0.95,
+      "running": 11.45,
+      "assumption": "40 of today's customers and half of new brands (106) turn it on, at 500 reviews a month and $1.50 each: about $9K a brand"
+    },
+    {
+      "period": "FY27",
       "source": "New brands",
       "added": 14.52,
-      "running": 25.02,
+      "running": 25.97,
       "assumption": "132 brands at $110K: $36K platform, $30K support, $44K shopping"
     },
     {
       "period": "FY28",
       "source": "Data add-on",
       "added": 3,
-      "running": 28.02,
+      "running": 28.97,
       "assumption": "60 brands at $50K: warehouse export and Klaviyo sync"
     },
     {
       "period": "FY28",
       "source": "Shopping grows with brand sales",
       "added": 2,
-      "running": 30.02,
+      "running": 30.97,
       "assumption": "Priced on orders the agent helped sell"
     },
     {
       "period": "FY28",
       "source": "Other surfaces, minus churn",
       "added": 1.25,
-      "running": 31.27,
+      "running": 32.22,
       "assumption": "Subscriptions and social feeds"
     },
     {
       "period": "FY28",
       "source": "New brands",
       "added": 18.72,
-      "running": 49.99,
+      "running": 50.94,
       "assumption": "About 144 brands at $130K, as shopping reaches about $60K a brand"
     }
   ],
-  "planNote": "New brands bring 85% of FY27 growth and 75% of FY28. The weakest number is year-one price for a new brand: at $90K instead of $110K, FY27 needs about 160 new brands. Deployment, not sales, caps the plan: 132 go-lives a year at six weeks each is about 15 running at once.",
+  "planNote": "New brands bring 81% of FY27 growth and 75% of FY28. The weakest number is year-one price for a new brand: at $90K instead of $110K, FY27 needs about 160 new brands. Deployment, not sales, caps the plan: 132 go-lives a year at six weeks each is about 15 running at once. Review replies add about $1M in FY27, which covers part of the gap if new-brand price slips.",
   "assumptions": [
     {
       "item": "ARR today",
@@ -291,6 +298,11 @@
     {
       "item": "Shopping Agent 1.0 usage and pricing",
       "value": "Unknown",
+      "askFirst": true
+    },
+    {
+      "item": "Reviews handled per brand",
+      "value": "Unknown. Planned at 500 a month",
       "askFirst": true
     },
     {

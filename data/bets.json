@@ -15,15 +15,15 @@
     ],
     "engineers": "3 now, 4 in H2 2027",
     "arr": "+$2.5M FY27 from today's customers, plus about $44K of each new $110K deal, rising to about $60K by year two. +$2.0M FY28.",
-    "thesis": "Answers shoppers' questions before they buy, so they pick the right size the first time instead of guessing.",
+    "thesis": "Answers shoppers' questions before they buy, using what Siena knows about the product and the shopper, so they pick the right size the first time.",
     "why": "Shoppers have no one to ask before they buy, so they guess, buy three sizes or buy nothing. In apparel, 20 to 40% of orders come back, about half for size or fit.",
-    "shopperGets": "The right size, flavor or pack, based on product facts and what they bought and sent back before.",
+    "shopperGets": "The right size, flavor or pack, from checked product facts and what other shoppers found (\"runs small\"), plus their own orders and returns when we know them.",
     "brandGets": "Correct answers about every variant, more sales and fewer returns.",
     "sienaGets": "New contracts go from $75K to $110K in 2027 and $130K in 2028. It's the main reason new brands buy.",
     "passedOn": "Checkout inside the chat. Shopify gives it away free.",
     "edge": {
       "common": "A store chat that knows the catalog and a signed-in shopper's orders. Shopify Inbox, Gorgias and Klaviyo all do this.",
-      "only": "Product facts the brand has checked, plus what shoppers said: \"this runs small\" from returns and reviews, \"I sent back the S\" from support and DMs. The answer is right for the product and for this shopper."
+      "only": "Answers come from the record: checked product facts, plus what shoppers said about each product in returns, reviews, tickets and DMs. That works for every shopper, signed in or not. When we know the shopper, it adds their own history."
     },
     "forWhom": "Consumer brands with many product variations, where the wrong pick means a return or a complaint. Apparel first (sizes and fits), then health and nutrition (flavors, pack sizes, ingredients). Both sell through chat and DMs more than the phone. Not single-product stores or first-time AI traffic.",
     "killMetric": "share-of-sales",
@@ -45,22 +45,22 @@
       ]
     },
     "nextBrief": {
-      "title": "Raise Siena-only recognition from DM links and Klaviyo",
-      "why": "It decides the record bet (15% at day 90, under 5% changes course). Today the only live path is a DM link.",
-      "done": "On the 3 pilot brands, every product link sent in a DM carries a token, and the store reads Klaviyo's cookie with consent. Recognition shows weekly on the bet page.",
-      "limits": "Tokens only in DMs. No order data before verification. No new consent prompts.",
-      "review": "Live demo on a pilot store in the weekly 1:1, recognition number first. Eval and privacy checks must hold.",
+      "title": "Answer fit from what support, reviews and returns already say",
+      "why": "Most shoppers aren't recognized, so what other shoppers learned about the product is what helps them. It moves fit returns.",
+      "done": "On the 3 pilot brands, every variant with enough return reasons, reviews or support tickets has a fit note the brand has approved, and the agent uses it with every shopper. Fit returns are compared with the holdout.",
+      "limits": "A note needs at least 3 sources. Nothing shows until the brand approves it. No one shopper's history in a pooled note. Starts from support tickets and the brand's review export until the record's review and returns feeds are live.",
+      "review": "Live demo on a pilot store in the weekly 1:1, fit returns number first. Eval and privacy checks must hold.",
       "first": "2 weeks after pilot brands are picked."
     }
   },
   {
     "id": "record",
-    "name": "Shared customer record",
+    "name": "Shared record of shoppers and products",
     "type": "Bet",
     "owner": "pm-record",
     "kind": "Mixed",
     "status": "No data yet",
-    "statusNote": "Identity links and DM tokens built in the Shopping Agent. Loop, Recharge and Yotpo feeds not started.",
+    "statusNote": "Identity links and DM tokens built in the Shopping Agent. Product questions show on the Shopping Agent's metrics page. Loop, Recharge, review and comment feeds not started.",
     "statusHistory": [],
     "lastDemo": "2026-11-21",
     "lines": [
@@ -69,21 +69,29 @@
     ],
     "engineers": "3",
     "arr": "The platform fee charges for it, and the data add-on (export, Klaviyo sync) adds +$3.0M in FY28. Raises win rate for every agent.",
-    "thesis": "Makes each answer right for this shopper: what they bought, sent back and said, in one history.",
-    "why": "Every tool forgets the shopper, and brands can't tell which social posts sell. A competitor can copy a chat in a month, but not a brand's history.",
+    "thesis": "Joins what the brand promotes (social), what sells (shopping) and where products fail (support, reviews, returns), for every shopper and every product. Agents answer right, and the brand sees which products work and why.",
+    "why": "Every tool forgets the shopper, and product feedback is scattered: fit complaints in tickets, quality notes in reviews, questions in DMs, which post sold in Ads Manager. No one puts it together. A competitor can copy a chat in a month, but not a brand's history.",
     "shopperGets": "No repeating themselves. Support, shopping and DMs all know them.",
-    "brandGets": "One view of each customer across support, social and sales, and which social campaign led to each order.",
-    "sienaGets": "Brands stay, because leaving means losing the history.",
+    "brandGets": "One view of each customer, and for each product how hard it's pushed, how well it sells and where it fails, side by side. They see spend behind a product that keeps coming back, or a product that sells with no promotion. Merchandising, marketing and product teams use it, not just CX.",
+    "sienaGets": "Brands stay, because leaving means losing the history. The product view reaches teams outside CX and leads into the data add-on.",
     "passedOn": "Sharing shopper data between brands. Contracts and Meta's rules don't allow it.",
     "edge": {
-      "common": "A customer profile with orders and email clicks. Shopify and Klaviyo both have one.",
-      "only": "What shoppers said in conversations: fit, gift dates, why they sent something back. A DM link follows the shopper from the campaign to checkout, so the order is credited to the right post."
+      "common": "A customer profile with orders and email clicks (Shopify, Klaviyo). Review apps summarize reviews. Each one sees a single source.",
+      "only": "What shoppers said, joined to what they bought and sent back: fit, return reasons, review and comment text, DM questions, kept for each shopper and each product. No other tool sees promotion, sales and failure for the same product. A DM link follows the shopper from the post to checkout, so the order is credited to the right post."
     },
-    "forWhom": "Every customer. Feeds: helpdesk tickets, Instagram DMs, Shopify orders, Klaviyo, then Loop returns, Recharge and Skio, Yotpo.",
+    "forWhom": "Every customer. Feeds: helpdesk tickets, reviews (answered in support), Instagram DMs, comments on the brand's own posts and post results, Shopify orders, Klaviyo, then Loop returns, Recharge and Skio.",
     "killMetric": "siena-only-recognition",
     "killRule": "Under 5% at day 90: stop adding data sources and compete on results and price.",
     "nextModel": "model-record",
     "color": "sky",
-    "short": "Record"
+    "short": "Record",
+    "nextBrief": {
+      "title": "Raise Siena-only recognition from DM links and Klaviyo",
+      "why": "It decides this bet (15% at day 90, under 5% changes course). Today the only live path is a DM link.",
+      "done": "On the 3 pilot brands, every product link sent in a DM carries a token, and the store reads Klaviyo's cookie with consent. Recognition shows weekly on the bet page.",
+      "limits": "Tokens only in DMs. No order data before verification. No new consent prompts.",
+      "review": "Live demo on a pilot store in the weekly 1:1, recognition number first. Eval and privacy checks must hold.",
+      "first": "2 weeks after pilot brands are picked."
+    }
   }
 ]
