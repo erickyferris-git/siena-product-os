@@ -419,7 +419,7 @@ function decisions(_, params) {
 function team() {
   const C = D.cadence;
   const ppl = D.org.people.filter((p) => p.id.startsWith('pm-') || p.id.startsWith('dep-') || p.id === 'head-product');
-  const groups = [['Weekly', ['Weekly']], ['Monthly', ['Monthly', 'On every major model release']], ['Quarterly', ['Quarterly']]];
+  const groups = [['Weekly', ['Weekly']], ['Every two weeks', ['Every two weeks']], ['Monthly', ['Monthly', 'On every major model release']], ['Quarterly', ['Quarterly']]];
   return `${pageHead('Team', 'Who owns what, and the meeting schedule.')}
   <div class="panel tbl"><table>
     <thead><tr><th>Person</th><th>Owns</th><th>Bets</th><th>Acts on</th><th>Flags</th></tr></thead>
@@ -447,6 +447,7 @@ function team() {
       ${C.signals.list.map((x) => `<div class="item"><span class="dot"></span><div><b>${esc(x.flag)}</b></div></div>`).join('')}
       <p class="sub" style="margin-top:10px">${esc(C.signals.action)}</p></div></div>
   </div>
+  ${C.feedback ? `<div class="panel" style="margin-top:14px"><div class="panel-h"><h2>${esc(C.feedback.title)}</h2></div><div class="panel-b">${C.feedback.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>` : ''}
   <div class="panel" style="margin-top:14px"><div class="panel-h"><h2>${esc(C.deployment.title)}</h2></div><div class="panel-b">${C.deployment.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>`;
 }
 
