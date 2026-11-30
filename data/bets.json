@@ -31,7 +31,7 @@
     "nextModel": "model-shopping",
     "build": {
       "label": "Live agent on sienashopping.myshopify.com",
-      "repo": "siena-shopping-agent"
+      "repo": "https://github.com/erickyferris-git/siena-shopping-agent-public"
     },
     "milestones": [
       "Pick 3 pilot brands (Dec 2026)",
