@@ -11,7 +11,7 @@
   "pull": "",
   "betsIntro": "One owner and one main metric per bet.",
   "moneyIntro": "Most growth comes from new brands buying support and shopping together.",
-  "moneyRisk": "Biggest risk: new brands pay $90K, not $130K. Then 2027 needs 160 new brands, not 110.",
+  "moneyRisk": "Biggest risk: new brands pay $90K, not $110K. Then 2027 needs about 160 new brands, not 132.",
   "refuseIntro": "",
   "modelsIntro": "What a new AI model would have to do to hurt each bet. We retest within 48 hours of every release.",
   "runIntro": "Owners update this site after every meeting.",
@@ -155,5 +155,25 @@
       "where": "Shopping bet, Next brief"
     }
   ],
-  "disagree": "Where we differ from the brief: not one agent for support and sales. Klaviyo and Gorgias already offer that. We keep the agents separate and connect them through each shopper's history."
+  "disagree": "Where we differ from the brief: not one agent for support and sales. Klaviyo and Gorgias already offer that. We keep the agents separate and connect them through each shopper's history.",
+  "pricingIntro": "Charge for the record, charge support per resolution, and charge shopping on sales the brand can see.",
+  "pricing": [
+    {
+      "line": "Platform and customer record",
+      "price": "$2K to $6K a month by brand size (today $750)"
+    },
+    {
+      "line": "Support agent",
+      "price": "About $0.90 per resolved conversation"
+    },
+    {
+      "line": "Shopping Agent",
+      "price": "1% to 1.5% of sales through the agent, with a monthly minimum"
+    },
+    {
+      "line": "Data add-on",
+      "price": "$25K to $75K a year: warehouse export, Klaviyo sync"
+    }
+  ],
+  "pricingExample": "A $80M brand in year one: $36K platform, $30K support, $44K shopping, about $110K. Shopping reaches about $60K by year two."
 }
