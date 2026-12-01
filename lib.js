@@ -33,7 +33,7 @@ export function computeFlags(data, today = iso(Date.now())) {
 
   for (const m of data.metrics) {
     if (m.status !== 'No baseline' && m.updated && daysBetween(m.updated, today) > 14)
-      add(m.actor, 'warn', `${m.name}: not updated in ${daysBetween(m.updated, today)} days`, `#/metrics`);
+      add(m.actor, 'warn', `${m.name}: no new data in ${daysBetween(m.updated, today)} days`, `#/metrics`);
     if (m.status === 'Below target') add(m.actor, 'warn', `${m.name} below target (${m.current} against ${m.target})`, `#/metrics`);
   }
 

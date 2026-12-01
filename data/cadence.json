@@ -1,5 +1,5 @@
 {
-  "principle": "Up to three regular meetings a week. After each meeting, the owner updates Product OS, so decisions are visible to everyone.",
+  "principle": "Numbers update automatically from each metric's source. Up to three regular meetings a week review them, and the owner writes down the calls: bet status, decisions and what shipped.",
   "meetings": [
     {
       "id": "m-metrics",
@@ -16,7 +16,7 @@
         "dir-eng"
       ],
       "decides": "Bet status for the week, and who acts on any metric that moved.",
-      "writesBack": "Bet status, metric values."
+      "writesBack": "Bet status and who acts."
     },
     {
       "id": "m-demo",
@@ -137,7 +137,7 @@
         "flag": "No demo in 14 days"
       },
       {
-        "flag": "Metric not updated in 14 days"
+        "flag": "Metric source sends no new data in 14 days"
       },
       {
         "flag": "At risk two weeks running"
