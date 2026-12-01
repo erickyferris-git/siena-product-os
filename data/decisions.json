@@ -279,9 +279,9 @@
     "status": "Open",
     "bet": "record",
     "owner": "pm-record",
-    "title": "Can derived numbers be shared across brands?",
+    "title": "Can sizing learned from one brand's data help other brands?",
     "decision": null,
-    "why": "Size conversions learned across fashion brands would be hard for others to copy, if brand contracts allow it.",
+    "why": "Size conversions learned across fashion brands (\"this brand's M fits like that brand's L\") would be hard for others to copy, if brand contracts allow it. Only numbers worked out from many shoppers would be shared, never a shopper's data or a brand's own figures, and only when at least 5 brands feed a number so no one brand can be picked out.",
     "options": [
       "Legal review of the standard contract",
       "Opt-in clause for new contracts"
