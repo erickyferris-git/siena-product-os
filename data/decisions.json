@@ -207,7 +207,7 @@
     "title": "Name the Shopping PM",
     "decision": "The PM who owned the revenue bets we're stopping takes Shopping. Ricky stays acting owner until the pilots start on Jan 11.",
     "why": "Stopping those bets frees a PM who already works on revenue. A bet needs one owner who isn't also running the review.",
-    "rejected": "Move the Support PM. It leaves the $8M support line without an owner while free tools push its price down. Hiring takes too long for January pilots.",
+    "rejected": "Move the Support PM. It leaves the $8M support line without an owner while free tools push its price down. Hiring is not in the plan: it runs on today's four platform PMs.",
     "revisit": "If the pilots slip past Gate 1 without a demo every two weeks.",
     "tell": [
       "sales",
@@ -227,7 +227,7 @@
     "decision": null,
     "why": "Gate 1 depends on them. Criteria: Shopify apparel, Siena support live, Social Agent on, 500 or more DMs a month.",
     "options": [
-      "Pick from the customer list against the criteria, with the deployment lead"
+      "Pick from the customer list against the criteria, with the deployment PMs"
     ],
     "tell": [
       "cs",

@@ -12,7 +12,7 @@
         "pm-shopping",
         "pm-record",
         "pm-channels",
-        "dep-lead",
+        "dep-pms",
         "dir-eng",
         "Sales, CS and deployment (optional)"
       ],
@@ -31,9 +31,8 @@
         "pm-shopping",
         "pm-record",
         "pm-channels",
-        "dep-lead",
-        "dir-eng",
-        "dep-pms"
+        "dep-pms",
+        "dir-eng"
       ],
       "input": "",
       "decides": "Starts with the voice of the customer: the top feedback themes from the sales stack and AE submissions, with the ARR behind each. Then wins and losses, which new opportunities are yes, no or later, and any process changes.",
@@ -48,7 +47,7 @@
         "head-product",
         "ceo",
         "dir-eng",
-        "dep-lead"
+        "dep-pms"
       ],
       "input": "",
       "decides": "Progress on each bet against the quarterly plan, numbers against target, and the blockers only leadership can clear. Every third one is the mid-quarter checkpoint: does the plan change?",
@@ -113,7 +112,7 @@
         "Sales",
         "Sales engineering",
         "CS",
-        "dep-lead"
+        "dep-pms"
       ],
       "input": "",
       "decides": "Product, marketing and sales agree how it goes to market: who it is for, the story, pricing, launch date and when Sales can sell it. The resources are ready before launch: demo video, CS training, sales talk track, help articles and release notes.",
@@ -156,7 +155,7 @@
         "ceo",
         "dir-eng",
         "All PMs",
-        "dep-lead",
+        "dep-pms",
         "Heads of sales, CS and growth"
       ],
       "input": "",

@@ -34,7 +34,7 @@
         "Median go-live 28 days or less",
         "Median call volume 500 a month or more at candidate brands"
       ],
-      "pass": "Two engineers to voice from January 2028. Plan FY28 hires for voice and the record.",
+      "pass": "Two engineers to voice from January 2028: one from Shopping and the deployment tooling engineer. No new hires.",
       "fail": "No voice build. The two engineers stay on Shopping and deployment, and FY28 is replanned around attach."
     }
   ],
@@ -283,7 +283,7 @@
       "end": "Q2 2027",
       "date": "2027-06-30",
       "status": "Planned",
-      "owner": "dep-lead",
+      "owner": "head-product",
       "resources": [
         {
           "name": "Deployment playbook",
@@ -357,7 +357,7 @@
       "end": "Q4 2027",
       "date": "2027-12-15",
       "status": "Planned",
-      "owner": "dep-lead",
+      "owner": "pm-shopping",
       "resources": [
         {
           "name": "Demo video",

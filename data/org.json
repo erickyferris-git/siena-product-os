@@ -32,44 +32,44 @@
     {
       "id": "dir-eng",
       "name": "Director of Engineering",
-      "role": "Director of Engineering",
+      "role": "Runs engineering",
       "owns": "Engineer assignments and build quality."
+    },
+    {
+      "id": "eng",
+      "name": "Engineers (13)",
+      "role": "Full-stack, assigned by the Director of Engineering",
+      "owns": "Build across the six product lines."
     },
     {
       "id": "pm-support",
       "name": "Support PM",
-      "role": "Platform PM, Support agent",
+      "role": "Support agent",
       "owns": "Support agent, QA scoring, support pricing."
     },
     {
       "id": "pm-shopping",
       "name": "Shopping PM",
-      "role": "Platform PM, Shopping agent",
+      "role": "Shopping Agent",
       "owns": "Shopping Agent, pilots, shopping pricing."
     },
     {
       "id": "pm-record",
       "name": "Record PM",
-      "role": "Platform PM, Customer record and identity",
+      "role": "Customer record and identity",
       "owns": "Customer record, identity, data feeds, insights."
     },
     {
       "id": "pm-channels",
       "name": "Channels PM",
-      "role": "Platform PM, Social and Voice",
+      "role": "Social and Voice",
       "owns": "Social inbox, DM links, phone voice."
     },
     {
-      "id": "dep-lead",
-      "name": "Deployment lead",
-      "role": "Deployment PM lead",
-      "owns": "Go-live time, templates, pilot brands."
-    },
-    {
       "id": "dep-pms",
-      "name": "Deployment PMs (3)",
-      "role": "Deployment PMs",
-      "owns": "Their customers from signed to renewal."
+      "name": "Deployment PMs",
+      "role": "Take agents live for customers",
+      "owns": "Their customers from signed to renewal: go-live, templates, pilot brands."
     }
   ],
   "lines": [
@@ -202,7 +202,7 @@
       "h2-2027": 0
     }
   ],
-  "areaNote": "Held at today's 13 engineers. A plan that grows ARR six times needs more; FY28 hires go to voice and the record first.",
+  "areaNote": "Held at today's 13 engineers in every period, with no new hires. Engineers move between areas instead: if Gate 2 passes, one Shopping engineer and the deployment tooling engineer move to voice in 2028.",
   "plan": [
     {
       "period": "Today (Nov 2026)",
