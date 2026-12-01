@@ -465,7 +465,7 @@ function team() {
         <td style="max-width:280px">${fl.length ? fl.map((f) => `<div class="item"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div class="sub" style="color:var(--ink-2)">${esc(f.text)}</div></div>`).join('') : '<span class="chip good">Clear</span>'}</td></tr>`;
     }).join('')}</tbody></table></div>
 
-  <h2 class="sec">Meetings <span class="mono">owners update this site after each one</span></h2>
+  <h2 class="sec">Meetings <span class="mono">numbers update automatically; meetings record the calls</span></h2>
   <div class="rhythm">${groups.map(([label, rhythms]) => `<div class="panel"><div class="panel-h"><h2>${label}</h2></div><div class="panel-b">
     ${C.meetings.filter((m) => rhythms.includes(m.rhythm)).map((m) => `<div class="meet"><b>${esc(m.name)}</b><span class="mono">${esc(m.when)}</span>
       <p class="sub"><b>Who:</b> ${m.who.map((w) => esc(personName(D.org, w))).join(', ')}</p>

@@ -1,5 +1,5 @@
 {
-  "principle": "Weekly: R&D review and PM 1:1s. Every other week: the product sync and team demos, alternating. Monthly: numbers. Quarterly: the plan. After each meeting, the owner updates Product OS so everyone can see what was decided.",
+  "principle": "Numbers update automatically from each metric's source. Weekly: R&D review and PM 1:1s. Every other week: the product sync and team demos, alternating. Monthly: numbers. Quarterly: the plan. After each meeting, the owner writes down the calls (bet status, decisions, what shipped) so everyone can see them.",
   "meetings": [
     {
       "id": "m-rd",
@@ -114,7 +114,7 @@
       ],
       "input": "",
       "decides": "Which metrics are off plan and what changes. Teams watch their own numbers weekly; this is where we look at them together. Every third one is the mid-quarter checkpoint: leadership decides whether the quarterly plan changes.",
-      "writesBack": "Metric values, any change to a bet."
+      "writesBack": "Any change to a bet, and who acts on a metric that moved."
     },
     {
       "id": "m-model",
@@ -178,7 +178,7 @@
         "flag": "No demo in 14 days"
       },
       {
-        "flag": "Metric not updated in 14 days"
+        "flag": "Metric source sends no new data in 14 days"
       },
       {
         "flag": "At risk two weeks running"
