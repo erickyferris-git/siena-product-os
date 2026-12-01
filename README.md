@@ -7,7 +7,7 @@ Live at https://productos.ferrisworks.dev (Render static site, blueprint render.
 ## How it works
 
 - **The data is the product.** Everything on the site comes from `data/*.json`. No database, no build step. Git is the history: every status change and decision has an author and a date.
-- **PMs write back in Claude Code.** After a meeting, the owner edits the JSON (or asks Claude Code to), opens a pull request, and Render redeploys on merge. That matches how Siena builds: PMs are builders.
+- **PMs record results in Claude Code.** After a meeting, the owner edits the JSON (or asks Claude Code to), opens a pull request, and Render redeploys on merge. That matches how Siena builds: PMs are builders.
 - **Rules are enforced, not hoped for.** `npm run check` fails the pull request if a bet has no single owner, a metric lacks a definition, target or actor, a decision names who to tell but not what changes for them, a dated roadmap item has no date, or engineers don't add up to 13.
 - **Flags come from the data.** `lib.js` computes health flags (no demo in 14 days, metric not updated in 14 days, at risk two weeks running, decision past due, no baseline) and shows them on the Team page. Nobody writes a status report.
 - **Everyone else finds out automatically.** `npm run digest` turns the week's decisions and updates into the Friday post for #product-updates.

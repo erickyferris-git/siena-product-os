@@ -482,7 +482,7 @@ function team() {
   <div class="rhythm">${groups.map(([label, rhythms]) => `<div class="panel"><div class="panel-h"><h2>${label}</h2></div><div class="panel-b">
     ${C.meetings.filter((m) => rhythms.includes(m.rhythm)).map((m) => `<div class="meet"><b>${esc(m.name)}</b><span class="mono">${esc(m.when)}</span>
       <p class="sub"><b>Who:</b> ${m.who.map((w) => esc(personName(D.org, w))).join(', ')}</p>
-      <p><b>Decides:</b> ${esc(m.decides)}</p><p class="sub"><b>Writes back:</b> ${esc(m.writesBack)}</p></div>`).join('')}
+      <p><b>Decides:</b> ${esc(m.decides)}</p><p class="sub"><b>Result:</b> ${esc(m.writesBack)}</p></div>`).join('')}
   </div></div>`).join('')}</div>
 
   <div class="cols-2" style="margin-top:14px">

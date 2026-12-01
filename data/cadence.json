@@ -81,12 +81,12 @@
       "id": "m-feedback",
       "rhythm": "Async",
       "name": "Feedback triage",
-      "when": "Weekly, async, one PM on rotation",
+      "when": "Daily, automatic",
       "who": [
-        "PM on rotation"
+        "Automatic"
       ],
       "input": "",
-      "decides": "Tag and merge new feedback, and answer each AE yes, no or later.",
+      "decides": "Nothing. New feedback from call notes, the CRM and AE submissions is tagged to a product line and merged with duplicates, with the deal value behind each.",
       "writesBack": "Feedback themes for the next PM sync."
     },
     {
@@ -209,7 +209,7 @@
       }
     ],
     "action": "First flag: 1:1. Second: a short plan at the next PM sync. Third: cut scope or change owner.",
-    "intro": "Project updates are async and pulled automatically from each team's Slack or Teams channels, so nobody writes a status report. Every week we review the metrics and customer feedback for everything that shipped. The flags below are computed from that data."
+    "intro": "Computed every day from Project updates and the Shipped-work review. Nobody files a status report."
   },
   "deployment": {
     "title": "Deployment sits under product. What that changes",
@@ -227,7 +227,6 @@
     "points": [
       "Updates page: shipped, coming, cut, and whether you can sell it.",
       "Each decision says who needs to know.",
-      "AEs hear back on every piece of feedback they submit: yes, no or later, and why.",
       "Friday summary in #product-updates.",
       "Team demos are open to everyone."
     ]
@@ -237,9 +236,9 @@
     "points": [
       "Harvested automatically: product feedback is pulled from the sales stack (call notes and CRM), so nobody has to retype it.",
       "AEs and sales submit it in one form in the CRM: customer, ARR or deal at stake, deal stage, and what they asked for in the customer's words.",
-      "One PM on a weekly rotation triages new feedback, tags it to a product line and merges duplicates.",
-      "Every submission gets an answer: yes, no or later, with the reason, sent back to the AE who raised it.",
-      "The top themes open each PM sync as the voice of the customer.",
+      "Tagged to a product line and merged with duplicates automatically, with the deal value behind each.",
+      "The top themes open each PM sync, so everyone sees the trends.",
+      "We don't reply to each submission. The trend is what product acts on.",
       "Each PM joins at least two customer or deployment calls a month."
     ]
   },
@@ -250,7 +249,6 @@
       "Before launch: a demo video, CS training, a sales talk track and internal docs, and help articles and release notes for customers.",
       "The roadmap tells the main story, and each release on it lists its resources and whether they are ready.",
       "The Updates page says what shipped, what is coming, what was cut, and when you can sell it.",
-      "An answer on every piece of feedback you submit: yes, no or later, and why.",
       "Deployment: a named deployment PM for each pilot brand, and setup drafted from the store and helpdesk history."
     ]
   }
