@@ -451,21 +451,32 @@ function decisions(_, params) {
 /* ---------- Team ---------- */
 function team() {
   const C = D.cadence;
-  const ppl = D.org.people.filter((p) => p.id.startsWith('pm-') || p.id.startsWith('dep-') || p.id === 'head-product');
+  const byId = (id) => D.org.people.find((p) => p.id === id);
+  const pms = D.org.people.filter((p) => p.id.startsWith('pm-'));
+  const areas = D.org.areas || [];
+  const engCount = areas.reduce((n, a) => n + (a['h1-2027'] || 0), 0);
+  const engSplit = areas.filter((a) => a['h1-2027']).map((a) => `${a.name} ${a['h1-2027']}`).join(', ');
+  const sections = [
+    ['Leadership', ['head-product', 'dir-eng'].map(byId)],
+    [`Platform PMs · ${pms.length}`, pms],
+    ['Deployment · under product', [byId('dep-pms')]],
+    [`Engineering · ${engCount}`, [byId('eng')]],
+  ];
   const groups = [['The three regular meetings', ['Every two weeks', 'Monthly']], ['Async', ['Async']], ['As needed or quarterly', ['As needed', 'Quarterly']]];
-  return `${pageHead('Team', 'Who owns what, and the meeting schedule.')}
+  return `${pageHead('Team', `Who owns what, and the meeting schedule. Today's team, no new hires: ${pms.length} platform PMs, the deployment PMs, ${engCount} engineers and a director of engineering.`)}
   <div class="panel tbl"><table>
     <thead><tr><th>Person</th><th>Owns</th><th>Bets</th><th>Acts on</th><th>Flags</th></tr></thead>
-    <tbody>${ppl.map((p) => {
+    <tbody>${sections.map(([label, ppl]) => `<tr><td colspan="5" class="mono" style="padding-top:16px;color:var(--muted);font-size:11px;letter-spacing:0.05em;text-transform:uppercase">${esc(label)}</td></tr>${ppl.filter(Boolean).map((p) => {
       const bs = D.bets.filter((b) => b.owner === p.id || b.actingOwner === p.id);
       const ms = D.metrics.filter((m) => m.actor === p.id);
       const fl = D.flags.filter((f) => f.owner === p.id);
+      const owns = p.id === 'eng' ? `${p.owns} In H1 2027: ${engSplit}.` : p.owns;
       return `<tr><td>${who(p.id)}<div class="sub" style="margin-left:28px">${esc(p.role)}</div></td>
-        <td style="max-width:340px" class="sub">${esc(p.owns)}</td>
+        <td style="max-width:340px" class="sub">${esc(owns)}</td>
         <td>${bs.map((b) => betTag(b.id)).join(' ') || '<span class="faint">None</span>'}</td>
         <td class="num">${ms.length} metric${ms.length === 1 ? '' : 's'}</td>
         <td style="max-width:280px">${fl.length ? fl.map((f) => `<div class="item"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div class="sub" style="color:var(--ink-2)">${esc(f.text)}</div></div>`).join('') : '<span class="chip good">Clear</span>'}</td></tr>`;
-    }).join('')}</tbody></table></div>
+    }).join('')}`).join('')}</tbody></table></div>
 
   <h2 class="sec">Meetings <span class="mono">numbers update automatically; meetings record the calls</span></h2>
   <div class="rhythm">${groups.map(([label, rhythms]) => `<div class="panel"><div class="panel-h"><h2>${label}</h2></div><div class="panel-b">
