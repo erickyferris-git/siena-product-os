@@ -90,7 +90,13 @@ for (const i of D.roadmap.items) {
   if (i.kind === 'dated' && !i.date) err(w, 'dated item needs a date');
   if (!qs.has(i.start) || !qs.has(i.end)) err(w, 'start and end must be roadmap quarters');
   if (i.gate && !D.roadmap.gates.some((g) => g.id === i.gate)) err(w, `gate "${i.gate}" unknown`);
+  // Go-to-market: a dated release that is planned or shipped lists the resources Sales, CS and customers get.
+  if (i.kind === 'dated' && ['Planned', 'Shipped'].includes(i.status) && !i.internal) {
+    if (!i.resources?.length) err(w, 'planned or shipped release must list its resources (demo video, CS training, help article...)');
+    else if (!i.resources.some((x) => x.audience === 'Internal') || !i.resources.some((x) => x.audience === 'External')) err(w, 'resources need at least one Internal and one External item');
+  }
 }
+if (!D.roadmap.narrative) err('roadmap', 'needs a narrative: the main story the roadmap tells');
 
 // Now / Next / Later: every item lands in exactly one horizon.
 for (const i of D.roadmap.items) {

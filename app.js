@@ -216,7 +216,7 @@ function overviewSlides() {
   slides.push({ label: 'How we work', html: `
     ${kicker(++n, 'How we work')}
     <p class="slide-dek">${esc(O.runIntro)} Details on <a href="#/team">Team</a>.</p>
-    <ul class="slide-list">${D.cadence.meetings.filter((m) => !m.name.includes('PM quarter')).map((m) => `<li><b>${esc(m.name.replace(' (no meeting)', ''))}</b> · ${esc(m.when.split(',')[0])}</li>`).join('')}</ul>` });
+    <ul class="slide-list">${D.cadence.meetings.filter((m) => ['Every two weeks', 'Monthly'].includes(m.rhythm)).map((m) => `<li><b>${esc(m.name)}</b> · ${esc(m.rhythm.toLowerCase())}</li>`).join('')}<li>Everything else is async or booked when it's needed.</li></ul>` });
 
   slides.push({ label: 'Assumptions', html: `
     ${kicker(++n, 'Assumptions')}
@@ -295,9 +295,11 @@ function roadmap(_, params) {
     <div class="card-top">${itemTag(i)}${chip(i.status)}</div>
     <div class="card-t">${esc(i.title)}</div>
     ${i.statusNote ? `<div class="card-note">${esc(i.statusNote)}</div>` : ''}
+    ${i.resources ? `<details class="card-res"><summary>Resources · ${i.resources.filter((x) => x.ready).length} of ${i.resources.length} ready</summary><ul>${i.resources.map((x) => `<li class="${x.ready ? 'ready' : ''}">${x.ready ? '✓' : '○'} ${esc(x.name)} <span class="faint">${esc(x.audience)}</span></li>`).join('')}</ul></details>` : ''}
     <div class="card-f">${who(i.owner)}<span class="when ${i.kind === 'open' ? 'open' : ''}">${esc(whenQ(i))}</span></div>
   </div>`;
   return `${pageHead('Roadmap', esc(R.rule))}
+    ${R.narrative ? `<div class="panel" style="margin-bottom:14px"><div class="panel-b"><p style="margin:0"><b>The story.</b> ${esc(R.narrative)}</p><p class="sub" style="margin:6px 0 0">Each release lists the resources Sales, CS and customers get, and whether they're ready before launch.</p></div></div>` : ''}
     ${toolbar([['all', 'All bets'], ...D.bets.map((b) => [b.id, b.short])], f, '#/roadmap', 'bet')}
     <div class="board">${R.horizons.map(lane).join('')}</div>
     <h2 class="sec">Gates</h2>
@@ -450,7 +452,7 @@ function decisions(_, params) {
 function team() {
   const C = D.cadence;
   const ppl = D.org.people.filter((p) => p.id.startsWith('pm-') || p.id.startsWith('dep-') || p.id === 'head-product');
-  const groups = [['Weekly', ['Weekly']], ['Every two weeks', ['Every two weeks']], ['Monthly', ['Monthly', 'On every major model release']], ['Quarterly', ['Quarterly']]];
+  const groups = [['The three regular meetings', ['Every two weeks', 'Monthly']], ['Async', ['Async']], ['As needed or quarterly', ['As needed', 'Quarterly']]];
   return `${pageHead('Team', 'Who owns what, and the meeting schedule.')}
   <div class="panel tbl"><table>
     <thead><tr><th>Person</th><th>Owns</th><th>Bets</th><th>Acts on</th><th>Flags</th></tr></thead>
@@ -475,9 +477,11 @@ function team() {
   <div class="cols-2" style="margin-top:14px">
     <div class="panel"><div class="panel-h"><h2>${esc(C.review.title)}</h2></div><div class="panel-b">${C.review.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>
     <div class="panel"><div class="panel-h"><h2>${esc(C.signals.title)}</h2></div><div class="panel-b">
+      ${C.signals.intro ? `<p class="sub" style="margin:0 0 10px">${esc(C.signals.intro)}</p>` : ''}
       ${C.signals.list.map((x) => `<div class="item"><span class="dot"></span><div><b>${esc(x.flag)}</b></div></div>`).join('')}
       <p class="sub" style="margin-top:10px">${esc(C.signals.action)}</p></div></div>
   </div>
+  ${C.gtm ? `<div class="panel" style="margin-top:14px"><div class="panel-h"><h2>${esc(C.gtm.title)}</h2></div><div class="panel-b">${C.gtm.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>` : ''}
   ${C.feedback ? `<div class="panel" style="margin-top:14px"><div class="panel-h"><h2>${esc(C.feedback.title)}</h2></div><div class="panel-b">${C.feedback.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>` : ''}
   <div class="panel" style="margin-top:14px"><div class="panel-h"><h2>${esc(C.deployment.title)}</h2></div><div class="panel-b">${C.deployment.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>`;
 }

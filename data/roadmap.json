@@ -48,7 +48,34 @@
       "end": "Q4 2026",
       "date": "2026-11-21",
       "status": "Shipped",
-      "owner": "head-product"
+      "owner": "head-product",
+      "resources": [
+        {
+          "name": "Sales page",
+          "audience": "Internal",
+          "ready": true
+        },
+        {
+          "name": "Demo guide",
+          "audience": "Internal",
+          "ready": true
+        },
+        {
+          "name": "Install guide",
+          "audience": "External",
+          "ready": true
+        },
+        {
+          "name": "Demo video",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "CS training",
+          "audience": "Internal",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "r-sa-pilots",
@@ -59,7 +86,29 @@
       "end": "Q1 2027",
       "date": "2027-01-11",
       "status": "Planned",
-      "owner": "pm-shopping"
+      "owner": "pm-shopping",
+      "resources": [
+        {
+          "name": "Demo video",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "CS training",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Pilot install guide",
+          "audience": "External",
+          "ready": false
+        },
+        {
+          "name": "Pilot brand FAQ",
+          "audience": "External",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "r-rec-social",
@@ -70,7 +119,34 @@
       "end": "Q1 2027",
       "date": "2027-03-01",
       "status": "Planned",
-      "owner": "pm-record"
+      "owner": "pm-record",
+      "resources": [
+        {
+          "name": "Demo video",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "CS training",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Sales talk track",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Help article",
+          "audience": "External",
+          "ready": false
+        },
+        {
+          "name": "Release notes",
+          "audience": "External",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "r-sup-resolution",
@@ -93,7 +169,39 @@
       "date": "2027-06-15",
       "gate": "gate-1",
       "status": "Planned",
-      "owner": "pm-shopping"
+      "owner": "pm-shopping",
+      "resources": [
+        {
+          "name": "Demo video",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "CS training",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Sales talk track",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Help article",
+          "audience": "External",
+          "ready": false
+        },
+        {
+          "name": "Release notes",
+          "audience": "External",
+          "ready": false
+        },
+        {
+          "name": "Pricing sheet",
+          "audience": "Internal",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "r-sa-fit",
@@ -137,7 +245,34 @@
       "end": "Q3 2027",
       "date": "2027-09-30",
       "status": "Planned",
-      "owner": "pm-record"
+      "owner": "pm-record",
+      "resources": [
+        {
+          "name": "Demo video",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "CS training",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Sales talk track",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Help article",
+          "audience": "External",
+          "ready": false
+        },
+        {
+          "name": "Release notes",
+          "audience": "External",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "r-dep-21",
@@ -148,7 +283,19 @@
       "end": "Q2 2027",
       "date": "2027-06-30",
       "status": "Planned",
-      "owner": "dep-lead"
+      "owner": "dep-lead",
+      "resources": [
+        {
+          "name": "Deployment playbook",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Customer onboarding guide",
+          "audience": "External",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "r-voice-study",
@@ -159,7 +306,8 @@
       "end": "Q2 2027",
       "date": "2027-06-30",
       "status": "Planned",
-      "owner": "pm-channels"
+      "owner": "pm-channels",
+      "internal": true
     },
     {
       "id": "r-sa-voice",
@@ -171,7 +319,34 @@
       "date": "2027-09-30",
       "status": "Planned",
       "statusNote": "Uses Siena's existing voice tech, no phone lines. Ask instead of searching and filtering on a small screen.",
-      "owner": "pm-shopping"
+      "owner": "pm-shopping",
+      "resources": [
+        {
+          "name": "Demo video",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "CS training",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Sales talk track",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Help article",
+          "audience": "External",
+          "ready": false
+        },
+        {
+          "name": "Release notes",
+          "audience": "External",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "r-sa-attach",
@@ -182,7 +357,39 @@
       "end": "Q4 2027",
       "date": "2027-12-15",
       "status": "Planned",
-      "owner": "dep-lead"
+      "owner": "dep-lead",
+      "resources": [
+        {
+          "name": "Demo video",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "CS training",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Sales talk track",
+          "audience": "Internal",
+          "ready": false
+        },
+        {
+          "name": "Help article",
+          "audience": "External",
+          "ready": false
+        },
+        {
+          "name": "Release notes",
+          "audience": "External",
+          "ready": false
+        },
+        {
+          "name": "Upsell playbook for CS",
+          "audience": "Internal",
+          "ready": false
+        }
+      ]
     },
     {
       "id": "r-rec-tiktok-shop",
@@ -282,5 +489,6 @@
       "note": "Starts after Gate 2 on Sep 15, 2027. Direction, not a commitment.",
       "gate": "gate-2"
     }
-  ]
+  ],
+  "narrative": "We win by connecting support, shopping and DMs. Now: prove the Shopping Agent on real fashion stores and feed DMs into the record. Next, after Gate 1: sell support and shopping together, priced on sales, with customers live in three weeks. Later, after Gate 2: Shopping for half of existing customers, social commerce, and voice if the call volume is there."
 }
