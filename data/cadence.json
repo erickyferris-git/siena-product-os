@@ -1,11 +1,11 @@
 {
-  "principle": "Up to three regular meetings a week. After each meeting, the owner updates Product OS, so decisions are visible to everyone.",
+  "principle": "Numbers update automatically from each metric's source. Weekly: R&D review and PM 1:1s. Every other week: the product sync and team demos, alternating. Monthly: numbers. Quarterly: the plan. After each meeting, the owner writes down the calls (bet status, decisions, what shipped) so everyone can see them.",
   "meetings": [
     {
-      "id": "m-metrics",
+      "id": "m-rd",
       "rhythm": "Weekly",
-      "name": "Numbers review",
-      "when": "Monday, 30 min",
+      "name": "R&D progress review",
+      "when": "Every week, 45 min",
       "who": [
         "head-product",
         "pm-support",
@@ -15,14 +15,59 @@
         "dep-lead",
         "dir-eng"
       ],
-      "decides": "Bet status for the week, and who acts on any metric that moved.",
-      "writesBack": "Bet status, metric values."
+      "input": "",
+      "decides": "Where each bet is in its lifecycle, what is blocking it, and who unblocks it this week.",
+      "writesBack": "Bet status, blockers and owners."
+    },
+    {
+      "id": "m-1on1",
+      "rhythm": "Weekly",
+      "name": "PM 1:1s",
+      "when": "Every week, 30 min per PM",
+      "who": [
+        "head-product",
+        "Each PM"
+      ],
+      "input": "",
+      "decides": "Review the working product, not a document, and act on any health flag.",
+      "writesBack": "Flag follow-ups."
+    },
+    {
+      "id": "m-digest",
+      "rhythm": "Weekly",
+      "name": "Friday digest (no meeting)",
+      "when": "Friday, automatic",
+      "who": [
+        "Everyone"
+      ],
+      "input": "",
+      "decides": "Nothing. It is a summary.",
+      "writesBack": "Post in #product-updates."
+    },
+    {
+      "id": "m-sync",
+      "rhythm": "Every two weeks",
+      "name": "Product sync",
+      "when": "Monday, every other week, 60 min, full product team",
+      "who": [
+        "head-product",
+        "pm-support",
+        "pm-shopping",
+        "pm-record",
+        "pm-channels",
+        "dep-lead",
+        "dir-eng",
+        "dep-pms"
+      ],
+      "input": "",
+      "decides": "Starts with the voice of the customer: the top feedback themes from the sales stack and AE submissions, with the ARR behind each. Then wins and losses, which new opportunities are yes, no or later, and any process changes.",
+      "writesBack": "Decisions, one per opportunity or process change."
     },
     {
       "id": "m-demo",
-      "rhythm": "Weekly",
-      "name": "Demo day",
-      "when": "Thursday, 45 min, open to the company",
+      "rhythm": "Every two weeks",
+      "name": "Team demos",
+      "when": "Every other week, alternating with the product sync, 45 min, open to the company",
       "who": [
         "head-product",
         "pm-support",
@@ -33,50 +78,43 @@
         "dir-eng",
         "Sales, CS and deployment (optional)"
       ],
-      "decides": "Ship, hold or cut.",
+      "input": "",
+      "decides": "Each team shows what it built. Ship, hold or cut.",
       "writesBack": "Updates, last demo date."
     },
     {
-      "id": "m-digest",
-      "rhythm": "Weekly",
-      "name": "Friday digest (no meeting)",
-      "when": "Friday, automatic",
+      "id": "m-launch",
+      "rhythm": "Every two weeks",
+      "name": "PMM and sales engineering sync",
+      "when": "Every two weeks while a new product is in build or launch, 30 min",
       "who": [
-        "Everyone"
+        "The product's PM",
+        "PMM",
+        "Sales engineering",
+        "dep-lead"
       ],
-      "decides": "Nothing. It is a summary.",
-      "writesBack": "Post in #product-updates."
+      "input": "",
+      "decides": "Positioning, the demo script, and when Sales can sell it. Nothing is marked sellable until PMM and sales engineering say it is.",
+      "writesBack": "Updates: sell-it status and launch date."
     },
     {
-      "id": "m-bet",
+      "id": "m-metrics",
       "rhythm": "Monthly",
-      "name": "Bet review",
-      "when": "First Tuesday, 60 min",
+      "name": "Numbers review",
+      "when": "Monthly, 60 min, as a group",
       "who": [
         "head-product",
-        "ceo",
+        "pm-support",
+        "pm-shopping",
+        "pm-record",
+        "pm-channels",
+        "dep-lead",
         "dir-eng",
-        "dep-lead",
-        "Each bet owner for their 10 minutes",
-        "Head of sales"
+        "ceo"
       ],
-      "decides": "Continue, change or stop each bet. Engineer moves.",
-      "writesBack": "Decisions, bet status, allocation."
-    },
-    {
-      "id": "m-field",
-      "rhythm": "Monthly",
-      "name": "Field review",
-      "when": "Third Wednesday, 45 min",
-      "who": [
-        "head-product",
-        "dep-lead",
-        "dep-pms",
-        "Head of sales",
-        "Head of CS"
-      ],
-      "decides": "Yes, no or later on each request.",
-      "writesBack": "One decision per request."
+      "input": "",
+      "decides": "Which metrics are off plan and what changes. Teams watch their own numbers weekly; this is where we look at them together. Every third one is the mid-quarter checkpoint: leadership decides whether the quarterly plan changes.",
+      "writesBack": "Any change to a bet, and who acts on a metric that moved."
     },
     {
       "id": "m-model",
@@ -88,14 +126,15 @@
         "pm-support",
         "dir-eng"
       ],
+      "input": "",
       "decides": "Switch models or not.",
       "writesBack": "Release log."
     },
     {
       "id": "m-quarter",
       "rhythm": "Quarterly",
-      "name": "Roadmap and allocation",
-      "when": "Half day, the week before the quarter",
+      "name": "Quarterly plan",
+      "when": "The week before the quarter",
       "who": [
         "head-product",
         "ceo",
@@ -104,7 +143,8 @@
         "dep-lead",
         "Heads of sales, CS and growth"
       ],
-      "decides": "Gate results, bets added or stopped, engineers per area.",
+      "input": "",
+      "decides": "Leadership approves each team's plan for the quarter: bets added or stopped, engineers per area.",
       "writesBack": "Roadmap, bets, allocation."
     },
     {
@@ -116,6 +156,7 @@
         "head-product",
         "Each PM"
       ],
+      "input": "",
       "decides": "Next quarter scope for each PM.",
       "writesBack": "Owner changes."
     }
@@ -137,7 +178,7 @@
         "flag": "No demo in 14 days"
       },
       {
-        "flag": "Metric not updated in 14 days"
+        "flag": "Metric source sends no new data in 14 days"
       },
       {
         "flag": "At risk two weeks running"
@@ -152,14 +193,14 @@
         "flag": "Eval score dropped 0.2 or more"
       }
     ],
-    "action": "First flag: 1:1. Second: a short plan at the numbers review. Third: cut scope or change owner."
+    "action": "First flag: 1:1. Second: a short plan at the weekly R&D review. Third: cut scope or change owner."
   },
   "deployment": {
     "title": "Deployment sits under product. What that changes",
     "points": [
       "Deployment PMs own customer results, not just go-live dates.",
       "Repeated deployment work becomes product work.",
-      "They attend demo day.",
+      "They attend team demos.",
       "Each pilot brand has a named deployment PM.",
       "Go-live drops from six weeks to three by June 2027, with the setup drafted from the store and helpdesk history. Speed is expected, not a reason to buy, so it's a deployment goal, not a bet."
     ]
@@ -169,8 +210,20 @@
     "points": [
       "Updates page: shipped, coming, cut, and whether you can sell it.",
       "Each decision says who needs to know.",
+      "AEs hear back on every piece of feedback they submit: yes, no or later, and why.",
       "Friday summary in #product-updates.",
-      "Demo day is open to everyone."
+      "Team demos are open to everyone."
+    ]
+  },
+  "feedback": {
+    "title": "How customer feedback reaches product",
+    "points": [
+      "Harvested automatically: product feedback is pulled from the sales stack (call notes and CRM), so nobody has to retype it.",
+      "AEs and sales submit it in one form in the CRM: customer, ARR or deal at stake, deal stage, and what they asked for in the customer's words.",
+      "One PM on a weekly rotation triages new feedback, tags it to a product line and merges duplicates.",
+      "Every submission gets an answer: yes, no or later, with the reason, sent back to the AE who raised it.",
+      "The top themes open each product sync as the voice of the customer.",
+      "Each PM joins at least two customer or deployment calls a month."
     ]
   }
 }

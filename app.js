@@ -450,7 +450,7 @@ function decisions(_, params) {
 function team() {
   const C = D.cadence;
   const ppl = D.org.people.filter((p) => p.id.startsWith('pm-') || p.id.startsWith('dep-') || p.id === 'head-product');
-  const groups = [['Weekly', ['Weekly']], ['Monthly', ['Monthly', 'On every major model release']], ['Quarterly', ['Quarterly']]];
+  const groups = [['Weekly', ['Weekly']], ['Every two weeks', ['Every two weeks']], ['Monthly', ['Monthly', 'On every major model release']], ['Quarterly', ['Quarterly']]];
   return `${pageHead('Team', 'Who owns what, and the meeting schedule.')}
   <div class="panel tbl"><table>
     <thead><tr><th>Person</th><th>Owns</th><th>Bets</th><th>Acts on</th><th>Flags</th></tr></thead>
@@ -465,7 +465,7 @@ function team() {
         <td style="max-width:280px">${fl.length ? fl.map((f) => `<div class="item"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div class="sub" style="color:var(--ink-2)">${esc(f.text)}</div></div>`).join('') : '<span class="chip good">Clear</span>'}</td></tr>`;
     }).join('')}</tbody></table></div>
 
-  <h2 class="sec">Meetings <span class="mono">owners update this site after each one</span></h2>
+  <h2 class="sec">Meetings <span class="mono">numbers update automatically; meetings record the calls</span></h2>
   <div class="rhythm">${groups.map(([label, rhythms]) => `<div class="panel"><div class="panel-h"><h2>${label}</h2></div><div class="panel-b">
     ${C.meetings.filter((m) => rhythms.includes(m.rhythm)).map((m) => `<div class="meet"><b>${esc(m.name)}</b><span class="mono">${esc(m.when)}</span>
       <p class="sub"><b>Who:</b> ${m.who.map((w) => esc(personName(D.org, w))).join(', ')}</p>
@@ -478,6 +478,7 @@ function team() {
       ${C.signals.list.map((x) => `<div class="item"><span class="dot"></span><div><b>${esc(x.flag)}</b></div></div>`).join('')}
       <p class="sub" style="margin-top:10px">${esc(C.signals.action)}</p></div></div>
   </div>
+  ${C.feedback ? `<div class="panel" style="margin-top:14px"><div class="panel-h"><h2>${esc(C.feedback.title)}</h2></div><div class="panel-b">${C.feedback.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>` : ''}
   <div class="panel" style="margin-top:14px"><div class="panel-h"><h2>${esc(C.deployment.title)}</h2></div><div class="panel-b">${C.deployment.points.map((x) => `<div class="item"><span class="dot good"></span><div>${esc(x)}</div></div>`).join('')}</div></div>`;
 }
 
