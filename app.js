@@ -474,7 +474,7 @@ function team() {
       return `<tr><td>${who(p.id)}<div class="sub" style="margin-left:28px">${esc(p.role)}</div></td>
         <td style="max-width:340px" class="sub">${esc(owns)}</td>
         <td>${bs.map((b) => betTag(b.id)).join(' ') || '<span class="faint">None</span>'}</td>
-        <td class="num">${ms.length} metric${ms.length === 1 ? '' : 's'}</td>
+        <td style="max-width:220px">${ms.length ? ms.map((m) => `<div class="sub" style="color:var(--ink-2);margin-bottom:4px"><a href="#/metrics?scope=${bet(m.scope) ? m.scope : m.scope === 'company' ? 'company' : 'lines'}">${esc(m.name)}</a></div>`).join('') : '<span class="faint">None</span>'}</td>
         <td style="max-width:280px">${fl.length ? fl.map((f) => `<div class="item"><span class="dot ${f.severity === 'bad' ? 'bad' : ''}"></span><div class="sub" style="color:var(--ink-2)">${esc(f.text)}</div></div>`).join('') : '<span class="chip good">Clear</span>'}</td></tr>`;
     }).join('')}`).join('')}</tbody></table></div>
 
