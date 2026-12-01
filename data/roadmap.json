@@ -404,6 +404,18 @@
       "owner": "pm-channels"
     },
     {
+      "id": "r-rec-mcp",
+      "bet": "record",
+      "title": "More sources feed the record through vendors' MCP servers",
+      "kind": "open",
+      "start": "Q4 2027",
+      "end": "H1 2028",
+      "gate": "gate-2",
+      "status": "Not started",
+      "statusNote": "Where a vendor runs an MCP server, Siena reads from it instead of building a custom connection, so brands can add more sources. What it reads is saved to the record, because a live lookup builds no history.",
+      "owner": "pm-record"
+    },
+    {
       "id": "r-voice",
       "line": "voice",
       "title": "Phone voice agent, if Gate 2 passes",
