@@ -131,7 +131,7 @@ footer { color: var(--soft); font-size: 14px; border-top: 1px solid var(--line);
     <ul class="breaks">
       <li><b>Cart count</b><span>Add to cart uses <code>/cart/add.js</code> and fires <code>cart:refresh</code>. Themes that don't listen for it leave the header count and cart drawer stale until reload.</span></li>
       <li><b>Launcher collisions</b><span>The launcher sits fixed at bottom right with the top z-index. That's where Shopify Inbox, cookie banners and other chat widgets sit too.</span></li>
-      <li><b>Password-protected or headless stores</b><span>The app proxy doesn't answer behind the storefront password, and Hydrogen and other headless storefronts have no theme to embed into.</span></li>
+      <li><b>Password-protected or headless stores</b><span>Behind a storefront password the agent only answers once the visitor has entered it (the demo store works this way), so a locked store hides it from shoppers. Hydrogen and other headless storefronts have no theme to embed into.</span></li>
       <li><b>Brand defaults</b><span>The embed's default title is "Bad Birdie assistant", and <code>data-host</code> is fixed in the block. Both are fine for one store but wrong for the next one.</span></li>
     </ul>
   </section>
@@ -144,7 +144,8 @@ npm test                        # unit tests, no network needed for most
 node --env-file=.env agent/server.mjs           # widget server on :8787
 node --env-file=.env eval/run.mjs               # 61-prompt eval, then node eval/judge.mjs eval/out/&lt;run&gt;
 npm run chat -- --eval maya-01                  # CLI chat as an eval shopper
-node agent/metrics.mjs --demo --html /tmp/report.html   # brand report on synthetic logs</code></pre>
+node agent/metrics.mjs --demo --html /tmp/report.html   # brand report on synthetic logs
+# Agent of Record: http://localhost:8787/record/demo (synthetic store, no key)</code></pre>
     <p>The widget in <code>widget/</code> is served as-is by the server, so a <code>git push</code> deploys it. The theme embed only ships a small loader.</p>
     <p>Store data lives in <code>brands/badbirdie/</code>. Committed: <code>synthetic/</code> (generated customers, orders, DMs, identity links), <code>load-state/</code> (their Shopify ids) and <code>demo-runtime/</code> (synthetic logs for the sample report). Never committed: the imported catalog and real runtime logs. See CLAUDE.md for the load order.</p>
   </section>
