@@ -105,7 +105,7 @@ for (const i of D.roadmap.items) {
 }
 
 // Cadence: every meeting writes something back.
-for (const m of D.cadence.meetings) if (!m.writesBack) err(`meeting ${m.id}`, 'must say what is written back');
+for (const m of D.cadence.meetings) if (!m.writesBack) err(`meeting ${m.id}`, 'must say its result');
 
 // Updates: every shipped, coming or cut item has a sell-it status.
 const sell = new Set(['Sell it', 'Pilot only', "Don't sell yet", 'Not happening']);
