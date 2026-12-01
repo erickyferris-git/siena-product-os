@@ -63,7 +63,7 @@
         "Each team"
       ],
       "input": "",
-      "decides": "Status and blockers are pulled automatically from each team's channels onto the bet page. Health flags are computed from the data.",
+      "decides": "Status and blockers are pulled automatically from each team's Slack or Teams channels onto the bet page. Health flags are computed from the data.",
       "writesBack": "Bet status, blockers (automatic)."
     },
     {
@@ -106,7 +106,7 @@
       "id": "m-gtm",
       "rhythm": "As needed",
       "name": "Go-to-market alignment",
-      "when": "Starts when a project is viable, then as often as the launch needs",
+      "when": "Starts when a project is viable (we know its shape well enough to start go-to-market work, usually at the prototype stage), then as often as the launch needs",
       "who": [
         "The product's PM",
         "Product marketing",
@@ -210,7 +210,7 @@
       }
     ],
     "action": "First flag: 1:1. Second: a short plan at the next PM sync. Third: cut scope or change owner.",
-    "intro": "Project updates are async and pulled automatically from each team's channels, so nobody writes a status report. Every week we review the metrics and customer feedback for everything that shipped. The flags below are computed from that data."
+    "intro": "Project updates are async and pulled automatically from each team's Slack or Teams channels, so nobody writes a status report. Every week we review the metrics and customer feedback for everything that shipped. The flags below are computed from that data."
   },
   "deployment": {
     "title": "Deployment sits under product. What that changes",
@@ -247,7 +247,7 @@
   "gtm": {
     "title": "What sales and deployment get from product",
     "points": [
-      "Go-to-market alignment between product, marketing and sales, starting when the project is viable, not the week before launch.",
+      "Go-to-market alignment between product, marketing and sales, starting when the project is viable: we know its shape well enough to start go-to-market work, usually at the prototype stage. Not the week before launch.",
       "Before launch: a demo video, CS training, a sales talk track and internal docs, and help articles and release notes for customers.",
       "The roadmap tells the main story, and each release on it lists its resources and whether they are ready.",
       "The Updates page says what shipped, what is coming, what was cut, and when you can sell it.",
